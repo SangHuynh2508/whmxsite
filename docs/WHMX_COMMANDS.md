@@ -251,6 +251,8 @@ cd "$CALC"
 npx vercel inspect https://whmxsite.vercel.app        # nhớ url Production — bản này luôn giữ
 npx vercel ls whmxsite --format=json                  # > 20 bản thì thêm --next <pagination.next>
 npx vercel remove <url-cũ> --yes                      # ⚠️ lặp cho từng bản ngoài 5 bản mới nhất
+# ⚠️ Đừng lấy URL bằng grep trên `vercel ls` dạng bảng: nó in mỗi URL 2 lần (bảng + danh sách cuối),
+#    `tail -n +6` khi đó xoá cả production (2026-12-01 site 404). Lấy URL từ --format=json, sort theo createdAt.
 ```
 
 ---
