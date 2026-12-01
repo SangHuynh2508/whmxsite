@@ -266,7 +266,7 @@ function Gallery({ doc }: { doc: GalleryDoc }) {
               return (
                 <button key={`${it.kind}:${it.id}`} type="button" className="ga-tile" data-n={n} aria-haspopup="dialog"
                   aria-expanded={panel?.n === n} aria-busy={p !== undefined} aria-label={label}
-                  style={{ '--r': `${it.w}/${it.h}` } as CSSProperties}
+                  style={{ '--a': Math.min(Math.max(it.w / it.h, 0.4), 4) } as CSSProperties}
                   onClick={(e) => {
                     if (DIRECT.has(it.kind)) void openFull(shown.map((x) => x.it), n, `tile:${n}`, e.currentTarget, false, true);
                     else void openPanel(shown, n, repAt(shown, n), 'click');

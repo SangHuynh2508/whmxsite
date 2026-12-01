@@ -199,7 +199,7 @@ const vi = {
   gaPrevVer: 'Bản trước', gaNextVer: 'Bản sau', gaVersions: '{n} bản', gaVersionN: 'Bản {n}', gaVersionsOf: 'Các bản của ảnh này',
   gaLoadingImg: 'Đang tải…', gaCount: '{n} ảnh', gaKinds: 'Loại ảnh', gaGroups: 'Nhóm',
   gaKStory: 'CG truyện', gaKLoading: 'Màn hình chờ', gaKHome: 'Hình nền sảnh', gaKKv: 'KV phiên bản', gaKPostcard: 'Bưu thiếp',
-  gaKBg: 'Nền truyện', gaKStoryboard: 'Tranh chibi', gaKEvent: 'Nền sự kiện', gaKDispatch: 'Ngoại cần',
+  gaKBg: 'Nền truyện', gaKStoryboard: 'Tranh minh hoạ', gaKEvent: 'Nền sự kiện', gaKDispatch: 'Ngoại cần',
   gaGV3: 'Bản 3.x', gaGV2: 'Bản 2.x', gaGOld: 'Trước 2.5', gaGMain: 'Chính tuyến', gaGOther: 'Khác',
   gaVerN: 'Bản {v}', gaRowVer: 'Bản', gaRowChapter: 'Chương', gaRowStory: 'Truyện',
   gaFactKind: 'Loại', gaFactIn: 'Nằm trong', gaFactObtain: 'Cách nhận', gaFactPart: 'Bản', gaFactSize: 'Kích thước', gaFactId: 'Mã',
