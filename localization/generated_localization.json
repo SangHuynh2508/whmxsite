@@ -1893,6 +1893,16 @@
       "tags_cn": "远程;输出;爆发",
       "tags_vi": "Viễn Chiến; Sát Thương; Bạo Phát",
       "status": "APPROVED"
+    },
+    "V0187": {
+      "name_cn": "银摩竭",
+      "name_vi": "Ngân Ma Kiệt",
+      "fullname_cn": "錾花鎏金银摩竭",
+      "fullname_vi": "Trạm Hoa Lưu Kim Ngân Ma Kiệt",
+      "nickname_vi": "",
+      "tags_cn": "近战;输出;爆发",
+      "tags_vi": "Cận Chiến; Sát Thương; Bạo Phát",
+      "status": "TRANSLATED"
     }
   },
   "skills": {
@@ -26546,6 +26556,213 @@
       "desc_cn": "进入战斗后，自身暴击率增加<color=#158bdb>40%</color>，贯穿率增加<color=#158bdb>40%</color>，暴击伤害提高<color=#158bdb>40%</color>；\n自身造成的常击伤害、连击伤害提升至<color=#158bdb>4</color>倍，技能伤害提升至<color=#158bdb>2</color>倍；\n敌方全体单位每累计消耗<color=#158bdb>4</color>层<color=#ff6724>脆弱</color>状态，使制盐砖获得<color=#158bdb>1</color>点能量；\n敌方任意单位每累计获得<color=#158bdb>2</color>层<color=#ff6724>脆弱</color>状态，使该单位获得<color=#ff6724>点炮</color>状态；\n使用绝技前，使自身<color=#158bdb>周围2格</color>的敌方全体获得<color=#ff6724>点炮</color>状态和<color=#158bdb>1</color>层<color=#ff6724>脆弱</color>状态；\n使用绝技后，自身获得再行动<color=#158bdb>1</color>次；\n使用职业技能后，自身移动力增加<color=#158bdb>2</color>且可以穿过阻挡自身的敌方单位，此效果持续至自身该次行动结束；\n被动技能<color=#ff6724>云蒸雾蔚</color>的冷却时间减少效果触发概率额外提高<color=#158bdb>20%</color>。{Buff_V0064_hz_5}",
       "desc_vi": "Sau khi vào trận, Tỷ Lệ Bạo Kích của bản thân tăng <color=#158bdb>40%</color>, Tỷ Lệ Quán Xuyên tăng <color=#158bdb>40%</color>, Sát Thương Bạo Kích tăng <color=#158bdb>40%</color>;\nSát thương Đánh thường và sát thương Liên kích do bản thân gây ra tăng lên <color=#158bdb>4</color> lần, sát thương kỹ năng tăng lên <color=#158bdb>2</color> lần;\nCứ mỗi <color=#158bdb>4</color> tầng <color=#ff6724>Dễ Vỡ</color> mà toàn bộ đơn vị địch tích lũy tiêu hao, Chế Diêm Chuyên nhận <color=#158bdb>1</color> điểm Năng Lượng;\nCứ mỗi <color=#158bdb>2</color> tầng <color=#ff6724>Dễ Vỡ</color> mà bất kỳ đơn vị địch nào tích lũy nhận, khiến đơn vị đó nhận trạng thái <color=#ff6724>Điểm Pháo</color>;\nTrước khi dùng Tuyệt Kỹ, khiến toàn bộ địch trong <color=#158bdb>2 ô xung quanh</color> bản thân nhận trạng thái <color=#ff6724>Điểm Pháo</color> và <color=#158bdb>1</color> tầng <color=#ff6724>Dễ Vỡ</color>;\nSau khi dùng Tuyệt Kỹ, bản thân nhận <color=#158bdb>1</color> lần Tái Hành Động;\nSau khi dùng Kỹ Năng Nghề, Lực di chuyển của bản thân tăng <color=#158bdb>2</color> và có thể đi xuyên qua đơn vị địch cản đường, hiệu ứng kéo dài đến hết lần hành động đó của bản thân;\nXác suất kích hoạt hiệu ứng giảm thời gian hồi của nội tại <color=#ff6724>Vân Chưng Vụ Uất</color> tăng thêm <color=#158bdb>20%</color>.{Buff_V0064_hz_5}",
       "status": "TRANSLATED"
+    },
+    "V018701_1": {
+      "character_id": "V0187",
+      "group_id": "V018701",
+      "skill_name_cn": "斩海",
+      "skill_name_vi": "Trảm Hải",
+      "desc_cn": "消耗当前生命值的<color=#158bdb>10%</color>，对选定的敌方单体造成自身攻击力<color=#158bdb>[Effect1Para,1]%</color>的构素伤害。",
+      "desc_vi": "Tiêu hao <color=#158bdb>10%</color> Sinh Mệnh hiện tại, gây Sát Thương Cấu Tố bằng <color=#158bdb>[Effect1Para,1]%</color> Tấn Công của bản thân lên một đơn vị địch được chọn.",
+      "status": "TRANSLATED"
+    },
+    "V018701_2": {
+      "character_id": "V0187",
+      "group_id": "V018701",
+      "skill_name_cn": "斩海",
+      "skill_name_vi": "Trảm Hải",
+      "desc_cn": "消耗当前生命值的<color=#158bdb>10%</color>，对选定的敌方单体造成自身攻击力<color=#158bdb>[Effect1Para,1]%</color>的构素伤害。",
+      "desc_vi": "Tiêu hao <color=#158bdb>10%</color> Sinh Mệnh hiện tại, gây Sát Thương Cấu Tố bằng <color=#158bdb>[Effect1Para,1]%</color> Tấn Công của bản thân lên một đơn vị địch được chọn.",
+      "status": "TRANSLATED"
+    },
+    "V018701_3": {
+      "character_id": "V0187",
+      "group_id": "V018701",
+      "skill_name_cn": "斩海",
+      "skill_name_vi": "Trảm Hải",
+      "desc_cn": "消耗当前生命值的<color=#158bdb>10%</color>，对选定的敌方单体造成自身攻击力<color=#158bdb>[Effect1Para,1]%</color>的构素伤害。",
+      "desc_vi": "Tiêu hao <color=#158bdb>10%</color> Sinh Mệnh hiện tại, gây Sát Thương Cấu Tố bằng <color=#158bdb>[Effect1Para,1]%</color> Tấn Công của bản thân lên một đơn vị địch được chọn.",
+      "status": "TRANSLATED"
+    },
+    "V018701_4": {
+      "character_id": "V0187",
+      "group_id": "V018701",
+      "skill_name_cn": "斩海",
+      "skill_name_vi": "Trảm Hải",
+      "desc_cn": "消耗当前生命值的<color=#158bdb>10%</color>，对选定的敌方单体造成自身攻击力<color=#158bdb>[Effect1Para,1]%</color>的构素伤害。",
+      "desc_vi": "Tiêu hao <color=#158bdb>10%</color> Sinh Mệnh hiện tại, gây Sát Thương Cấu Tố bằng <color=#158bdb>[Effect1Para,1]%</color> Tấn Công của bản thân lên một đơn vị địch được chọn.",
+      "status": "TRANSLATED"
+    },
+    "V018701_5": {
+      "character_id": "V0187",
+      "group_id": "V018701",
+      "skill_name_cn": "斩海",
+      "skill_name_vi": "Trảm Hải",
+      "desc_cn": "消耗当前生命值的<color=#158bdb>10%</color>，对选定的敌方单体造成自身攻击力<color=#158bdb>[Effect1Para,1]%</color>的构素伤害。",
+      "desc_vi": "Tiêu hao <color=#158bdb>10%</color> Sinh Mệnh hiện tại, gây Sát Thương Cấu Tố bằng <color=#158bdb>[Effect1Para,1]%</color> Tấn Công của bản thân lên một đơn vị địch được chọn.",
+      "status": "TRANSLATED"
+    },
+    "V018702_1": {
+      "character_id": "V0187",
+      "group_id": "V018702",
+      "skill_name_cn": "腾鱼化龙",
+      "skill_name_vi": "Đằng Ngư Hóa Long",
+      "desc_cn": "消耗当前生命值的<color=#158bdb>20%</color>，对选定的敌方单体造成自身攻击力<color=#158bdb>[Effect1Para,1]%</color>的构素伤害；\n使用绝技后，对受击敌方单位造成自身攻击力<color=#158bdb>[Effect2Para,1]%</color>的额外构素伤害，该额外伤害可暴击，不触发贯穿。",
+      "desc_vi": "Tiêu hao <color=#158bdb>20%</color> Sinh Mệnh hiện tại, gây Sát Thương Cấu Tố bằng <color=#158bdb>[Effect1Para,1]%</color> Tấn Công của bản thân lên một đơn vị địch được chọn;\nSau khi dùng Tuyệt Kỹ, gây thêm Sát Thương Cấu Tố bổ sung bằng <color=#158bdb>[Effect2Para,1]%</color> Tấn Công của bản thân lên đơn vị địch trúng đòn; sát thương bổ sung này có thể Bạo Kích, không gây xuyên.",
+      "status": "TRANSLATED"
+    },
+    "V018702_2": {
+      "character_id": "V0187",
+      "group_id": "V018702",
+      "skill_name_cn": "腾鱼化龙",
+      "skill_name_vi": "Đằng Ngư Hóa Long",
+      "desc_cn": "消耗当前生命值的<color=#158bdb>20%</color>，对选定的敌方单体造成自身攻击力<color=#158bdb>[Effect1Para,1]%</color>的构素伤害；\n使用绝技后，对受击敌方单位造成自身攻击力<color=#158bdb>[Effect2Para,1]%</color>的额外构素伤害，该额外伤害可暴击，不触发贯穿。",
+      "desc_vi": "Tiêu hao <color=#158bdb>20%</color> Sinh Mệnh hiện tại, gây Sát Thương Cấu Tố bằng <color=#158bdb>[Effect1Para,1]%</color> Tấn Công của bản thân lên một đơn vị địch được chọn;\nSau khi dùng Tuyệt Kỹ, gây thêm Sát Thương Cấu Tố bổ sung bằng <color=#158bdb>[Effect2Para,1]%</color> Tấn Công của bản thân lên đơn vị địch trúng đòn; sát thương bổ sung này có thể Bạo Kích, không gây xuyên.",
+      "status": "TRANSLATED"
+    },
+    "V018702_3": {
+      "character_id": "V0187",
+      "group_id": "V018702",
+      "skill_name_cn": "腾鱼化龙",
+      "skill_name_vi": "Đằng Ngư Hóa Long",
+      "desc_cn": "消耗当前生命值的<color=#158bdb>20%</color>，对选定的敌方单体造成自身攻击力<color=#158bdb>[Effect1Para,1]%</color>的构素伤害；\n使用绝技后，对受击敌方单位造成自身攻击力<color=#158bdb>[Effect2Para,1]%</color>的额外构素伤害，该额外伤害可暴击，不触发贯穿。",
+      "desc_vi": "Tiêu hao <color=#158bdb>20%</color> Sinh Mệnh hiện tại, gây Sát Thương Cấu Tố bằng <color=#158bdb>[Effect1Para,1]%</color> Tấn Công của bản thân lên một đơn vị địch được chọn;\nSau khi dùng Tuyệt Kỹ, gây thêm Sát Thương Cấu Tố bổ sung bằng <color=#158bdb>[Effect2Para,1]%</color> Tấn Công của bản thân lên đơn vị địch trúng đòn; sát thương bổ sung này có thể Bạo Kích, không gây xuyên.",
+      "status": "TRANSLATED"
+    },
+    "V018703_1": {
+      "character_id": "V0187",
+      "group_id": "V018703",
+      "skill_name_cn": "鳞生银翼",
+      "skill_name_vi": "Lân Sinh Ngân Dực",
+      "desc_cn": "每当我方器者由于自身技能效果消耗生命值时，银摩竭获得<color=#158bdb>1</color>层<color=#ff6724>化龙愿</color>状态；\n<color=#ff6724>化龙愿</color>状态每叠加至<color=#158bdb>8</color>层时，消耗全部该状态，使自身按顺序获得不同阶段的<color=#ff6724>龙形</color>状态；\n自身获得任意阶段的<color=#ff6724>龙形</color>状态时，使自身立即获得额外回合<color=#158bdb>1</color>次，此效果每轮次最多可触发<color=#158bdb>3</color>次；\n<color=#ff6724>龙形·一</color>、<color=#ff6724>龙形·二</color>和<color=#ff6724>龙形·三</color>状态可叠加；\n每轮次开始前，清空自身全部<color=#ff6724>化龙愿</color>状态并使<color=#ff6724>龙形</color>状态按倒序减少<color=#158bdb>1</color>个阶段。\n{Buff_V0187_PassiveSkillA_Buff2}{Buff_V0187_PassiveSkillA_Buff3}{Buff_V0187_PassiveSkillA_Buff4}",
+      "desc_vi": "Mỗi khi một Khí Giả phe ta tiêu hao Sinh Mệnh do hiệu ứng kỹ năng của chính mình, Ngân Ma Kiệt nhận <color=#158bdb>1</color> tầng <color=#ff6724>Hóa Long Nguyện</color>;\nMỗi khi <color=#ff6724>Hóa Long Nguyện</color> cộng dồn đủ <color=#158bdb>8</color> tầng, tiêu hao toàn bộ trạng thái này để bản thân lần lượt nhận <color=#ff6724>Long Hình</color> ở giai đoạn tiếp theo;\nKhi bản thân nhận <color=#ff6724>Long Hình</color> ở bất kỳ giai đoạn nào, lập tức nhận thêm <color=#158bdb>1</color> lượt; hiệu ứng này mỗi vòng tối đa kích hoạt <color=#158bdb>3</color> lần;\nCác trạng thái <color=#ff6724>Long Hình · Nhất</color>, <color=#ff6724>Long Hình · Nhị</color> và <color=#ff6724>Long Hình · Tam</color> có thể cùng tồn tại;\nTrước khi mỗi vòng bắt đầu, xóa toàn bộ <color=#ff6724>Hóa Long Nguyện</color> của bản thân và giảm <color=#ff6724>Long Hình</color> đi <color=#158bdb>1</color> giai đoạn theo thứ tự ngược lại.\n{Buff_V0187_PassiveSkillA_Buff2}{Buff_V0187_PassiveSkillA_Buff3}{Buff_V0187_PassiveSkillA_Buff4}",
+      "status": "TRANSLATED"
+    },
+    "V018703_2": {
+      "character_id": "V0187",
+      "group_id": "V018703",
+      "skill_name_cn": "鳞生银翼",
+      "skill_name_vi": "Lân Sinh Ngân Dực",
+      "desc_cn": "每当我方器者由于自身技能效果消耗生命值时，银摩竭获得<color=#158bdb>1</color>层<color=#ff6724>化龙愿</color>状态；\n<color=#ff6724>化龙愿</color>状态每叠加至<color=#158bdb>8</color>层时，消耗全部该状态，使自身按顺序获得不同阶段的<color=#ff6724>龙形</color>状态；\n自身获得任意阶段的<color=#ff6724>龙形</color>状态时，使自身立即获得额外回合<color=#158bdb>1</color>次，此效果每轮次最多可触发<color=#158bdb>3</color>次；\n<color=#ff6724>龙形·一</color>、<color=#ff6724>龙形·二</color>和<color=#ff6724>龙形·三</color>状态可叠加；\n每轮次开始前，清空自身全部<color=#ff6724>化龙愿</color>状态并使<color=#ff6724>龙形</color>状态按倒序减少<color=#158bdb>1</color>个阶段。\n{Buff_V0187_PassiveSkillA_Buff2}{Buff_V0187_PassiveSkillA_Buff3}{Buff_V0187_PassiveSkillA_Buff4}",
+      "desc_vi": "Mỗi khi một Khí Giả phe ta tiêu hao Sinh Mệnh do hiệu ứng kỹ năng của chính mình, Ngân Ma Kiệt nhận <color=#158bdb>1</color> tầng <color=#ff6724>Hóa Long Nguyện</color>;\nMỗi khi <color=#ff6724>Hóa Long Nguyện</color> cộng dồn đủ <color=#158bdb>8</color> tầng, tiêu hao toàn bộ trạng thái này để bản thân lần lượt nhận <color=#ff6724>Long Hình</color> ở giai đoạn tiếp theo;\nKhi bản thân nhận <color=#ff6724>Long Hình</color> ở bất kỳ giai đoạn nào, lập tức nhận thêm <color=#158bdb>1</color> lượt; hiệu ứng này mỗi vòng tối đa kích hoạt <color=#158bdb>3</color> lần;\nCác trạng thái <color=#ff6724>Long Hình · Nhất</color>, <color=#ff6724>Long Hình · Nhị</color> và <color=#ff6724>Long Hình · Tam</color> có thể cùng tồn tại;\nTrước khi mỗi vòng bắt đầu, xóa toàn bộ <color=#ff6724>Hóa Long Nguyện</color> của bản thân và giảm <color=#ff6724>Long Hình</color> đi <color=#158bdb>1</color> giai đoạn theo thứ tự ngược lại.\n{Buff_V0187_PassiveSkillA_Buff2}{Buff_V0187_PassiveSkillA_Buff3}{Buff_V0187_PassiveSkillA_Buff4}",
+      "status": "TRANSLATED"
+    },
+    "V018703_3": {
+      "character_id": "V0187",
+      "group_id": "V018703",
+      "skill_name_cn": "鳞生银翼",
+      "skill_name_vi": "Lân Sinh Ngân Dực",
+      "desc_cn": "每当我方器者由于自身技能效果消耗生命值时，银摩竭获得<color=#158bdb>1</color>层<color=#ff6724>化龙愿</color>状态；\n<color=#ff6724>化龙愿</color>状态每叠加至<color=#158bdb>8</color>层时，消耗全部该状态，使自身按顺序获得不同阶段的<color=#ff6724>龙形</color>状态；\n自身获得任意阶段的<color=#ff6724>龙形</color>状态时，使自身立即获得额外回合<color=#158bdb>1</color>次，此效果每轮次最多可触发<color=#158bdb>3</color>次；\n<color=#ff6724>龙形·一</color>、<color=#ff6724>龙形·二</color>和<color=#ff6724>龙形·三</color>状态可叠加；\n每轮次开始前，清空自身全部<color=#ff6724>化龙愿</color>状态并使<color=#ff6724>龙形</color>状态按倒序减少<color=#158bdb>1</color>个阶段。\n{Buff_V0187_PassiveSkillA_Buff2}{Buff_V0187_PassiveSkillA_Buff3}{Buff_V0187_PassiveSkillA_Buff4}",
+      "desc_vi": "Mỗi khi một Khí Giả phe ta tiêu hao Sinh Mệnh do hiệu ứng kỹ năng của chính mình, Ngân Ma Kiệt nhận <color=#158bdb>1</color> tầng <color=#ff6724>Hóa Long Nguyện</color>;\nMỗi khi <color=#ff6724>Hóa Long Nguyện</color> cộng dồn đủ <color=#158bdb>8</color> tầng, tiêu hao toàn bộ trạng thái này để bản thân lần lượt nhận <color=#ff6724>Long Hình</color> ở giai đoạn tiếp theo;\nKhi bản thân nhận <color=#ff6724>Long Hình</color> ở bất kỳ giai đoạn nào, lập tức nhận thêm <color=#158bdb>1</color> lượt; hiệu ứng này mỗi vòng tối đa kích hoạt <color=#158bdb>3</color> lần;\nCác trạng thái <color=#ff6724>Long Hình · Nhất</color>, <color=#ff6724>Long Hình · Nhị</color> và <color=#ff6724>Long Hình · Tam</color> có thể cùng tồn tại;\nTrước khi mỗi vòng bắt đầu, xóa toàn bộ <color=#ff6724>Hóa Long Nguyện</color> của bản thân và giảm <color=#ff6724>Long Hình</color> đi <color=#158bdb>1</color> giai đoạn theo thứ tự ngược lại.\n{Buff_V0187_PassiveSkillA_Buff2}{Buff_V0187_PassiveSkillA_Buff3}{Buff_V0187_PassiveSkillA_Buff4}",
+      "status": "TRANSLATED"
+    },
+    "V018704_1": {
+      "character_id": "V0187",
+      "group_id": "V018704",
+      "skill_name_cn": "祥纹鎏金",
+      "skill_name_vi": "Tường Văn Lưu Kim",
+      "desc_cn": "进入战斗后，自身攻击力提高，数值为最大生命值的<color=#158bdb>[Effect1Para,1]%</color>，此数值跟随自身最大生命值变化而变化；\n自身每次行动前，刷新属性增益类状态的持续时间；\n自身进行常击前，使受击敌方单位获得<color=#158bdb>1</color>层<color=#ff6724>掌舵</color>和<color=#ff6724>酩酊</color>状态；\n自身职业技能造成伤害前，使受击敌方单位获得<color=#158bdb>2</color>层<color=#ff6724>掌舵</color>和<color=#ff6724>酩酊</color>状态；\n处于<color=#ff6724>船员</color>状态的友方单位造成额外伤害前，使受击敌方单位获得<color=#158bdb>1</color>层<color=#ff6724>掌舵</color>状态；\n处于<color=#ff6724>酩酊</color>状态的敌方单位行动结束时，若其位于银摩竭的<color=#158bdb>周围1格</color>内，则使银摩竭获得<color=#ff6724>驰桂海·帆</color>状态；\n处于<color=#ff6724>酩酊</color>状态的敌方单位，若其<color=#ff6724>掌舵</color>状态叠加至<color=#158bdb>6</color>层，则银摩竭获得<color=#ff6724>驰桂海·帆</color>状态，此效果每个敌方单位每轮次最多可触发<color=#158bdb>1</color>次。\n{Buff_V0187_PassiveSkillC_Buff1}{Buff_V0187_PassiveSkillC_Buff2}{Buff_V0187_PassiveSkillC_Buff3}",
+      "desc_vi": "Sau khi vào trận, Tấn Công của bản thân tăng thêm một lượng bằng <color=#158bdb>[Effect1Para,1]%</color> Sinh Mệnh tối đa; giá trị này thay đổi theo Sinh Mệnh tối đa của bản thân;\nTrước mỗi lần hành động, làm mới thời gian duy trì của các trạng thái tăng thuộc tính trên bản thân;\nTrước khi bản thân Đánh thường, khiến đơn vị địch trúng đòn nhận <color=#158bdb>1</color> tầng <color=#ff6724>Chưởng Đà</color> và <color=#ff6724>Mính Đính</color>;\nTrước khi Kỹ Năng Nghề của bản thân gây sát thương, khiến đơn vị địch trúng đòn nhận <color=#158bdb>2</color> tầng <color=#ff6724>Chưởng Đà</color> và <color=#ff6724>Mính Đính</color>;\nTrước khi đồng minh đang có <color=#ff6724>Thuyền Viên</color> gây sát thương bổ sung, khiến đơn vị địch trúng đòn nhận <color=#158bdb>1</color> tầng <color=#ff6724>Chưởng Đà</color>;\nKhi đơn vị địch đang có <color=#ff6724>Mính Đính</color> kết thúc hành động, nếu nó ở trong <color=#158bdb>1 ô xung quanh</color> Ngân Ma Kiệt, Ngân Ma Kiệt nhận trạng thái <color=#ff6724>Trì Quế Hải · Phàm</color>;\nNếu đơn vị địch đang có <color=#ff6724>Mính Đính</color> bị cộng dồn <color=#ff6724>Chưởng Đà</color> đủ <color=#158bdb>6</color> tầng, Ngân Ma Kiệt nhận trạng thái <color=#ff6724>Trì Quế Hải · Phàm</color>; hiệu ứng này với mỗi đơn vị địch, mỗi vòng tối đa kích hoạt <color=#158bdb>1</color> lần.\n{Buff_V0187_PassiveSkillC_Buff1}{Buff_V0187_PassiveSkillC_Buff2}{Buff_V0187_PassiveSkillC_Buff3}",
+      "status": "TRANSLATED"
+    },
+    "V018704_2": {
+      "character_id": "V0187",
+      "group_id": "V018704",
+      "skill_name_cn": "祥纹鎏金",
+      "skill_name_vi": "Tường Văn Lưu Kim",
+      "desc_cn": "进入战斗后，自身攻击力提高，数值为最大生命值的<color=#158bdb>[Effect1Para,1]%</color>，此数值跟随自身最大生命值变化而变化；\n自身每次行动前，刷新属性增益类状态的持续时间；\n自身进行常击前，使受击敌方单位获得<color=#158bdb>1</color>层<color=#ff6724>掌舵</color>和<color=#ff6724>酩酊</color>状态；\n自身职业技能造成伤害前，使受击敌方单位获得<color=#158bdb>2</color>层<color=#ff6724>掌舵</color>和<color=#ff6724>酩酊</color>状态；\n处于<color=#ff6724>船员</color>状态的友方单位造成额外伤害前，使受击敌方单位获得<color=#158bdb>1</color>层<color=#ff6724>掌舵</color>状态；\n处于<color=#ff6724>酩酊</color>状态的敌方单位行动结束时，若其位于银摩竭的<color=#158bdb>周围1格</color>内，则使银摩竭获得<color=#ff6724>驰桂海·帆</color>状态；\n处于<color=#ff6724>酩酊</color>状态的敌方单位，若其<color=#ff6724>掌舵</color>状态叠加至<color=#158bdb>6</color>层，则银摩竭获得<color=#ff6724>驰桂海·帆</color>状态，此效果每个敌方单位每轮次最多可触发<color=#158bdb>1</color>次。\n{Buff_V0187_PassiveSkillC_Buff1}{Buff_V0187_PassiveSkillC_Buff2}{Buff_V0187_PassiveSkillC_Buff3}",
+      "desc_vi": "Sau khi vào trận, Tấn Công của bản thân tăng thêm một lượng bằng <color=#158bdb>[Effect1Para,1]%</color> Sinh Mệnh tối đa; giá trị này thay đổi theo Sinh Mệnh tối đa của bản thân;\nTrước mỗi lần hành động, làm mới thời gian duy trì của các trạng thái tăng thuộc tính trên bản thân;\nTrước khi bản thân Đánh thường, khiến đơn vị địch trúng đòn nhận <color=#158bdb>1</color> tầng <color=#ff6724>Chưởng Đà</color> và <color=#ff6724>Mính Đính</color>;\nTrước khi Kỹ Năng Nghề của bản thân gây sát thương, khiến đơn vị địch trúng đòn nhận <color=#158bdb>2</color> tầng <color=#ff6724>Chưởng Đà</color> và <color=#ff6724>Mính Đính</color>;\nTrước khi đồng minh đang có <color=#ff6724>Thuyền Viên</color> gây sát thương bổ sung, khiến đơn vị địch trúng đòn nhận <color=#158bdb>1</color> tầng <color=#ff6724>Chưởng Đà</color>;\nKhi đơn vị địch đang có <color=#ff6724>Mính Đính</color> kết thúc hành động, nếu nó ở trong <color=#158bdb>1 ô xung quanh</color> Ngân Ma Kiệt, Ngân Ma Kiệt nhận trạng thái <color=#ff6724>Trì Quế Hải · Phàm</color>;\nNếu đơn vị địch đang có <color=#ff6724>Mính Đính</color> bị cộng dồn <color=#ff6724>Chưởng Đà</color> đủ <color=#158bdb>6</color> tầng, Ngân Ma Kiệt nhận trạng thái <color=#ff6724>Trì Quế Hải · Phàm</color>; hiệu ứng này với mỗi đơn vị địch, mỗi vòng tối đa kích hoạt <color=#158bdb>1</color> lần.\n{Buff_V0187_PassiveSkillC_Buff1}{Buff_V0187_PassiveSkillC_Buff2}{Buff_V0187_PassiveSkillC_Buff3}",
+      "status": "TRANSLATED"
+    },
+    "V018704_3": {
+      "character_id": "V0187",
+      "group_id": "V018704",
+      "skill_name_cn": "祥纹鎏金",
+      "skill_name_vi": "Tường Văn Lưu Kim",
+      "desc_cn": "进入战斗后，自身攻击力提高，数值为最大生命值的<color=#158bdb>[Effect1Para,1]%</color>，此数值跟随自身最大生命值变化而变化；\n自身每次行动前，刷新属性增益类状态的持续时间；\n自身进行常击前，使受击敌方单位获得<color=#158bdb>1</color>层<color=#ff6724>掌舵</color>和<color=#ff6724>酩酊</color>状态；\n自身职业技能造成伤害前，使受击敌方单位获得<color=#158bdb>2</color>层<color=#ff6724>掌舵</color>和<color=#ff6724>酩酊</color>状态；\n处于<color=#ff6724>船员</color>状态的友方单位造成额外伤害前，使受击敌方单位获得<color=#158bdb>1</color>层<color=#ff6724>掌舵</color>状态；\n处于<color=#ff6724>酩酊</color>状态的敌方单位行动结束时，若其位于银摩竭的<color=#158bdb>周围1格</color>内，则使银摩竭获得<color=#ff6724>驰桂海·帆</color>状态；\n处于<color=#ff6724>酩酊</color>状态的敌方单位，若其<color=#ff6724>掌舵</color>状态叠加至<color=#158bdb>6</color>层，则银摩竭获得<color=#ff6724>驰桂海·帆</color>状态，此效果每个敌方单位每轮次最多可触发<color=#158bdb>1</color>次。\n{Buff_V0187_PassiveSkillC_Buff1}{Buff_V0187_PassiveSkillC_Buff2}{Buff_V0187_PassiveSkillC_Buff3}",
+      "desc_vi": "Sau khi vào trận, Tấn Công của bản thân tăng thêm một lượng bằng <color=#158bdb>[Effect1Para,1]%</color> Sinh Mệnh tối đa; giá trị này thay đổi theo Sinh Mệnh tối đa của bản thân;\nTrước mỗi lần hành động, làm mới thời gian duy trì của các trạng thái tăng thuộc tính trên bản thân;\nTrước khi bản thân Đánh thường, khiến đơn vị địch trúng đòn nhận <color=#158bdb>1</color> tầng <color=#ff6724>Chưởng Đà</color> và <color=#ff6724>Mính Đính</color>;\nTrước khi Kỹ Năng Nghề của bản thân gây sát thương, khiến đơn vị địch trúng đòn nhận <color=#158bdb>2</color> tầng <color=#ff6724>Chưởng Đà</color> và <color=#ff6724>Mính Đính</color>;\nTrước khi đồng minh đang có <color=#ff6724>Thuyền Viên</color> gây sát thương bổ sung, khiến đơn vị địch trúng đòn nhận <color=#158bdb>1</color> tầng <color=#ff6724>Chưởng Đà</color>;\nKhi đơn vị địch đang có <color=#ff6724>Mính Đính</color> kết thúc hành động, nếu nó ở trong <color=#158bdb>1 ô xung quanh</color> Ngân Ma Kiệt, Ngân Ma Kiệt nhận trạng thái <color=#ff6724>Trì Quế Hải · Phàm</color>;\nNếu đơn vị địch đang có <color=#ff6724>Mính Đính</color> bị cộng dồn <color=#ff6724>Chưởng Đà</color> đủ <color=#158bdb>6</color> tầng, Ngân Ma Kiệt nhận trạng thái <color=#ff6724>Trì Quế Hải · Phàm</color>; hiệu ứng này với mỗi đơn vị địch, mỗi vòng tối đa kích hoạt <color=#158bdb>1</color> lần.\n{Buff_V0187_PassiveSkillC_Buff1}{Buff_V0187_PassiveSkillC_Buff2}{Buff_V0187_PassiveSkillC_Buff3}",
+      "status": "TRANSLATED"
+    },
+    "V018705_1": {
+      "character_id": "V0187",
+      "group_id": "V018705",
+      "skill_name_cn": "翻江酒船",
+      "skill_name_vi": "Phiên Giang Tửu Thuyền",
+      "desc_cn": "进入战斗后，首个由于自身技能效果消耗生命值的友方器者获得<color=#ff6724>船员</color>状态；\n银摩竭位于<color=#ff6724>船员</color>状态友方单位的<color=#158bdb>周围4格</color>时：银摩竭受到伤害前，处于<color=#ff6724>船员</color>状态的友方单位消耗自身当前生命值的<color=#158bdb>5%</color>，使自身获得<color=#158bdb>1</color>层<color=#ff6724>鱼龙船</color>状态，并使银摩竭在受到伤害前回复已损失生命值的<color=#158bdb>50%</color>。\n{Buff_V0187_PassiveSkillB_Buff1}{Buff_V0187_PassiveSkillB_Buff3}{Buff_V0187_PassiveSkillB_Buff4}",
+      "desc_vi": "Sau khi vào trận, Khí Giả phe ta đầu tiên tiêu hao Sinh Mệnh do hiệu ứng kỹ năng của chính mình sẽ nhận trạng thái <color=#ff6724>Thuyền Viên</color>;\nKhi Ngân Ma Kiệt ở trong <color=#158bdb>4 ô xung quanh</color> đồng minh đang có <color=#ff6724>Thuyền Viên</color>: trước khi Ngân Ma Kiệt chịu sát thương, đồng minh đang có <color=#ff6724>Thuyền Viên</color> tiêu hao <color=#158bdb>5%</color> Sinh Mệnh hiện tại của mình để nhận <color=#158bdb>1</color> tầng <color=#ff6724>Ngư Long Thuyền</color>, đồng thời giúp Ngân Ma Kiệt hồi <color=#158bdb>50%</color> Sinh Mệnh đã mất trước khi chịu sát thương.\n{Buff_V0187_PassiveSkillB_Buff1}{Buff_V0187_PassiveSkillB_Buff3}{Buff_V0187_PassiveSkillB_Buff4}",
+      "status": "TRANSLATED"
+    },
+    "V018705_2": {
+      "character_id": "V0187",
+      "group_id": "V018705",
+      "skill_name_cn": "翻江酒船",
+      "skill_name_vi": "Phiên Giang Tửu Thuyền",
+      "desc_cn": "进入战斗后，首个由于自身技能效果消耗生命值的友方器者获得<color=#ff6724>船员</color>状态；\n银摩竭位于<color=#ff6724>船员</color>状态友方单位的<color=#158bdb>周围4格</color>时：银摩竭受到伤害前，处于<color=#ff6724>船员</color>状态的友方单位消耗自身当前生命值的<color=#158bdb>5%</color>，使自身获得<color=#158bdb>1</color>层<color=#ff6724>鱼龙船</color>状态，并使银摩竭在受到伤害前回复已损失生命值的<color=#158bdb>50%</color>。\n{Buff_V0187_PassiveSkillB_Buff1}{Buff_V0187_PassiveSkillB_Buff3}{Buff_V0187_PassiveSkillB_Buff4}",
+      "desc_vi": "Sau khi vào trận, Khí Giả phe ta đầu tiên tiêu hao Sinh Mệnh do hiệu ứng kỹ năng của chính mình sẽ nhận trạng thái <color=#ff6724>Thuyền Viên</color>;\nKhi Ngân Ma Kiệt ở trong <color=#158bdb>4 ô xung quanh</color> đồng minh đang có <color=#ff6724>Thuyền Viên</color>: trước khi Ngân Ma Kiệt chịu sát thương, đồng minh đang có <color=#ff6724>Thuyền Viên</color> tiêu hao <color=#158bdb>5%</color> Sinh Mệnh hiện tại của mình để nhận <color=#158bdb>1</color> tầng <color=#ff6724>Ngư Long Thuyền</color>, đồng thời giúp Ngân Ma Kiệt hồi <color=#158bdb>50%</color> Sinh Mệnh đã mất trước khi chịu sát thương.\n{Buff_V0187_PassiveSkillB_Buff1}{Buff_V0187_PassiveSkillB_Buff3}{Buff_V0187_PassiveSkillB_Buff4}",
+      "status": "TRANSLATED"
+    },
+    "V018705_3": {
+      "character_id": "V0187",
+      "group_id": "V018705",
+      "skill_name_cn": "翻江酒船",
+      "skill_name_vi": "Phiên Giang Tửu Thuyền",
+      "desc_cn": "进入战斗后，首个由于自身技能效果消耗生命值的友方器者获得<color=#ff6724>船员</color>状态；\n银摩竭位于<color=#ff6724>船员</color>状态友方单位的<color=#158bdb>周围4格</color>时：银摩竭受到伤害前，处于<color=#ff6724>船员</color>状态的友方单位消耗自身当前生命值的<color=#158bdb>5%</color>，使自身获得<color=#158bdb>1</color>层<color=#ff6724>鱼龙船</color>状态，并使银摩竭在受到伤害前回复已损失生命值的<color=#158bdb>50%</color>。\n{Buff_V0187_PassiveSkillB_Buff1}{Buff_V0187_PassiveSkillB_Buff3}{Buff_V0187_PassiveSkillB_Buff4}",
+      "desc_vi": "Sau khi vào trận, Khí Giả phe ta đầu tiên tiêu hao Sinh Mệnh do hiệu ứng kỹ năng của chính mình sẽ nhận trạng thái <color=#ff6724>Thuyền Viên</color>;\nKhi Ngân Ma Kiệt ở trong <color=#158bdb>4 ô xung quanh</color> đồng minh đang có <color=#ff6724>Thuyền Viên</color>: trước khi Ngân Ma Kiệt chịu sát thương, đồng minh đang có <color=#ff6724>Thuyền Viên</color> tiêu hao <color=#158bdb>5%</color> Sinh Mệnh hiện tại của mình để nhận <color=#158bdb>1</color> tầng <color=#ff6724>Ngư Long Thuyền</color>, đồng thời giúp Ngân Ma Kiệt hồi <color=#158bdb>50%</color> Sinh Mệnh đã mất trước khi chịu sát thương.\n{Buff_V0187_PassiveSkillB_Buff1}{Buff_V0187_PassiveSkillB_Buff3}{Buff_V0187_PassiveSkillB_Buff4}",
+      "status": "TRANSLATED"
+    },
+    "V018705ex_1": {
+      "character_id": "V0187",
+      "group_id": "V018705ex",
+      "skill_name_cn": "翻江酒船-超群",
+      "skill_name_vi": "Phiên Giang Tửu Thuyền - Siêu Quần",
+      "desc_cn": "进入战斗后，首个由于自身技能效果消耗生命值的友方器者获得<color=#ff6724>船员</color>状态；\n银摩竭位于<color=#ff6724>船员</color>状态友方单位的<color=#158bdb>周围4格</color>时：银摩竭受到伤害前，处于<color=#ff6724>船员</color>状态的友方单位消耗自身当前生命值的<color=#158bdb>5%</color>，使自身获得<color=#158bdb>1</color>层<color=#ff6724>鱼龙船</color>状态，并使银摩竭在受到伤害前回复已损失生命值的<color=#158bdb>50%</color>。\n当自身处于<color=#ff6724>龙形·三</color>状态时，若使用绝技后触发<color=#ff6724>錾花</color>状态，则自身行动后立即获得<color=#ff6724>驰桂海·舵</color>状态。\n{Buff_V0187_PassiveSkillB_Buff1}{Buff_V0187_PassiveSkillB_Buff3}{Buff_V0187_PassiveSkillB_Buff4}{Buff_V0187_PassiveSkillAex_Buff1}",
+      "desc_vi": "Sau khi vào trận, Khí Giả phe ta đầu tiên tiêu hao Sinh Mệnh do hiệu ứng kỹ năng của chính mình sẽ nhận trạng thái <color=#ff6724>Thuyền Viên</color>;\nKhi Ngân Ma Kiệt ở trong <color=#158bdb>4 ô xung quanh</color> đồng minh đang có <color=#ff6724>Thuyền Viên</color>: trước khi Ngân Ma Kiệt chịu sát thương, đồng minh đang có <color=#ff6724>Thuyền Viên</color> tiêu hao <color=#158bdb>5%</color> Sinh Mệnh hiện tại của mình để nhận <color=#158bdb>1</color> tầng <color=#ff6724>Ngư Long Thuyền</color>, đồng thời giúp Ngân Ma Kiệt hồi <color=#158bdb>50%</color> Sinh Mệnh đã mất trước khi chịu sát thương.\nKhi bản thân đang có <color=#ff6724>Long Hình · Tam</color>, nếu sau khi dùng Tuyệt Kỹ kích hoạt trạng thái <color=#ff6724>Trạm Hoa</color>, bản thân lập tức nhận trạng thái <color=#ff6724>Trì Quế Hải · Đà</color> sau khi hành động.\n{Buff_V0187_PassiveSkillB_Buff1}{Buff_V0187_PassiveSkillB_Buff3}{Buff_V0187_PassiveSkillB_Buff4}{Buff_V0187_PassiveSkillAex_Buff1}",
+      "status": "TRANSLATED"
+    },
+    "V018705ex_2": {
+      "character_id": "V0187",
+      "group_id": "V018705ex",
+      "skill_name_cn": "翻江酒船-超群",
+      "skill_name_vi": "Phiên Giang Tửu Thuyền - Siêu Quần",
+      "desc_cn": "进入战斗后，首个由于自身技能效果消耗生命值的友方器者获得<color=#ff6724>船员</color>状态；\n银摩竭位于<color=#ff6724>船员</color>状态友方单位的<color=#158bdb>周围4格</color>时：银摩竭受到伤害前，处于<color=#ff6724>船员</color>状态的友方单位消耗自身当前生命值的<color=#158bdb>5%</color>，使自身获得<color=#158bdb>1</color>层<color=#ff6724>鱼龙船</color>状态，并使银摩竭在受到伤害前回复已损失生命值的<color=#158bdb>50%</color>。\n当自身处于<color=#ff6724>龙形·三</color>状态时，若使用绝技后触发<color=#ff6724>錾花</color>状态，则自身行动后立即获得<color=#ff6724>驰桂海·舵</color>状态。\n{Buff_V0187_PassiveSkillB_Buff1}{Buff_V0187_PassiveSkillB_Buff3}{Buff_V0187_PassiveSkillB_Buff4}{Buff_V0187_PassiveSkillAex_Buff1}",
+      "desc_vi": "Sau khi vào trận, Khí Giả phe ta đầu tiên tiêu hao Sinh Mệnh do hiệu ứng kỹ năng của chính mình sẽ nhận trạng thái <color=#ff6724>Thuyền Viên</color>;\nKhi Ngân Ma Kiệt ở trong <color=#158bdb>4 ô xung quanh</color> đồng minh đang có <color=#ff6724>Thuyền Viên</color>: trước khi Ngân Ma Kiệt chịu sát thương, đồng minh đang có <color=#ff6724>Thuyền Viên</color> tiêu hao <color=#158bdb>5%</color> Sinh Mệnh hiện tại của mình để nhận <color=#158bdb>1</color> tầng <color=#ff6724>Ngư Long Thuyền</color>, đồng thời giúp Ngân Ma Kiệt hồi <color=#158bdb>50%</color> Sinh Mệnh đã mất trước khi chịu sát thương.\nKhi bản thân đang có <color=#ff6724>Long Hình · Tam</color>, nếu sau khi dùng Tuyệt Kỹ kích hoạt trạng thái <color=#ff6724>Trạm Hoa</color>, bản thân lập tức nhận trạng thái <color=#ff6724>Trì Quế Hải · Đà</color> sau khi hành động.\n{Buff_V0187_PassiveSkillB_Buff1}{Buff_V0187_PassiveSkillB_Buff3}{Buff_V0187_PassiveSkillB_Buff4}{Buff_V0187_PassiveSkillAex_Buff1}",
+      "status": "TRANSLATED"
+    },
+    "V018705ex_3": {
+      "character_id": "V0187",
+      "group_id": "V018705ex",
+      "skill_name_cn": "翻江酒船-超群",
+      "skill_name_vi": "Phiên Giang Tửu Thuyền - Siêu Quần",
+      "desc_cn": "进入战斗后，首个由于自身技能效果消耗生命值的友方器者获得<color=#ff6724>船员</color>状态；\n银摩竭位于<color=#ff6724>船员</color>状态友方单位的<color=#158bdb>周围4格</color>时：银摩竭受到伤害前，处于<color=#ff6724>船员</color>状态的友方单位消耗自身当前生命值的<color=#158bdb>5%</color>，使自身获得<color=#158bdb>1</color>层<color=#ff6724>鱼龙船</color>状态，并使银摩竭在受到伤害前回复已损失生命值的<color=#158bdb>50%</color>。\n当自身处于<color=#ff6724>龙形·三</color>状态时，若使用绝技后触发<color=#ff6724>錾花</color>状态，则自身行动后立即获得<color=#ff6724>驰桂海·舵</color>状态。\n{Buff_V0187_PassiveSkillB_Buff1}{Buff_V0187_PassiveSkillB_Buff3}{Buff_V0187_PassiveSkillB_Buff4}{Buff_V0187_PassiveSkillAex_Buff1}",
+      "desc_vi": "Sau khi vào trận, Khí Giả phe ta đầu tiên tiêu hao Sinh Mệnh do hiệu ứng kỹ năng của chính mình sẽ nhận trạng thái <color=#ff6724>Thuyền Viên</color>;\nKhi Ngân Ma Kiệt ở trong <color=#158bdb>4 ô xung quanh</color> đồng minh đang có <color=#ff6724>Thuyền Viên</color>: trước khi Ngân Ma Kiệt chịu sát thương, đồng minh đang có <color=#ff6724>Thuyền Viên</color> tiêu hao <color=#158bdb>5%</color> Sinh Mệnh hiện tại của mình để nhận <color=#158bdb>1</color> tầng <color=#ff6724>Ngư Long Thuyền</color>, đồng thời giúp Ngân Ma Kiệt hồi <color=#158bdb>50%</color> Sinh Mệnh đã mất trước khi chịu sát thương.\nKhi bản thân đang có <color=#ff6724>Long Hình · Tam</color>, nếu sau khi dùng Tuyệt Kỹ kích hoạt trạng thái <color=#ff6724>Trạm Hoa</color>, bản thân lập tức nhận trạng thái <color=#ff6724>Trì Quế Hải · Đà</color> sau khi hành động.\n{Buff_V0187_PassiveSkillB_Buff1}{Buff_V0187_PassiveSkillB_Buff3}{Buff_V0187_PassiveSkillB_Buff4}{Buff_V0187_PassiveSkillAex_Buff1}",
+      "status": "TRANSLATED"
+    },
+    "V018711_1": {
+      "character_id": "V0187",
+      "group_id": "V018711",
+      "skill_name_cn": "摩竭载酒",
+      "skill_name_vi": "Ma Kiệt Tải Tửu",
+      "desc_cn": "选定自身十字方向的地块进行冲刺，冲刺最大距离为<color=#158bdb>4</color>格，消耗当前生命值的<color=#158bdb>10%</color>，对冲刺路径上的敌方全体造成自身攻击力<color=#158bdb>[Effect1Para,1]%</color>的构素伤害。",
+      "desc_vi": "Chọn một ô theo hướng chữ thập của bản thân để lướt tới, khoảng cách lướt tối đa <color=#158bdb>4</color> ô; tiêu hao <color=#158bdb>10%</color> Sinh Mệnh hiện tại, gây Sát Thương Cấu Tố bằng <color=#158bdb>[Effect1Para,1]%</color> Tấn Công của bản thân lên toàn bộ địch trên đường lướt.",
+      "status": "TRANSLATED"
+    },
+    "S0123061": {
+      "character_id": "S0123",
+      "group_id": "S012306",
+      "skill_name_cn": "世上最小的海",
+      "skill_name_vi": "Thế Thượng Tối Tiểu Chi Hải",
+      "desc_cn": "使用绝技时，自身额外填充<color=#158bdb>2</color>枚<color=#ff6724>礼弹</color>，并使选定的友方单位获得持续<color=#158bdb>2</color>回合的<color=#ff6724>小小画框</color>状态；\n我方任意单位进行警戒攻击前，若海水江崖炉<color=#ff6724>礼弹</color>数量大于等于<color=#158bdb>3</color>，则海水江崖炉额外消耗<color=#158bdb>1</color>枚<color=#ff6724>礼弹</color>，使受击敌方单位受到的该次警戒攻击伤害提高<color=#158bdb>30%</color>；\n被动技能<color=#ff6724>安定</color>效果更新：海水江崖炉填充<color=#ff6724>礼弹</color>概率变为<color=#158bdb>100%</color>，且能量回复效果无触发次数限制；\n自身可对当前生命值为<color=#158bdb>100%</color>的友方单位进行警戒治疗；\n自身对友方单位进行任意治疗后，若该单位当前生命值为<color=#158bdb>100%</color>，则使其获得<color=#ff6724>无尽海</color>状态。{Buff_S0123_hz_2}{Buff_S0123_hz_5_2}",
+      "desc_vi": "Khi dùng Tuyệt Kỹ, bản thân nạp thêm <color=#158bdb>2</color> viên <color=#ff6724>Lễ Đạn</color>, đồng thời khiến đồng minh được chọn nhận trạng thái <color=#ff6724>Tiểu Tiểu Họa Khuông</color> kéo dài <color=#158bdb>2</color> lượt;\nTrước khi bất kỳ đơn vị phe ta nào tấn công Cảnh Giới, nếu Hải Thủy Giang Nhai Lư có từ <color=#158bdb>3</color> viên <color=#ff6724>Lễ Đạn</color> trở lên, Hải Thủy Giang Nhai Lư tiêu hao thêm <color=#158bdb>1</color> viên <color=#ff6724>Lễ Đạn</color> để sát thương tấn công Cảnh Giới lần đó mà đơn vị địch trúng đòn phải chịu tăng <color=#158bdb>30%</color>;\nHiệu ứng của Nội tại <color=#ff6724>An Định</color> được cập nhật: xác suất Hải Thủy Giang Nhai Lư nạp <color=#ff6724>Lễ Đạn</color> trở thành <color=#158bdb>100%</color>, và hiệu ứng hồi Năng Lượng không còn giới hạn số lần kích hoạt;\nBản thân có thể Cảnh Giới Trị Liệu cho đồng minh có Sinh Mệnh hiện tại là <color=#158bdb>100%</color>;\nSau khi bản thân trị liệu bất kỳ cho đồng minh, nếu Sinh Mệnh hiện tại của đơn vị đó là <color=#158bdb>100%</color>, khiến đơn vị đó nhận trạng thái <color=#ff6724>Vô Tận Hải</color>.{Buff_S0123_hz_2}{Buff_S0123_hz_5_2}",
+      "status": "TRANSLATED"
+    },
+    "W0165061": {
+      "character_id": "W0165",
+      "group_id": "W016506",
+      "skill_name_cn": "藕断丝连",
+      "skill_name_vi": "Ngẫu Đoạn Ti Liên",
+      "desc_cn": "被自身随行的友方单位生命偷取率增加<color=#158bdb>5%</color>，移动力增加<color=#158bdb>2</color>；\n被自身随行的友方单位进行常击和回击前，使该单位<color=#158bdb>周围3圈</color>的敌方全体受到的常击伤害和回击伤害提高<color=#158bdb>20%</color>，效果持续至该回合结束；\n自身使用绝技后，使<color=#158bdb>周围2格</color>内的友方全体获得<color=#158bdb>1</color>层持续<color=#158bdb>2</color>回合的<color=#ff6724>铁甲</color>和<color=#ff6724>裳衫</color>状态；\n被动技能<color=#ff6724>薄如蝉翼</color>的触发额外构素伤害的限制变为每回合最多触发<color=#158bdb>1</color>次；\n被动技能<color=#ff6724>轻若烟雾</color>中，自身获得<color=#ff6724>烟雾</color>状态的限制时间消除；\n我方器者每获得<color=#158bdb>1</color>层<color=#ff6724>蚕丝</color>状态，则使其造成的物理伤害增加<color=#158bdb>10%</color>，此效果最多可触发<color=#158bdb>3</color>次，持续2轮次。",
+      "desc_vi": "Đồng minh được bản thân đồng hành tăng <color=#158bdb>5%</color> Tỷ Lệ Hút Máu và <color=#158bdb>2</color> Lực di chuyển;\nTrước khi đồng minh được bản thân đồng hành Đánh thường hoặc Phản Kích, khiến toàn bộ địch trong <color=#158bdb>3 vòng xung quanh</color> đơn vị đó chịu thêm <color=#158bdb>20%</color> sát thương Đánh thường và sát thương Phản Kích, kéo dài đến hết lượt đó;\nSau khi bản thân dùng Tuyệt Kỹ, khiến toàn bộ đồng minh trong <color=#158bdb>2 ô xung quanh</color> nhận <color=#158bdb>1</color> tầng <color=#ff6724>Thiết Giáp</color> và <color=#ff6724>Thường Sam</color> kéo dài <color=#158bdb>2</color> lượt;\nGiới hạn kích hoạt Sát Thương Cấu Tố bổ sung của Nội tại <color=#ff6724>Bạc Như Thiền Dực</color> đổi thành mỗi lượt tối đa kích hoạt <color=#158bdb>1</color> lần;\nTrong Nội tại <color=#ff6724>Khinh Nhược Yên Vụ</color>, bỏ giới hạn thời gian nhận trạng thái <color=#ff6724>Yên Vụ</color> của bản thân;\nMỗi khi Khí Giả phe ta nhận <color=#158bdb>1</color> tầng <color=#ff6724>Tàm Ti</color>, Sát Thương Vật Lý mà Khí Giả đó gây ra tăng <color=#158bdb>10%</color>; hiệu ứng này tối đa kích hoạt <color=#158bdb>3</color> lần, kéo dài 2 vòng.",
+      "status": "TRANSLATED"
     }
   },
   "buffs": {
@@ -44935,6 +45152,141 @@
       "buff_desc_vi": "Khiến sát thương kỹ năng bản thân phải chịu ở <color=#158bdb>1</color> lần kế tiếp tăng <color=#158bdb>40%</color>;\nHiệu ứng này kéo dài suốt trận, bị xóa sau khi kích hoạt.",
       "classification_scope": "PLAYER_FACING",
       "status": "TRANSLATED"
+    },
+    "Buff_V0187_PassiveSkillA_Buff2": {
+      "group_root_id": "Buff_V0187_PassiveSkillA_Buff2",
+      "buff_name_cn": "<color=#ff6724>龙形·一</color>",
+      "buff_name_vi": "<color=#ff6724>Long Hình · Nhất</color>",
+      "buff_desc_cn": "处于此状态时，自身生命偷取率增加<color=#158bdb>[EffectParam,2]%</color>，移动力增加<color=#158bdb>[EffectParam,3]</color>；\n自身每次行动前，消耗当前生命值的<color=#158bdb>5%</color>。",
+      "buff_desc_vi": "Khi ở trạng thái này, Tỷ Lệ Hút Máu của bản thân tăng <color=#158bdb>[EffectParam,2]%</color>, Lực di chuyển tăng <color=#158bdb>[EffectParam,3]</color>;\nTrước mỗi lần hành động, bản thân tiêu hao <color=#158bdb>5%</color> Sinh Mệnh hiện tại.",
+      "classification_scope": "PLAYER_FACING",
+      "status": "TRANSLATED"
+    },
+    "Buff_V0187_PassiveSkillA_Buff3": {
+      "group_root_id": "Buff_V0187_PassiveSkillA_Buff3",
+      "buff_name_cn": "<color=#ff6724>龙形·二</color>",
+      "buff_name_vi": "<color=#ff6724>Long Hình · Nhị</color>",
+      "buff_desc_cn": "处于此状态时，自身暴击率增加<color=#158bdb>[EffectParam,2]%</color>，暴击伤害提高<color=#158bdb>[EffectParam,3]%</color>，且免疫全部控制类效果。",
+      "buff_desc_vi": "Khi ở trạng thái này, Tỷ Lệ Bạo Kích của bản thân tăng <color=#158bdb>[EffectParam,2]%</color>, Sát Thương Bạo Kích tăng <color=#158bdb>[EffectParam,3]%</color>, đồng thời miễn nhiễm mọi hiệu ứng khống chế.",
+      "classification_scope": "PLAYER_FACING",
+      "status": "TRANSLATED"
+    },
+    "Buff_V0187_PassiveSkillA_Buff4": {
+      "group_root_id": "Buff_V0187_PassiveSkillA_Buff4",
+      "buff_name_cn": "<color=#ff6724>龙形·三</color>",
+      "buff_name_vi": "<color=#ff6724>Long Hình · Tam</color>",
+      "buff_desc_cn": "自身绝技造成伤害前，使自身防御穿透提高基础贯穿概率的<color=#158bdb>[EffectParam,2]%</color>；\n自己使用绝技时，受击敌方单位每存在<color=#158bdb>1</color>层<color=#ff6724>掌舵</color>状态，则使绝技造成的额外构素伤害提升<color=#158bdb>1</color>倍。",
+      "buff_desc_vi": "Trước khi Tuyệt Kỹ của bản thân gây sát thương, Xuyên phòng ngự của bản thân tăng thêm <color=#158bdb>[EffectParam,2]%</color> xác suất xuyên cơ bản;\nKhi bản thân dùng Tuyệt Kỹ, đơn vị địch trúng đòn cứ có <color=#158bdb>1</color> tầng <color=#ff6724>Chưởng Đà</color> thì Sát Thương Cấu Tố bổ sung do Tuyệt Kỹ gây ra tăng thêm <color=#158bdb>1</color> lần.",
+      "classification_scope": "PLAYER_FACING",
+      "status": "TRANSLATED"
+    },
+    "Buff_V0187_PassiveSkillAex_Buff1": {
+      "group_root_id": "Buff_V0187_PassiveSkillAex_Buff1",
+      "buff_name_cn": "<color=#ff6724>驰桂海·舵</color>",
+      "buff_name_vi": "<color=#ff6724>Trì Quế Hải · Đà</color>",
+      "buff_desc_cn": "获得此状态时，自身立即获得额外回合<color=#158bdb>1</color>次，刷新全部技能冷却时间并获得<color=#158bdb>4</color>点能量，且该额外回合中，自身下<color=#158bdb>1</color>次造成伤害前，使受击单位获得<color=#158bdb>6</color>层<color=#ff6724>掌舵</color>状态；\n此效果每轮次最多可触发<color=#158bdb>1</color>次。",
+      "buff_desc_vi": "Khi nhận trạng thái này, bản thân lập tức nhận thêm <color=#158bdb>1</color> lượt, làm mới thời gian hồi của toàn bộ kỹ năng và nhận <color=#158bdb>4</color> điểm Năng Lượng; trong lượt thêm đó, trước lần gây sát thương kế tiếp (<color=#158bdb>1</color> lần), khiến đơn vị trúng đòn nhận <color=#158bdb>6</color> tầng <color=#ff6724>Chưởng Đà</color>;\nHiệu ứng này mỗi vòng tối đa kích hoạt <color=#158bdb>1</color> lần.",
+      "classification_scope": "PLAYER_FACING",
+      "status": "TRANSLATED"
+    },
+    "Buff_V0187_PassiveSkillB_Buff1": {
+      "group_root_id": "Buff_V0187_PassiveSkillB_Buff1",
+      "buff_name_cn": "<color=#ff6724>船员</color>",
+      "buff_name_vi": "<color=#ff6724>Thuyền Viên</color>",
+      "buff_desc_cn": "此状态持续整场战斗。\n自身和友方银摩竭对同一敌方单位造成的伤害后，银摩竭对该单位造成银摩竭攻击力<color=#158bdb>[EffectParam,2]%</color>的额外构素伤害，该攻击可暴击但不触发贯穿，并使自身获得<color=#158bdb>1</color>层<color=#ff6724>鱼龙船</color>状态。",
+      "buff_desc_vi": "Trạng thái này kéo dài suốt trận.\nSau khi bản thân và Ngân Ma Kiệt phe ta cùng gây sát thương lên một đơn vị địch, Ngân Ma Kiệt gây Sát Thương Cấu Tố bổ sung bằng <color=#158bdb>[EffectParam,2]%</color> Tấn Công của Ngân Ma Kiệt lên đơn vị đó; đòn này có thể Bạo Kích nhưng không gây xuyên, đồng thời bản thân nhận <color=#158bdb>1</color> tầng <color=#ff6724>Ngư Long Thuyền</color>.",
+      "classification_scope": "PLAYER_FACING",
+      "status": "TRANSLATED"
+    },
+    "Buff_V0187_PassiveSkillB_Buff3": {
+      "group_root_id": "Buff_V0187_PassiveSkillB_Buff3",
+      "buff_name_cn": "<color=#ff6724>鱼龙船</color>",
+      "buff_name_vi": "<color=#ff6724>Ngư Long Thuyền</color>",
+      "buff_desc_cn": "此状态最多可叠加<color=#158bdb>6</color>层；\n此状态叠加至<color=#158bdb>2</color>层和<color=#158bdb>4</color>层时，银摩竭获得额外回合<color=#158bdb>1</color>次；\n此状态叠加至<color=#158bdb>6</color>层时，自身获得<color=#ff6724>錾花</color>状态，银摩竭获得<color=#ff6724>驰桂海·帆</color>状态；\n每轮次开始时，清除全部此状态。",
+      "buff_desc_vi": "Trạng thái này tối đa cộng dồn <color=#158bdb>6</color> tầng;\nKhi cộng dồn đến <color=#158bdb>2</color> tầng và <color=#158bdb>4</color> tầng, Ngân Ma Kiệt nhận thêm <color=#158bdb>1</color> lượt;\nKhi cộng dồn đến <color=#158bdb>6</color> tầng, bản thân nhận trạng thái <color=#ff6724>Trạm Hoa</color>, Ngân Ma Kiệt nhận trạng thái <color=#ff6724>Trì Quế Hải · Phàm</color>;\nKhi mỗi vòng bắt đầu, xóa toàn bộ trạng thái này.",
+      "classification_scope": "PLAYER_FACING",
+      "status": "TRANSLATED"
+    },
+    "Buff_V0187_PassiveSkillB_Buff4": {
+      "group_root_id": "Buff_V0187_PassiveSkillB_Buff4",
+      "buff_name_cn": "<color=#ff6724>錾花</color>",
+      "buff_name_vi": "<color=#ff6724>Trạm Hoa</color>",
+      "buff_desc_cn": "银摩竭使用绝技后，若自身同时存在此状态和<color=#ff6724>船员</color>状态，则自身对银摩竭攻击的敌方单位造成自身攻击力<color=#158bdb>[EffectParam,2]%</color>的额外构素伤害，且该攻击可以暴击，不触发贯穿；\n每轮次开始时，清除此状态。",
+      "buff_desc_vi": "Sau khi Ngân Ma Kiệt dùng Tuyệt Kỹ, nếu bản thân đồng thời có trạng thái này và <color=#ff6724>Thuyền Viên</color>, bản thân gây Sát Thương Cấu Tố bổ sung bằng <color=#158bdb>[EffectParam,2]%</color> Tấn Công của bản thân lên đơn vị địch mà Ngân Ma Kiệt tấn công; đòn này có thể Bạo Kích, không gây xuyên;\nKhi mỗi vòng bắt đầu, xóa trạng thái này.",
+      "classification_scope": "PLAYER_FACING",
+      "status": "TRANSLATED"
+    },
+    "Buff_V0187_PassiveSkillC_Buff1": {
+      "group_root_id": "Buff_V0187_PassiveSkillC_Buff1",
+      "buff_name_cn": "<color=#ff6724>掌舵</color>",
+      "buff_name_vi": "<color=#ff6724>Chưởng Đà</color>",
+      "buff_desc_cn": "此状态最多可叠加<color=#158bdb>6</color>层；\n每层此状态使自身受到的伤害提高<color=#158bdb>10%</color>；\n此状态叠加至<color=#158bdb>6</color>层时，自身获得持续<color=#158bdb>1</color>回合的<color=#ff6724>肃静</color>状态；\n每轮次开始时，减少<color=#158bdb>4</color>层此状态。",
+      "buff_desc_vi": "Trạng thái này tối đa cộng dồn <color=#158bdb>6</color> tầng;\nMỗi tầng khiến sát thương bản thân phải chịu tăng <color=#158bdb>10%</color>;\nKhi cộng dồn đến <color=#158bdb>6</color> tầng, bản thân nhận trạng thái <color=#ff6724>Túc Tĩnh</color> kéo dài <color=#158bdb>1</color> lượt;\nKhi mỗi vòng bắt đầu, giảm <color=#158bdb>4</color> tầng trạng thái này.",
+      "classification_scope": "PLAYER_FACING",
+      "status": "TRANSLATED"
+    },
+    "Buff_V0187_PassiveSkillC_Buff2": {
+      "group_root_id": "Buff_V0187_PassiveSkillC_Buff2",
+      "buff_name_cn": "<color=#ff6724>酩酊</color>",
+      "buff_name_vi": "<color=#ff6724>Mính Đính</color>",
+      "buff_desc_cn": "处于此状态时，自身造成的伤害降低<color=#158bdb>30%</color>；\n此状态持续<color=#158bdb>2</color>回合。",
+      "buff_desc_vi": "Khi ở trạng thái này, sát thương bản thân gây ra giảm <color=#158bdb>30%</color>;\nTrạng thái này kéo dài <color=#158bdb>2</color> lượt.",
+      "classification_scope": "PLAYER_FACING",
+      "status": "TRANSLATED"
+    },
+    "Buff_V0187_PassiveSkillC_Buff3": {
+      "group_root_id": "Buff_V0187_PassiveSkillC_Buff3",
+      "buff_name_cn": "<color=#ff6724>驰桂海·帆</color>",
+      "buff_name_vi": "<color=#ff6724>Trì Quế Hải · Phàm</color>",
+      "buff_desc_cn": "获得此状态时，自身立即获得额外回合<color=#158bdb>1</color>次，刷新职业技能冷却时间并使自身按顺序获得下<color=#158bdb>1</color>个阶段的<color=#ff6724>龙形</color>状态，若已存在<color=#ff6724>龙形·三</color>状态，则刷新该状态；\n此效果每轮次最多可触发<color=#158bdb>3</color>次。",
+      "buff_desc_vi": "Khi nhận trạng thái này, bản thân lập tức nhận thêm <color=#158bdb>1</color> lượt, làm mới thời gian hồi Kỹ Năng Nghề và lần lượt nhận <color=#ff6724>Long Hình</color> của <color=#158bdb>1</color> giai đoạn kế tiếp; nếu đã có <color=#ff6724>Long Hình · Tam</color> thì làm mới trạng thái đó;\nHiệu ứng này mỗi vòng tối đa kích hoạt <color=#158bdb>3</color> lần.",
+      "classification_scope": "PLAYER_FACING",
+      "status": "TRANSLATED"
+    },
+    "Buff_V0187_PassiveSkillB_Buff2A": {
+      "group_root_id": "Buff_V0187_PassiveSkillB_Buff2A",
+      "buff_name_cn": "<color=#ff6724>锤揲</color>",
+      "buff_name_vi": "<color=#ff6724>Chùy Điệp</color>",
+      "buff_desc_cn": "任意单位回合结束时，若自身同时存在<color=#ff6724>锤揲</color>和<color=#ff6724>铆焊</color>状态，则敌方银摩竭对自身造银摩竭攻击力<color=#158bdb>[EffectParam,2]%</color>的额外构素伤害，该攻击可暴击，不触发贯穿，并使处于<color=#ff6724>船员</color>状态的敌方单位获得<color=#158bdb>1</color>层<color=#ff6724>鱼龙船</color>状态；\n触发上述效果后，清除自身<color=#ff6724>锤揲</color>和<color=#ff6724>铆焊</color>状态。",
+      "buff_desc_vi": "Khi bất kỳ đơn vị nào kết thúc lượt, nếu bản thân đồng thời có <color=#ff6724>Chùy Điệp</color> và <color=#ff6724>Mão Hàn</color>, Ngân Ma Kiệt phe địch gây Sát Thương Cấu Tố bổ sung bằng <color=#158bdb>[EffectParam,2]%</color> Tấn Công của Ngân Ma Kiệt lên bản thân; đòn này có thể Bạo Kích, không gây xuyên, đồng thời khiến đơn vị phe địch đang có <color=#ff6724>Thuyền Viên</color> nhận <color=#158bdb>1</color> tầng <color=#ff6724>Ngư Long Thuyền</color>;\nSau khi kích hoạt hiệu ứng trên, xóa <color=#ff6724>Chùy Điệp</color> và <color=#ff6724>Mão Hàn</color> của bản thân.",
+      "classification_scope": "PLAYER_FACING",
+      "status": "TRANSLATED"
+    },
+    "Buff_V0187_PassiveSkillB_Buff2B": {
+      "group_root_id": "Buff_V0187_PassiveSkillB_Buff2B",
+      "buff_name_cn": "<color=#ff6724>铆焊</color>",
+      "buff_name_vi": "<color=#ff6724>Mão Hàn</color>",
+      "buff_desc_cn": "任意单位回合结束时，若自身同时存在<color=#ff6724>锤揲</color>和<color=#ff6724>铆焊</color>状态，则敌方银摩竭对自身造银摩竭攻击力<color=#158bdb>[EffectParam,2]%</color>的额外构素伤害，该攻击可暴击，不触发贯穿，并使处于<color=#ff6724>船员</color>状态的敌方单位获得<color=#158bdb>1</color>层<color=#ff6724>鱼龙船</color>状态；\n触发上述效果后，清除自身<color=#ff6724>锤揲</color>和<color=#ff6724>铆焊</color>状态。",
+      "buff_desc_vi": "Khi bất kỳ đơn vị nào kết thúc lượt, nếu bản thân đồng thời có <color=#ff6724>Chùy Điệp</color> và <color=#ff6724>Mão Hàn</color>, Ngân Ma Kiệt phe địch gây Sát Thương Cấu Tố bổ sung bằng <color=#158bdb>[EffectParam,2]%</color> Tấn Công của Ngân Ma Kiệt lên bản thân; đòn này có thể Bạo Kích, không gây xuyên, đồng thời khiến đơn vị phe địch đang có <color=#ff6724>Thuyền Viên</color> nhận <color=#158bdb>1</color> tầng <color=#ff6724>Ngư Long Thuyền</color>;\nSau khi kích hoạt hiệu ứng trên, xóa <color=#ff6724>Chùy Điệp</color> và <color=#ff6724>Mão Hàn</color> của bản thân.",
+      "classification_scope": "PLAYER_FACING",
+      "status": "TRANSLATED"
+    },
+    "Buff_V0187_PassiveSkillA_Buff1": {
+      "group_root_id": "Buff_V0187_PassiveSkillA_Buff1",
+      "buff_name_cn": "<color=#ff6724>化龙愿</color>",
+      "buff_name_vi": "<color=#ff6724>Hóa Long Nguyện</color>",
+      "buff_desc_cn": "此状态最多可叠加<color=#158bdb>8</color>层。",
+      "buff_desc_vi": "Trạng thái này tối đa cộng dồn <color=#158bdb>8</color> tầng.",
+      "classification_scope": "PLAYER_FACING",
+      "status": "TRANSLATED"
+    },
+    "Buff_S0123_hz_2": {
+      "group_root_id": "Buff_S0123_hz_2",
+      "buff_name_cn": "<color=#ff6724>小小画框</color>",
+      "buff_name_vi": "<color=#ff6724>Tiểu Tiểu Họa Khuông</color>",
+      "buff_desc_cn": "处于此状态时，自身造成的警戒伤害提高<color=#158bdb>50%</color>；\n处于此状态受到攻击时，使自身受到的伤害不超过自身最大生命值的<color=#158bdb>10%</color>，效果持续至被攻击的回合结束时，每轮次最多可触发<color=#158bdb>1</color>次此效果。",
+      "buff_desc_vi": "Khi ở trạng thái này, sát thương Cảnh Giới bản thân gây ra tăng <color=#158bdb>50%</color>;\nKhi bị tấn công trong lúc có trạng thái này, sát thương bản thân phải chịu không vượt quá <color=#158bdb>10%</color> Sinh Mệnh tối đa, hiệu ứng kéo dài đến hết lượt bị tấn công; mỗi vòng tối đa kích hoạt <color=#158bdb>1</color> lần.",
+      "classification_scope": "PLAYER_FACING",
+      "status": "TRANSLATED"
+    },
+    "Buff_S0123_hz_5_2": {
+      "group_root_id": "Buff_S0123_hz_5_2",
+      "buff_name_cn": "<color=#ff6724>无尽海</color>",
+      "buff_name_vi": "<color=#ff6724>Vô Tận Hải</color>",
+      "buff_desc_cn": "处于此状态时，自身受到的伤害降低<color=#158bdb>50%</color>，持续<color=#158bdb>2</color>回合；\n受到任意伤害后，此状态消除。",
+      "buff_desc_vi": "Khi ở trạng thái này, sát thương bản thân phải chịu giảm <color=#158bdb>50%</color>, kéo dài <color=#158bdb>2</color> lượt;\nSau khi chịu bất kỳ sát thương nào, trạng thái này biến mất.",
+      "classification_scope": "PLAYER_FACING",
+      "status": "TRANSLATED"
     }
   },
   "talents": {
@@ -53039,6 +53391,60 @@
       "effect_summary_cn": "Atk_PERCENT,30",
       "effect_summary_vi": "",
       "status": "APPROVED"
+    },
+    "V0187_1": {
+      "star": 1,
+      "rank_numeral_cn": "致知一",
+      "rank_numeral_vi": "Trí Tri I",
+      "effect_type": "stat_bonus",
+      "effect_summary_cn": "Atk_PERCENT,14",
+      "effect_summary_vi": "",
+      "status": "PENDING"
+    },
+    "V0187_2": {
+      "star": 2,
+      "rank_numeral_cn": "致知二",
+      "rank_numeral_vi": "Trí Tri II",
+      "effect_type": "stat_bonus",
+      "effect_summary_cn": "PhysicDef_PERCENT,20",
+      "effect_summary_vi": "",
+      "status": "PENDING"
+    },
+    "V0187_3": {
+      "star": 3,
+      "rank_numeral_cn": "致知三",
+      "rank_numeral_vi": "Trí Tri III",
+      "effect_type": "skill_upgrade",
+      "effect_summary_cn": "SkillUP,V018705",
+      "effect_summary_vi": "",
+      "status": "PENDING"
+    },
+    "V0187_4": {
+      "star": 4,
+      "rank_numeral_cn": "致知四",
+      "rank_numeral_vi": "Trí Tri IV",
+      "effect_type": "stat_bonus",
+      "effect_summary_cn": "Hp_PERCENT,14",
+      "effect_summary_vi": "",
+      "status": "PENDING"
+    },
+    "V0187_5": {
+      "star": 5,
+      "rank_numeral_cn": "致知五",
+      "rank_numeral_vi": "Trí Tri V",
+      "effect_type": "stat_bonus",
+      "effect_summary_cn": "MagicDef_PERCENT,20",
+      "effect_summary_vi": "",
+      "status": "PENDING"
+    },
+    "V0187_6": {
+      "star": 6,
+      "rank_numeral_cn": "致知六",
+      "rank_numeral_vi": "Trí Tri VI",
+      "effect_type": "stat_bonus",
+      "effect_summary_cn": "MagicDmgIncrease_FIX,15",
+      "effect_summary_vi": "",
+      "status": "PENDING"
     }
   },
   "huanzhang": {
@@ -53678,6 +54084,26 @@
       "icon_name_vi": "Diêm Điêu Ma Tước",
       "icon_info_cn": "作为基金会的麻将一姐，制盐砖小姐对这项娱乐活动的喜爱简直深入骨髓。除了喜欢打川麻之外，她最近还爱上了收集各种各样的麻将，其中就包括了时下在另一个群体中非常流行的——流沙麻将。\n“哎呀你们小朋友喜欢的东西也确实是黑有点乖哦。”制盐砖小姐爱不释手地把流沙麻将拿起又放下，观察着里面的流沙亮片，“这么乖，哪个搓得下去手！”\n不过，虽然对流沙麻将评价颇高，但制盐砖小姐还是没有忘记她的专业精神：“但是作为麻将来说，流沙的就不太实用了，只能收藏。”\n但流沙麻将无疑给制盐砖小姐带来了灵感。如果只是收藏的话，那世界上就有很多东西都可以用来做麻将了，比如石头、比如盐。想到这里，她立刻有了兴趣：“对了，盐！听说玻利维亚有盐做的家具和旅馆，那么盐肯定也可以用来制作麻将。”\n一旦想到，她就立刻付诸了实践，很快，一套特制的盐雕麻将就问世了，制盐砖小姐的很多牌友闻讯赶来参观，她也自豪地宣称：“这是我迄今为止最满意的作品。”",
       "icon_info_vi": "Là “chị đại mạt chược” của Quỹ, tiểu thư Chế Diêm Chuyên mê trò giải trí này đến tận xương tủy. Ngoài đánh mạt chược kiểu Tứ Xuyên, gần đây nàng còn mê sưu tầm đủ loại quân mạt chược, trong đó có cả loại đang rất thịnh hành ở một nhóm người khác — mạt chược cát lún.\n“Ái chà, mấy thứ các bạn nhỏ thích đúng là xinh thật đấy.” Tiểu thư Chế Diêm Chuyên mân mê bộ mạt chược cát lún, cầm lên rồi lại đặt xuống, ngắm những hạt kim tuyến trôi lững lờ bên trong, “Xinh thế này, ai mà nỡ xoa cho được!”\nTuy đánh giá mạt chược cát lún khá cao, tiểu thư Chế Diêm Chuyên vẫn không quên tinh thần chuyên nghiệp của mình: “Nhưng nói về làm quân mạt chược thì loại cát lún không thực dụng lắm, chỉ để sưu tầm thôi.”\nDẫu vậy, mạt chược cát lún chắc chắn đã mang lại cảm hứng cho nàng. Nếu chỉ để sưu tầm, thì trên đời có biết bao thứ có thể dùng làm mạt chược, chẳng hạn như đá, chẳng hạn như muối. Nghĩ tới đây, nàng lập tức hứng thú: “Đúng rồi, muối! Nghe nói ở Bolivia có đồ đạc và khách sạn làm bằng muối, vậy chắc chắn muối cũng làm được mạt chược.”\nNghĩ là làm, chẳng bao lâu sau, một bộ mạt chược điêu khắc từ muối đặc chế đã ra đời. Rất nhiều bạn mạt chược của tiểu thư Chế Diêm Chuyên nghe tin liền kéo đến xem, nàng cũng tự hào tuyên bố: “Đây là tác phẩm ưng ý nhất của ta từ trước đến nay.”",
+      "buff_show_cn": "",
+      "buff_show_vi": "",
+      "status": "TRANSLATED"
+    },
+    "S01234": {
+      "character_id": "S0123",
+      "icon_name_cn": "世上最小的海",
+      "icon_name_vi": "Thế Thượng Tối Tiểu Chi Hải",
+      "icon_info_cn": "北京分部为了庆祝千里江山图先生再展，办了为期一个月的绘画学习班。海水江崖炉因去外地出差，错过了这一盛事。等她再回来时，金瓯永固杯神秘兮兮地塞给她一幅画：“虽然是千里江山图先生指导的……但每个部分都是我们自己画的！”午门踱过来，看了半晌，放下手里的点心果子：“好画。可曾取了名字？”——《世上最小的海》画的名字让她想起从前做过的一个梦。那时还没有从宇宙俯瞰地球的高清图，她的想象并不合科学逻辑，梦里的星球是一颗圆滚滚的蔚蓝胖球。后来她对灵台学社的人提起此事，天球仪笑了：“如果那是你梦里的地球……我们倒一点也不意外呢。”她慢慢地问：“为何？”“因为你本身就是极为包容的器者——海水江崖炉的气性与耐心，几乎可以包容整个地球。所以在你梦里，地球才是这样小小的模样呀。”画里的海小极了，两只手就能拢住一颗球。像糖果，像玻璃珠，就是不像芸芸众生的安身立命之所。她想象过的海浪在指缝间安静地翻涌，一波推着一波，直推到心口的位置，又漫到她真实的手边。小小的她想要呵护小小的世界。在她眼里，地球也是个很小的孩子呢——蜷在她掌心，时而炎夏，时而霜天。这么好的她，身边自然也围拢了整个世界。",
+      "icon_info_vi": "Để mừng Thiên Lý Giang Sơn Đồ tiên sinh tái triển lãm, phân bộ Bắc Kinh mở một lớp học vẽ kéo dài cả tháng. Hải Thủy Giang Nhai Lư đi công tác xa nên lỡ mất dịp vui ấy. Đến khi nàng trở về, Kim Âu Vĩnh Cố Bôi bí bí mật mật dúi vào tay nàng một bức tranh: “Tuy là Thiên Lý Giang Sơn Đồ tiên sinh chỉ dạy… nhưng từng phần đều do bọn ta tự vẽ đó!” Ngọ Môn thong thả bước tới, ngắm một hồi lâu rồi đặt đĩa điểm tâm trong tay xuống: “Tranh đẹp. Đã đặt tên chưa?” — 《Thế Thượng Tối Tiểu Chi Hải》, biển nhỏ nhất trên đời. Cái tên khiến nàng nhớ đến một giấc mơ năm nào. Khi ấy chưa có những tấm ảnh rõ nét chụp Trái Đất từ ngoài vũ trụ, trí tưởng tượng của nàng cũng chẳng hợp lẽ khoa học gì, hành tinh trong mơ là một quả cầu xanh biếc tròn trịa, mũm mĩm. Về sau nàng kể chuyện ấy với người của Linh Đài Học Xã, Thiên Cầu Nghi bật cười: “Nếu đó là Trái Đất trong mơ của cô… thì bọn ta chẳng thấy lạ chút nào.” Nàng chậm rãi hỏi: “Vì sao?” “Vì bản thân cô là một Khí Giả vô cùng bao dung — tính khí và sự nhẫn nại của Hải Thủy Giang Nhai Lư gần như có thể ôm trọn cả Trái Đất. Thế nên trong mơ của cô, Trái Đất mới nhỏ xinh như vậy đó.” Biển trong tranh nhỏ lắm, hai bàn tay đã khum trọn được một quả cầu. Giống viên kẹo, giống hòn bi thủy tinh, chỉ không giống chốn nương thân lập nghiệp của chúng sinh. Những con sóng nàng từng tưởng tượng lặng lẽ cuộn trào giữa kẽ tay, lớp này đẩy lớp kia, đẩy mãi tới tận nơi lồng ngực, rồi lại tràn đến bên bàn tay thật của nàng. Nàng nhỏ bé muốn chở che một thế giới nhỏ bé. Trong mắt nàng, Trái Đất cũng là một đứa trẻ bé xíu — cuộn tròn trong lòng bàn tay nàng, lúc hạ nồng, lúc trời sương. Một người tốt đẹp như nàng, bên mình tự nhiên cũng có cả thế giới vây quanh.",
+      "buff_show_cn": "",
+      "buff_show_vi": "",
+      "status": "TRANSLATED"
+    },
+    "W01654": {
+      "character_id": "W0165",
+      "icon_name_cn": "藕断丝连",
+      "icon_name_vi": "Ngẫu Đoạn Ti Liên",
+      "icon_info_cn": "素纱单衣很喜欢藕。自从学习到“器者可以像人类一样进食”之后，她的这一偏好就成为了共识，也被最擅长摆弄吃食的朋友记得清清楚楚。“素纱单衣，还在做你的钩针莲藕小人吗？来来，开饭啦——新鲜的排骨莲藕汤，正宗汉寿玉臂藕，又香又甜，刚从常德寄来的！”餐盘放在桌上，白玉般的莲藕孔洞分明，闪着亮晶晶的油光。朋友甩着尾巴，对自己的出品也很是满意，又转向她：“我都忘了问问，你为什么这么喜欢藕呢？”“谢谢你，老猫。至于为什么喜欢藕……”“什么什么，你叫我什么？老猫？”“据我了解，人类会这样称呼认识很久的朋友，你不喜欢吗？哦，老帛，你也来了。”“嗯。这老藕做得不错。”“这可不是老藕——不不，T型帛画你学得太快了吧！这到底莫子喊法？”“藕也不知道。”“……老纱，你差不多也该迭代一下冷笑话了。”“老友的称呼来源，还需要进行分析核实，不过我可以回答前一个问题。”湘地的藕历史悠久，“褰衣来水上，捧玉出泥中”。宜甜宜咸，应和湘菜丰富的食感，许多品种以脆闻名，又似湖南人爽利的性情。还有淤泥中相连的根、断裂后牵拉的藕丝，正如养育了它的洞庭湖平原，水网密布，连接着广阔的土地，和生长于土地上的漫长岁月。“马王堆不是也出土了藕汤么？”“啊……你这样一说确实是，说不定这也是她喜欢的菜呢。”“此外，我个人对藕丝的性能很有兴趣，你们知道，纱衣用的蚕丝极细，仿制非常困难。有一天喝汤时我想到，藕的丝说不定可以一用，你们看——啊，抱歉。”“不可以浪费食物！算了算了，掉了的就当给那位很老的朋友吃吧。”“老藕给老友。”“那位老友也会喜欢吃藕吗？”“放心吧，她呀，什么都吃。而且这是家乡的菜，没道理不喜欢！好啦快收拾收拾，我去叫他们都来吃饭。”朋友们叽叽喳喳地张罗起来，餐盘磕碰出热闹的声响，莲藕的清香串联其中，仿佛仍与两千多年前一样。",
+      "icon_info_vi": "Tố Sa Đơn Y rất thích củ sen. Từ khi biết rằng “Khí Giả có thể ăn uống như con người”, sở thích ấy của nàng đã thành chuyện ai cũng biết, và người bạn giỏi bày biện món ăn nhất thì càng nhớ rõ mồn một. “Tố Sa Đơn Y, cô vẫn đang móc mấy con búp bê củ sen đấy à? Lại đây lại đây, ăn cơm nào — canh sườn hầm củ sen tươi rói, đúng loại Ngọc Tý Ngẫu chính gốc Hán Thọ, vừa thơm vừa ngọt, mới gửi từ Thường Đức sang đấy!” Đĩa thức ăn đặt lên bàn, những khoanh củ sen trắng như ngọc lộ rõ từng lỗ, bóng loáng dầu. Người bạn vẫy vẫy đuôi, rất hài lòng với tác phẩm của mình, rồi quay sang nàng: “Tôi quên hỏi mất, sao cô lại thích củ sen đến vậy?” “Cảm ơn cậu, lão Miêu. Còn vì sao lại thích củ sen thì…” “Gì cơ gì cơ, cô gọi tôi là gì? Lão Miêu?” “Theo tôi được biết, con người hay gọi những người bạn quen lâu năm như vậy, cậu không thích sao? À, lão Bạch, cậu cũng tới rồi.” “Ừm. Món ‘lão ngẫu’ này nấu ngon đấy.” “Đây có phải sen già đâu — không không, T Hình Bạch Họa, cậu học nhanh quá rồi đấy! Rốt cuộc là gọi kiểu gì thế này?” “Ngẫu… à không, tôi cũng không biết.” “…Lão Sa, cô cũng nên cập nhật kho chuyện cười nhạt của mình đi thôi.” “Nguồn gốc của cách gọi bạn già còn cần phân tích và xác minh thêm, nhưng câu hỏi trước thì tôi trả lời được.” Củ sen đất Tương có lịch sử lâu đời, “vén áo lên mặt nước, nâng ngọc khỏi bùn sâu”. Ngọt cũng hợp mà mặn cũng hợp, ăn khớp với vị phong phú của món Tương; nhiều giống nổi tiếng nhờ độ giòn, lại giống tính cách thẳng thắn, sảng khoái của người Hồ Nam. Còn những rễ sen nối liền nhau dưới bùn, những sợi tơ kéo dài khi củ sen bẻ đôi, hệt như đồng bằng hồ Động Đình đã nuôi lớn nó — sông ngòi chằng chịt, nối liền cả vùng đất mênh mông cùng những năm tháng dài đằng đẵng lớn lên trên mảnh đất ấy. “Ở Mã Vương Đôi chẳng phải cũng khai quật được canh củ sen sao?” “À… cậu nói vậy thì đúng thật, biết đâu đó cũng là món bà ấy thích.” “Ngoài ra, cá nhân tôi rất hứng thú với đặc tính của tơ sen. Các cậu biết đấy, tơ tằm dùng dệt áo sa cực mảnh, mô phỏng lại rất khó. Có hôm đang uống canh tôi chợt nghĩ, tơ sen biết đâu dùng được, các cậu xem này — á, xin lỗi.” “Không được lãng phí đồ ăn! Thôi thôi, miếng rơi rồi thì coi như mời người bạn rất già kia ăn đi.” “Lão ngẫu tặng lão hữu.” “Người bạn già đó cũng thích ăn củ sen à?” “Yên tâm đi, bà ấy á, cái gì cũng ăn. Huống hồ đây còn là món quê nhà, chẳng có lý gì lại không thích! Được rồi mau dọn dẹp đi, tôi đi gọi mọi người tới ăn cơm.” Đám bạn ríu rít bày biện, bát đĩa va nhau lách cách rộn ràng, hương sen thanh mát len lỏi giữa tất cả, như thể vẫn y hệt hơn hai nghìn năm trước.",
       "buff_show_cn": "",
       "buff_show_vi": "",
       "status": "TRANSLATED"
@@ -54391,6 +54817,30 @@
     "9186002": {
       "category": "talent_material_specialty",
       "name_cn": "金翅鸟突破皮肤",
+      "name_vi": "",
+      "desc_cn": "",
+      "desc_vi": "",
+      "status": "PENDING"
+    },
+    "10146": {
+      "category": "rank_up_fragment",
+      "name_cn": "银摩竭徽章",
+      "name_vi": "",
+      "desc_cn": "用于实现器者致知提升。\n这是从基金会及博物馆拿到的资料徽章，相关的徽章还会有多少呢？\n当致知等级大于等于陆时，再次获得该道具将转化为机密分析报告*10",
+      "desc_vi": "",
+      "status": "PENDING"
+    },
+    "20146": {
+      "category": "specialty",
+      "name_cn": "银摩竭合同",
+      "name_vi": "",
+      "desc_cn": "可以直接招集器者。\n这是从基金会档案里找到的紧急征调银摩竭的合同。",
+      "desc_vi": "",
+      "status": "PENDING"
+    },
+    "9187002": {
+      "category": "talent_material_specialty",
+      "name_cn": "银摩竭突破皮肤",
       "name_vi": "",
       "desc_cn": "",
       "desc_vi": "",
@@ -68880,6 +69330,111 @@
       "text_cn": "但是，一个通识考试久久不合格的器者，为什么会拥有一间咖啡厅呢？要知道，在基金会里能够这样生活的都是社会化程度非常高的器者。\n　　“因为这间咖啡厅是补习班啊！”店长阿云（化名）说，“我决定全职加入基金会是因为厌倦了在咖啡店上班，谁知道基金会看到我有咖啡店的工作经验就立刻派我去开咖啡店……唉不过在大理开咖啡店还是很舒适的。金翅鸟先生是很想融入人群的哦……”\n　　“不会说话就别说！”名义上的店员金翅鸟正在怒视店长，“是你们非要给我开的店。”\n　　“但咖啡店是你自己告诉星形石小姐的诶。被问到想在哪里实习的时候，你说‘最近看到很多人类在种一种棕色的豆子，可以磨成豆子饮料’。”\n　　“……！”\n　　“那为了咖啡店，起码要学一下现代知识吧。”\n　　“我才不喜欢现代社会，你们规矩太多了！”\n　　“你的山神大人，也不喜欢人吗？山神大人也会愿意看到你愿意积极学习吧？”\n　　百试百灵，金翅鸟被激发了反应，就像在湖泊中投入了一座无法绕过的山。\n　　“要说学习汉语，你们所说的汉语也只是这个年代的官方语言吧？宋朝时大理国的官话，后来明清变迁的官话，都有不同。我在塔顶睡上两觉，人间就变了，跳过一两个朝代的语言不学又有什么要紧？”\n　　“但你现在说得很好诶。”\n　　“我很尊重读书人啊。”他的这句嘀咕快如一阵风略过，后面的话更清晰地盖过了它，“你怎么知道，这是我在遵循你们的习惯说汉语，还是只是投射到你脑里的你能理解的语言？”他突然看定过来的时候，眼睛会出现似银似金的金属光泽，像有些羽毛光滑的鸟类，在不同的光影下有难以分清的折射色彩。\n　　“你明明很关心人类的动向，宋朝人可不种咖啡豆。”\n　　他置之不理。\n　　“无论人如何变迁，山总是在这里。这片土地上的人会死去的。唯有自然给予的生灵，这山、这万物，在天地间绵延不尽。山中生长出了人，与长出菌子、芭蕉有什么不同？山不会讨厌人，也不会喜欢人。但人、鸟、狗、马……需要的一切，山都不会吝啬。泥沙成为屋舍，水流进入梯田。人如果不再耕耘，白鹤和麻雀会吃掉稻谷，鲫鱼就游进河里，麂子和马鹿可以睡在干草堆度过一个冬天，什么都不会白费。”\n　　听说鸟有动态视觉——大概也在他身上体现吧？千年如一瞬，一瞬印千年。\n　　但你终究是由人的手中诞生的。\n　　他仿佛真的能听见心里的声音，对这个不出口的问题，金翅鸟也全盘回答。\n　　“你有没有去过‘绕三灵’？人穿得花红柳绿，为了山而载歌载舞，因为他们认为山给了他们一切——包括我。他们向山祈祷，向我祈祷！可是在雨停之后，他们就忘记了我们。即便如此……四季有轮转，山顶会开花也会积雪，冻死花木鸟雀更是常见，山难道恨它们吗？\n　　“我不是神，也不是山。我只是一只碰巧醒来的金翅鸟。我不喜欢你们，你们也不用在意。毕竟下次再眨眼，你们就都消失了。”他扭开头。\n　　“那如果人又向你提出了愿望，你会拒绝吗？”\n　　“你在说什么？那肯定要去啊。”他很不高兴地又皱起了眉毛，“靠你们自己能干什么？”",
       "text_vi": "",
       "status": "PENDING"
+    },
+    "V0187_card_intro": {
+      "character_id": "V0187",
+      "category": "card_intro",
+      "text_cn": "器者外现为一位具有活力的女孩。因其本身为酒船，故器者甚是喜爱美酒，但其也懂不可贪杯的道理，每次只是小酌几杯。器者的异常能力与其外观有关，具体表现为一艘独具本体风格的船。又因其为鱼龙形的摩竭，器者对鱼跃龙门这一说法坚信不疑，把化龙当作目标。另外，器者在加入基金会前，曾在山中有一段特殊经历（相关请查阅基金会监管记录），评估时已加入考虑范围内。综上所述，推荐器者加入资料部，以便其继续学习各种现代知识。",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "V0187_staff_status": {
+      "character_id": "V0187",
+      "category": "staff_status",
+      "text_cn": "已登记",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "V0187_entity_status": {
+      "character_id": "V0187",
+      "category": "entity_status",
+      "text_cn": "安全",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "V0187_relic_name": {
+      "character_id": "V0187",
+      "category": "relic_name",
+      "text_cn": "K1006",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "V0187_relic_dynasty": {
+      "character_id": "V0187",
+      "category": "relic_dynasty",
+      "text_cn": "T2010",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "V0187_relic_museum": {
+      "character_id": "V0187",
+      "category": "relic_museum",
+      "text_cn": "S3066",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "V0187_relic_intro": {
+      "character_id": "V0187",
+      "category": "relic_intro",
+      "text_cn": "錾花鎏金银摩竭，1991年出土于广西南丹县虎形山宋代窖藏。该器锤揲铆焊而成，錾花鎏金为饰，摩竭龙首鱼身，头眼可动，背生双翼，呈展翅欲飞状，腹底錾刻的鳞片纤毫毕现，腹部中空可盛酒浆，宋人称之为“酒船”。现藏于南丹县文物管理所，展览于广西壮族自治区博物馆中。",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "V0187_report_title_1": {
+      "character_id": "V0187",
+      "category": "report_title",
+      "text_cn": "",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "V0187_report_content_1": {
+      "character_id": "V0187",
+      "category": "report_content",
+      "text_cn": "该观察目标日常行为如下：\n1.目标在村子里过着日出而作日入而息的劳作生活，与村民们友好相处。同时，目标每日也会通过终端，努力学习各种现代知识。\n2.目标对化龙有独特执念，坚信自己终有一天，会成功化龙。其对与龙相关的器者，都表现出崇拜态度。\n3.目标河流、山林、土地分别有不同程度的眷恋之情，私下会以河中之精自称。\n　　总结：目标作息规律，与人相处无碍。目标除了偶尔会过度崇拜与龙有关的器者，其他行为皆在正常范围内，故初步判断，其可以顺利融入人类社会。",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "V0187_report_title_2": {
+      "character_id": "V0187",
+      "category": "report_title",
+      "text_cn": "",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "V0187_report_content_2": {
+      "character_id": "V0187",
+      "category": "report_content",
+      "text_cn": "资料部有小料记载：“万历年中，银摩竭以捕鱼为乐。每逢天晴，出航，捕大鱼，赠乡亲。一日，其行于水上，见风平浪静，宜撒网，遂抛饵，待鱼来。少顷，忽闻水上异动，定有大鱼。乃大喜，收网，满载而归。”\n　　然而，事情总有例外。\n　　那日，正好是我第一次来银摩竭小姐所在的村子。我初来乍到，人生地不熟，为了找到银摩竭小姐住在哪里，还特意问了村民。村口的小伙很热情，直接给我指路，还随口提到，银摩竭今天垂头丧气地拖着空网回来，隔壁钓鱼佬还安慰她，“空军”乃人之常情。要换以前，银摩竭估计就拉着人去喝酒解愁，今天倒是反常地欲言又止，随后回屋去，再也没出来。\n　　我在敲响银摩竭小姐家的门前，特意想了好几句安慰人的话，没想到银摩竭小姐已经调理好情绪，招呼着让我来屋里坐。她说自己今天去了一趟基金会，把从水里捞上来的怪人送回去。\n　　“怎么会有人顺着水流漂到村子，漂着漂着还沉下去！他甚至在被我捞起来后，一本正经地向我道歉，说要赔我鱼，但谁会想要他包里的那些奇怪水生物啊！”银摩竭小姐摊着手，无奈地向我吐槽今天的遭遇。与此同时，我接到基金会同事的消息，说已经找到走失的海错图先生。这么多年，海错图先生随意入水的习惯，还是没改，幸好这次无意间被银摩竭小姐找到。\n　　“哦不对，我忘了，那家伙不是人，是器者。”银摩竭小姐继续说，“为什么他这种器者能高分通过器者通识考试，而我要重考几次才能过——”\n　　“银摩竭，我钓到鱼了！咱们今晚一起烤鱼？”隔壁钓鱼佬碰巧来敲门，银摩竭小姐立刻把心里的气收起来，她问我要不要一起来吃烤鱼。\n　　“钓鱼佬好不容易钓到一次鱼，我可不能因为今天的事，就绷着脸拒绝人的邀请！”我听到银摩竭小姐在我耳边碎碎念，话语中更多的是对钓鱼佬的同情。“呼……还好今天是我把海错图捞起来，不是钓鱼佬把海错图钓起来……”\n　　我想象了一下银摩竭小姐描述的场景，这是否算作用自己的不幸去换取他人的幸运？瑞兽的属性应该是这样吗？\n　　总之，这例外的一天也算是平稳度过，希望日后银摩竭小姐能继续过着如小料上所写的生活……",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "V0187_report_title_3": {
+      "character_id": "V0187",
+      "category": "report_title",
+      "text_cn": "",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "V0187_report_content_3": {
+      "character_id": "V0187",
+      "category": "report_content",
+      "text_cn": "银摩竭刚被抓回基金会的时候，颇有“宁死不从”的气势。不过，以她当时的身份，这个词其实是不太恰当的。我在基金会工作这么多年，见过器者醒来不知道自己是谁的，也见过行为完全和正常人类一样的，但还是第一次见在山里当大王的，自号（以下省略若干前缀）银摩竭大王，口头禅是“此山是我开，此树是我栽，要想从此过，留下买路财”。她占着山头，为非作歹，经基金会调查，她抢过很多商队的货物，但这些货物又基本流去了附近的贫穷村子。我们无法简单判断她究竟是作恶还是行善，目前的情况还多需观察。\n　　经过交流，我们发现一件很奇怪的事，银摩竭实际上不识字。之前提到的口头禅还有自号，都是她从别人那里学来的。据她本人说，手下小弟有念过几年书的，会把书里的故事讲给她听。她觉得有趣，便拿里面的话来用。我们在提到故事里的龙时，她表现得尤为兴奋，甚至意外地单纯？一位同事顺势告诉她，基金会里有龙，她的态度立刻就松动不少。于是，我们请求资料部真珠宝幢小姐身边的蟠龙，与银摩竭进行一次远程通话。\n　　通话的效果超过我们的想象，银摩竭甚至主动承认自己的错误。蟠龙一句“你这样是没法化龙的哦”抵过之前不少话，这种事还挺奇妙？\n　　最后，经基金会讨论决定，银摩竭过去所行之事善恶皆有，但不能全部抵消。银摩竭需在很长一段时间内接受基金会监管，并在其社会化过程中，辅以劳动，包括但不限于在村子里帮助村民种田、种树、养鱼。\n　　后来银摩竭变成什么样?大概就如你现在所见，是个把以前那段山大王经历当作黑历史的普通村民。",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "V0187_report_title_4": {
+      "character_id": "V0187",
+      "category": "report_title",
+      "text_cn": "",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "V0187_report_content_4": {
+      "character_id": "V0187",
+      "category": "report_content",
+      "text_cn": "银摩竭既诞生于工匠之手，也诞生于山河之间。她本该像诸多同类一样，结合自己本身的含义与人类倾注的感情，生出自我意识，但这过程中似乎出现了点意外。在宋时，摩竭有两种形态，一是海兽模样，即印度佛教传入时的风格，含义也主在彰显力量或是赞叹佛法。二是鱼龙模样，这则是受本土龙文化的影响，越来越往吉祥、瑞兽方面靠拢。\n　　根据史料记载，我们可知我国鱼龙模样的摩竭居多，银摩竭也是其中之一，但我们在她身上意外发现不少海兽摩竭才有的特性，就连她的经历，似乎也在冥冥之中对应着摩竭本土化的过程——那善恶兼具的海兽传到国内后，慢慢变成被人喜爱的瑞兽鱼龙。银摩竭从在山河中作乱的“精怪”，再到如今村子里的帮忙小能手，一切都显得格外奇妙。\n　　银摩竭本人也有自己的见解，在她尚未完全接受社会化教育时，她会用不太准确的词来描述自己的经历，比如电视上学到的“返祖现象”，又或者是“请神”。后来学的东西多了，以前的记忆也更清晰一些，她倒是更相信“器者生来就接近于一张白纸”这种说法，是后天的环境在她这张有底色的白纸上添上不一样的色彩。\n　　由于器者最开始没法稳定形体，银摩竭便被人误认为妖怪，可她分明是经由工匠之手造出的器物。\n　　接着，她听到有人说她是恶兽，又有人说她瑞兽。同样是看到她的人，却有不同的看法，银摩竭不解——“我究竟是什么？”\n　　那夜，银摩竭喝了许多酒，她不懂那些复杂的东西和定义，反正想也想不明白，干脆就按照最初的那句话来活。于是，她活成妖怪的样子，在山河之间游荡，既可行善，又可作恶。\n　　银摩竭的事例让我们意识到人对器者的影响，并不限于先天。对于初生的器者来讲，人的一句话甚至有改变其认知的可能。银摩竭很长一段时间里，都对自己是妖怪这件事坚信不疑，我们问过她原因。她说大概是因为最开始遇到的人类说她是妖怪吧。\n　　“身为人类制造的器物，生来便是会无条件相信人类的。当时的我，便是如此。于是，不久后就活成那个人类所想的模样。至于改变，那得等很久以后遇到基金会了。”",
+      "text_vi": "",
+      "status": "PENDING"
     }
   },
   "skins": {
@@ -73462,13 +74017,43 @@
       "cv_name": "",
       "drawing_path": "characters/a0100/drawings/a0100005.webp",
       "card_path": "characters/a0100/cards/a0100005.webp",
-      "series_id": 208,
-      "series_name_cn": "绮梦",
-      "series_name_vi": "Ỷ Mộng",
+      "series_id": 218,
+      "series_name_cn": "异世",
+      "series_name_vi": "Dị Thế",
       "avatar_path": "characters/a0100/avatars/a0100005.png",
       "item_id": "9100005",
       "goods_id": null,
       "discount_goods_id": null,
+      "discount_price": null,
+      "discount_start": null,
+      "discount_end": null
+    },
+    "S0130003": {
+      "character_id": "S0130",
+      "skin_name_cn": "咫尺环星",
+      "skin_name_vi": "Chỉ Xích Hoàn Tinh",
+      "desc_cn": "你知道星星之间的距离有多远吗？即便是光也要在宇宙中跋涉千年百年。可为什么那颗星跃进眼中时，我依然觉得它触手可及?",
+      "desc_vi": "Bạn có biết khoảng cách giữa các vì sao xa đến nhường nào không? Ngay cả ánh sáng cũng phải băng qua vũ trụ hàng trăm, hàng nghìn năm. Vậy mà vì sao khi ngôi sao ấy nhảy vào trong mắt, tôi vẫn thấy nó gần trong tầm tay?",
+      "obtain_cn": "通过衣装店限时销售",
+      "obtain_vi": "Bán giới hạn tại Cửa Hàng Trang Phục",
+      "is_base_skin": false,
+      "status": "TRANSLATED",
+      "skin_type": 3,
+      "unlock_date": 1796263200,
+      "price": null,
+      "currency": "",
+      "is_high_skin": false,
+      "skin_rare": 3,
+      "cv_name": "",
+      "drawing_path": "characters/s0130/drawings/s0130003.webp",
+      "card_path": "characters/s0130/cards/s0130003.webp",
+      "series_id": 206,
+      "series_name_cn": "闲趣",
+      "series_name_vi": "Nhàn Thú",
+      "avatar_path": "characters/s0130/avatars/s0130003.png",
+      "item_id": "9130003",
+      "goods_id": "530530005",
+      "discount_goods_id": "520530005",
       "discount_price": null,
       "discount_start": null,
       "discount_end": null

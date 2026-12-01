@@ -216,6 +216,7 @@ def run_validation():
     blank_goods_id = 0
     matched_discount_goods = 0
     blank_discount_goods = 0
+    pending_discount_goods = 0
     matched_discount_price = 0
     matched_discount_window = 0
     currency_consistent = 0
@@ -254,10 +255,16 @@ def run_validation():
         sheet_dstart = r[d_start_idx]
         sheet_dend = r[d_end_idx]
 
-        if raw_dgid:
+        if raw_dgid and raw_dgid not in charge_data:
+            # Skin announced before the shop row ships (e.g. S0130003 at r3196): the sheet must not invent a price.
+            assert sheet_dgid == raw_dgid, f"discount_goods_id mismatch for {sid}: sheet={sheet_dgid}, raw={raw_dgid}"
+            assert sheet_dprice is None and sheet_dstart is None and sheet_dend is None, \
+                f"discount fields for {sid} filled but discountGoodsID {raw_dgid} is not in charge.json"
+            print(f"[INFO] {sid}: discountGoodsID {raw_dgid} not in charge.json yet (shop row not shipped)")
+            pending_discount_goods += 1
+        elif raw_dgid:
             assert sheet_dgid == raw_dgid, f"discount_goods_id mismatch for {sid}: sheet={sheet_dgid}, raw={raw_dgid}"
             matched_discount_goods += 1
-            assert raw_dgid in charge_data, f"discountGoodsID {raw_dgid} not found in charge.json"
             ch = charge_data[raw_dgid]
             cost = ch.get("Cost", {})
             raw_cost_count = int(cost.get("count", 0)) if "count" in cost else None
@@ -306,7 +313,7 @@ def run_validation():
     print(f"12. Raw-backed commerce metadata: item_id={matched_item_id}/{skin_rows_count}, goods_id={matched_goods_id} (blank={blank_goods_id}), discount_goods_id={matched_discount_goods} (blank={blank_discount_goods}), prices/windows/currency matched={matched_discount_price}/{matched_discount_window}/{currency_consistent}")
     assert matched_item_id == skin_rows_count, f"Expected {skin_rows_count} matched item_id, got {matched_item_id}"
     assert matched_goods_id + blank_goods_id == skin_rows_count, f"goods_id buckets {matched_goods_id}+{blank_goods_id} != {skin_rows_count}"
-    assert matched_discount_goods + blank_discount_goods == skin_rows_count, f"discount_goods_id buckets {matched_discount_goods}+{blank_discount_goods} != {skin_rows_count}"
+    assert matched_discount_goods + blank_discount_goods + pending_discount_goods == skin_rows_count, f"discount_goods_id buckets {matched_discount_goods}+{blank_discount_goods}+{pending_discount_goods} != {skin_rows_count}"
     for label, value in (("discount_price", matched_discount_price), ("discount_window", matched_discount_window), ("currency", currency_consistent)):
         assert value == matched_discount_goods, f"Expected {matched_discount_goods} matched {label}, got {value}"
 
