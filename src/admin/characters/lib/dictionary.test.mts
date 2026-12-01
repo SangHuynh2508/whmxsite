@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { dictionaryHref, isDone, legacyTermsHref, mergeSameText, outOfStep, parseDictionaryRoute, progress, tabOfGameKind } from './dictionary.mts';
+import { byWeaponOrder, dictionaryHref, isDone, nextTodo, sameNameSource, weaponSeries, legacyTermsHref, mergeSameText, outOfStep, parseDictionaryRoute, progress, tabOfGameKind } from './dictionary.mts';
 
 test('Từ điển routes: tab + optional code, weapons by default', () => {
   assert.deepEqual(parseDictionaryRoute('#/admin/dictionary'), { tab: 'weapons' });
@@ -50,4 +50,24 @@ test('same Chinese in one kind → one row (the 深造 columns: 4 names × 15 st
   assert.deepEqual(outOfStep(rows[1]), []);
   // a different description is a different text
   assert.equal(mergeSameText([t('style_talent', 'a', '伤害', { detailCn: '1' }), t('style_talent', 'b', '伤害', { detailCn: '2' })]).length, 2);
+});
+
+test('weapons: series from the code, same weapon at two rarities side by side', () => {
+  const codes = ['weapon:30121', 'weapon:30112', 'weapon:30111', 'weapon:30201', 'weapon:30122'];
+  assert.deepEqual(codes.map((c) => ({ code: c })).sort(byWeaponOrder).map((x) => x.code), ['weapon:30111', 'weapon:30121', 'weapon:30112', 'weapon:30122', 'weapon:30201']);
+  assert.equal(weaponSeries('weapon:31244'), '312');
+});
+
+test('same Chinese name suggests the official translation of another row; next todo wraps', () => {
+  const t = (code: string, nameCn: string, nameVi: string | null, viOrigin: 'admin' | null = 'admin') =>
+    ({ kind: 'weapon', code, nameCn, nameVi, detailCn: '', detailVi: null, viOrigin, state: 'ok' as const });
+  const rows = [t('weapon:30112', '路边禁行刀', 'Lộ Biên Cấm Hành Đao'), t('weapon:30122', '路边禁行刀', null, null), t('weapon:30113', '路障弩', 'nháp', null)];
+  const source = sameNameSource(rows);
+  assert.equal(source(rows[1])?.code, 'weapon:30112');
+  assert.equal(source(rows[0]), undefined); // not itself
+  assert.equal(source(rows[2]), undefined); // a draft is not a source
+  const todo = (x: (typeof rows)[number]) => !isDone(x);
+  assert.equal(nextTodo(rows, 'weapon:30122', todo)?.code, 'weapon:30113');
+  assert.equal(nextTodo(rows, 'weapon:30113', todo)?.code, 'weapon:30122');
+  assert.equal(nextTodo(rows, null, todo)?.code, 'weapon:30122');
 });

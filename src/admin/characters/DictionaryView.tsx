@@ -5,7 +5,7 @@ import { getGameTexts, getLoreTerms, patchGameText, patchLoreTerm } from './lore
 import { lorePublisher, usePublishStatus } from './lorePublish';
 import { useEditor } from './useEditor';
 import { recordHref } from './lib/route.mts';
-import { DICTIONARY_TABS, dictionaryHref, isDone, mergeSameText, outOfStep, parseDictionaryRoute, progress, type DictionaryTab } from './lib/dictionary.mts';
+import { byWeaponOrder, DICTIONARY_TABS, dictionaryHref, isDone, mergeSameText, nextTodo, outOfStep, parseDictionaryRoute, progress, sameNameSource, weaponSeries, type DictionaryTab } from './lib/dictionary.mts';
 import { PairRow, ViCell } from './components/Pair';
 import { SaveBar } from './components/SaveBar';
 
@@ -22,6 +22,7 @@ type TabConfig = {
   load: () => Promise<Term[]>; save: (term: Term, vi: Vi) => Promise<unknown>;
   children?: (term: Term, all: Term[]) => Term[];
   sameText?: boolean; // one row per identical Chinese text of a kind (mergeSameText)
+  series?: (term: Term) => string; // sub-groups inside a kind, rows ordered by byWeaponOrder (weapons: 301, 302…)
 };
 
 // Game texts are keyed kind + code; the page uses "kind:code" as the term code.
@@ -32,6 +33,7 @@ const TABS: Record<DictionaryTab, TabConfig> = {
     intro: 'Mỗi vũ khí: tên và kỹ năng của nó (tên + mô tả) sửa cùng một chỗ.',
     kinds: [['weapon', 'Vũ khí']], load: loadGame, save: saveGame,
     children: (t, all) => (t.skillCodes ?? []).flatMap((c) => all.find((x) => x.code === `weapon_skill:${c}`) ?? []),
+    series: (t) => weaponSeries(t.code),
   },
   affixes: { intro: 'Tên dòng thuộc tính vũ khí.', kinds: [['weapon_affix', 'Dòng thuộc tính']], load: loadGame, save: saveGame },
   deepen: {
@@ -66,7 +68,7 @@ export function DictionaryView() {
   }, []);
   const scroller = useRef<HTMLDivElement>(null);
   return (
-    <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto">
+    <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto max-md:overflow-visible">
       <div className="mx-auto max-w-[1100px] px-4 pb-24 pt-6 md:px-10 md:pt-10">
         <nav aria-label="Phần" className="mb-2 flex flex-wrap gap-x-7 gap-y-2 border-b border-(--border-color) max-md:gap-x-5 max-md:gap-y-0">
           {DICTIONARY_TABS.map(([id, label]) => (
@@ -97,8 +99,10 @@ function TermsTab({ tab, code }: { tab: DictionaryTab; code?: string }) {
   const kinds = useMemo(() => new Set(config.kinds.map(([k]) => k)), [config]);
   const listed = useMemo(() => {
     const rows = (terms ?? []).filter((t) => kinds.has(t.kind));
-    return config.sameText ? mergeSameText(rows) : rows;
+    const merged = config.sameText ? mergeSameText(rows) : rows;
+    return config.series ? [...merged].sort(byWeaponOrder) : merged;
   }, [terms, kinds, config]);
+  const sourceOf = useMemo(() => sameNameSource(terms ?? []), [terms]);
   const childrenOf = useCallback((t: Term) => (config.children ? config.children(t, terms ?? []) : []), [config, terms]);
   // The editor's record must keep its identity across re-renders (search, publish status): a new array makes
   // useEditor treat it as a freshly loaded record — typing reset to the saved value, "bản nháp" prompt.
@@ -113,20 +117,58 @@ function TermsTab({ tab, code }: { tab: DictionaryTab; code?: string }) {
   }, [terms, openRow]);
 
   const count = useMemo(() => progress(listed.flatMap((t) => [...twinsOf(t), ...childrenOf(t)])), [listed, childrenOf]);
+  const todoOf = useCallback((t: Term) => [...twinsOf(t), ...childrenOf(t)].some((x) => !isDone(x)), [childrenOf]);
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
     return listed.filter((t) => {
       const group = [...twinsOf(t), ...childrenOf(t)];
       return (!q || group.some((x) => [x.code, x.nameCn, x.nameVi].some((v) => v?.toLowerCase().includes(q))))
-        && (!todoOnly || group.some((x) => !isDone(x)));
+        && (!todoOnly || todoOf(t));
     });
-  }, [listed, childrenOf, query, todoOnly]);
+  }, [listed, childrenOf, todoOf, query, todoOnly]);
+  // Page order (kind sections in tab order), for "Chưa dịch tiếp" and the series index.
+  const ordered = useMemo(() => config.kinds.flatMap(([kind]) => shown.filter((t) => t.kind === kind)), [config, shown]);
+  const next = nextTodo(ordered, openRow, todoOf);
+  const seriesList = useMemo(() => {
+    if (!config.series) return [];
+    const by = new Map<string, Term[]>();
+    for (const t of ordered) by.set(config.series(t), [...(by.get(config.series(t)) ?? []), t]);
+    return [...by].map(([id, rows]) => ({ id, rows, ...progress(rows.flatMap((t) => [...twinsOf(t), ...childrenOf(t)])) }));
+  }, [config, ordered, childrenOf]);
 
   const toggle = (next: string) => {
     if (next === openRow) return;
     if ((window as { __whmxAdminDirty?: boolean }).__whmxAdminDirty && !confirm('Có thay đổi chưa lưu. Rời mục này?')) return;
     history.replaceState(null, '', dictionaryHref(tab, next));
     setOpen(next);
+  };
+
+  const row = (t: Term) => {
+    const children = childrenOf(t);
+    const childTodo = children.filter((c) => !isDone(c)).length;
+    return (
+      <div key={t.code} id={`term-${t.code}`} className="scroll-mt-20 max-md:scroll-mt-32 border-b border-(--border-color)">
+        <button type="button" aria-expanded={openRow === t.code} onClick={() => toggle(t.code)}
+          className={cn('grid w-full grid-cols-[1fr_auto] items-baseline gap-3 py-3 text-left transition-colors hover:bg-[linear-gradient(90deg,transparent,var(--bg-surface),transparent)]', openRow === t.code && 'text-(--accent)')}>
+          <span className="min-w-0">
+            <span lang="zh" className="admin-cn text-[17px]">{t.nameCn}</span>
+            <span className="ml-3 text-sm text-(--text-muted)">{t.nameVi ?? <span className="italic text-(--text-muted)">chưa dịch{sourceOf(t) && `, trùng tên ${sourceOf(t)!.code.split(':')[1]}`}</span>}</span>
+            {t.nameVi && t.detailCn && !t.detailVi && <span className="ml-3 text-xs italic text-(--text-muted)">chưa dịch mô tả</span>}
+            {childTodo > 0 && <span className="ml-3 text-xs italic text-(--text-muted)">{childTodo}/{children.length} kỹ năng chưa dịch</span>}
+            {twinsOf(t).length > 1 && <span className="ml-3 text-xs text-(--text-muted)">{twinsOf(t).length} mục{behind(t).length > 0 && `, ${behind(t).length} chưa theo bản dịch này`}</span>}
+            {[...twinsOf(t), ...children].some((x) => x.state === 'source_changed') && <span className="ml-3 text-xs text-(--rarity-ssr-text)">Tiếng Trung đã đổi</span>}
+          </span>
+          <span className="font-mono text-xs text-(--text-muted)">{t.code.split(':').pop()}</span>
+        </button>
+        {t.usedBy.length > 0 && (
+          <details className="pb-2 text-xs text-(--text-muted)">
+            <summary className="cursor-pointer max-md:py-3.5">đang dùng bởi {t.usedBy.length} nhân vật</summary>
+            <p className="mt-1 flex flex-wrap gap-x-3 gap-y-1">{t.usedBy.map((id) => <a key={id} href={recordHref(id, 'lore')} className="font-mono hover:text-(--text-main) max-md:py-1.5">{id}</a>)}</p>
+          </details>
+        )}
+        {openRow === t.code && <GroupEditor key={t.code} terms={groups.get(t.code)!} reload={load} config={config} sourceOf={sourceOf} />}
+      </div>
+    );
   };
 
   return (
@@ -136,11 +178,22 @@ function TermsTab({ tab, code }: { tab: DictionaryTab; code?: string }) {
         {terms && <span className={cn('tabular-nums', count.done < count.total && 'text-(--accent)')}>Đã dịch {count.done}/{count.total}.</span>}{' '}
         {publish.state !== 'idle' && <span role="status" className="text-(--text-muted)">{publish.message}</span>}
       </p>
-      <div className="mb-3 flex flex-wrap items-baseline gap-x-6 gap-y-2 border-b border-(--border-strong) pb-3 transition-colors focus-within:border-(--accent)">
+      <div className="sticky top-0 z-10 mb-3 flex flex-wrap items-baseline gap-x-6 gap-y-2 border-b border-(--border-strong) bg-(--bg-main) pb-3 pt-2 transition-colors focus-within:border-(--accent) max-md:gap-x-4">
         <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Tìm mã, tên Trung hoặc Việt" aria-label="Tìm trong từ điển"
-          className="max-md:min-h-11 min-w-0 flex-1 border-0 bg-transparent text-lg text-(--text-main) outline-none placeholder:text-(--text-muted) focus-visible:outline-none" />
+          className="max-md:min-h-11 max-md:basis-full min-w-0 flex-1 border-0 bg-transparent text-lg text-(--text-main) outline-none placeholder:text-(--text-muted) focus-visible:outline-none" />
         <label className="flex items-center gap-2 text-[13px] text-(--text-muted) max-md:min-h-11"><input type="checkbox" className="max-md:size-5" checked={todoOnly} onChange={(e) => setTodoOnly(e.target.checked)} /> Chỉ hiện chưa dịch</label>
+        {terms && <button type="button" disabled={!next} onClick={() => next && toggle(next.code)} className="text-[13px] text-(--accent) transition-colors hover:text-(--text-main) disabled:text-(--text-muted) max-md:min-h-11">{next ? 'Chưa dịch tiếp →' : 'Đã dịch hết'}</button>}
       </div>
+      {seriesList.length > 1 && (
+        <nav aria-label="Bộ vũ khí" className="flex flex-wrap gap-x-5 gap-y-1 text-[13px] tabular-nums">
+          {seriesList.map((g) => (
+            <button key={g.id} type="button" onClick={() => document.getElementById(`series-${g.id}`)?.scrollIntoView({ block: 'start' })}
+              className={cn('transition-colors hover:text-(--text-main) max-md:min-h-11', g.done < g.total ? 'text-(--text-main)' : 'text-(--text-muted)')}>
+              {g.id} <span className={g.done < g.total ? 'text-(--accent)' : undefined}>{g.done}/{g.total}</span>
+            </button>
+          ))}
+        </nav>
+      )}
       {error && <Notice className="my-4">Không tải được từ điển. <Button variant="ghost" onClick={() => { setError(false); load().catch(() => setError(true)); }}>Thử lại</Button></Notice>}
       {!terms && !error && <SkeletonRows count={8} />}
       {terms && config.kinds.map(([kind, heading]) => {
@@ -149,33 +202,17 @@ function TermsTab({ tab, code }: { tab: DictionaryTab; code?: string }) {
         return (
           <section key={kind} aria-label={heading} className="mt-10">
             <h3 className="mb-1 text-[13px] uppercase tracking-[.3em] text-(--accent)">{heading}</h3>
-            {group.map((t) => {
-              const children = childrenOf(t);
-              const childTodo = children.filter((c) => !isDone(c)).length;
-              return (
-                <div key={t.code} id={`term-${t.code}`} className="scroll-mt-4 border-b border-(--border-color)">
-                  <button type="button" aria-expanded={openRow === t.code} onClick={() => toggle(t.code)}
-                    className={cn('grid w-full grid-cols-[1fr_auto] items-baseline gap-3 py-3 text-left transition-colors hover:bg-[linear-gradient(90deg,transparent,var(--bg-surface),transparent)]', openRow === t.code && 'text-(--accent)')}>
-                    <span className="min-w-0">
-                      <span lang="zh" className="admin-cn text-[17px]">{t.nameCn}</span>
-                      <span className="ml-3 text-sm text-(--text-muted)">{t.nameVi ?? <span className="italic text-(--text-muted)">chưa dịch</span>}</span>
-                      {t.nameVi && t.detailCn && !t.detailVi && <span className="ml-3 text-xs italic text-(--text-muted)">chưa dịch mô tả</span>}
-                      {childTodo > 0 && <span className="ml-3 text-xs italic text-(--text-muted)">{childTodo}/{children.length} kỹ năng chưa dịch</span>}
-                      {twinsOf(t).length > 1 && <span className="ml-3 text-xs text-(--text-muted)">{twinsOf(t).length} mục{behind(t).length > 0 && `, ${behind(t).length} chưa theo bản dịch này`}</span>}
-                      {[...twinsOf(t), ...children].some((x) => x.state === 'source_changed') && <span className="ml-3 text-xs text-(--rarity-ssr-text)">Tiếng Trung đã đổi</span>}
-                    </span>
-                    <span className="font-mono text-xs text-(--text-muted)">{t.code}</span>
-                  </button>
-                  {t.usedBy.length > 0 && (
-                    <details className="pb-2 text-xs text-(--text-muted)">
-                      <summary className="cursor-pointer max-md:py-3.5">đang dùng bởi {t.usedBy.length} nhân vật</summary>
-                      <p className="mt-1 flex flex-wrap gap-x-3 gap-y-1">{t.usedBy.map((id) => <a key={id} href={recordHref(id, 'lore')} className="font-mono hover:text-(--text-main) max-md:py-1.5">{id}</a>)}</p>
-                    </details>
-                  )}
-                  {openRow === t.code && <GroupEditor key={t.code} terms={groups.get(t.code)!} reload={load} config={config} />}
-                </div>
-              );
-            })}
+            {config.series
+              ? seriesList.filter((g) => g.rows[0].kind === kind).map((g) => (
+                <section key={g.id} id={`series-${g.id}`} aria-label={`Bộ ${g.id}`} className="mt-6 scroll-mt-20 max-md:scroll-mt-32 first-of-type:mt-2">
+                  <h4 className="flex items-baseline gap-3 border-b border-(--border-strong) pb-1.5 text-sm">
+                    <span>Bộ {g.id}</span>
+                    <span className={cn('text-xs tabular-nums', g.done < g.total ? 'text-(--accent)' : 'text-(--text-muted)')}>{g.done}/{g.total}</span>
+                  </h4>
+                  {g.rows.map(row)}
+                </section>
+              ))
+              : group.map(row)}
           </section>
         );
       })}
@@ -185,7 +222,7 @@ function TermsTab({ tab, code }: { tab: DictionaryTab; code?: string }) {
 
 // One editor for a row and its children (one Lưu, one Ctrl+S, one unsaved-changes flag); each changed term is
 // saved with its own revision.
-function GroupEditor({ terms, reload, config }: { terms: Term[]; reload: () => Promise<Term[]>; config: TabConfig }) {
+function GroupEditor({ terms, reload, config, sourceOf }: { terms: Term[]; reload: () => Promise<Term[]>; config: TabConfig; sourceOf: (t: Term) => Term | undefined }) {
   const toRecord = useCallback((list: Term[]) => Object.fromEntries(list.flatMap((t) => [
     [field(t.code, 'nameVi'), { value: t.nameVi ?? '', source: null, official: official(t) }],
     [field(t.code, 'detailVi'), { value: t.detailVi ?? '', source: null, official: official(t) }],
@@ -226,14 +263,20 @@ function GroupEditor({ terms, reload, config }: { terms: Term[]; reload: () => P
     const who = i === 0 ? '' : `Kỹ năng ${t.nameVi || t.nameCn}: `;
     return [[field(t.code, 'nameVi'), `${who}Tên`], [field(t.code, 'detailVi'), `${who}Mô tả`]];
   }));
-  const notes = (t: Term, key: string) => (
+  const notes = (t: Term, key: string) => {
+    const same = key === field(t.code, 'nameVi') && !editor.draft[key] ? sourceOf(t) : undefined;
+    return (
     <>
+      {same && (
+        <button type="button" onClick={() => editor.setField(key, same.nameVi ?? '')} className="text-(--accent) hover:text-(--text-main)">Dùng “{same.nameVi}” như {same.code.split(':')[1]}</button>
+      )}
       {!official(t) && Boolean(t.nameVi || t.detailVi) && t.state === 'source_changed' && key === field(t.code, 'nameVi') && !editor.confirmed.includes(key) && (
         <button type="button" onClick={() => { editor.confirm(field(t.code, 'nameVi')); editor.confirm(field(t.code, 'detailVi')); }} className="hover:text-(--text-main)">Giữ bản dịch</button>
       )}
       <span className="ml-auto tabular-nums">{(editor.draft[key] ?? '').length} ký tự</span>
     </>
-  );
+    );
+  };
   return (
     <div className="-mx-4 mb-3 bg-(--bg-surface) md:-mx-8">
       {twinsOf(terms[0]).length > 1 && (

@@ -116,8 +116,6 @@ button.lore-fact:focus-visible, .lore-term:focus-visible { outline: 2px solid va
 /* ——— right column ——— */
 .lore-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 .lore-head h2 { margin: 0; font: 700 26px/1.25 var(--lore-serif); }
-.lore-edit { flex: none; font-size: 13px; color: var(--accent); text-decoration: none; }
-.lore-edit:hover { text-decoration: underline; }
 .lore-footnote { margin: -6px 2px 0; font-size: 12px; line-height: 1.5; color: var(--text-muted); }
 /* recruit-line quote on Tổng Quan (outside .lore-tab, so it carries its own font) */
 .lore-quote { position: relative; margin: 20px 0 0; padding: 16px 48px 16px 48px; background: var(--bg-surface); border-radius: 8px; }
@@ -151,7 +149,7 @@ button.lore-fact:focus-visible, .lore-term:focus-visible { outline: 2px solid va
 .lore-tabs { display: flex; gap: 4px; margin-bottom: 14px; overflow-x: auto; scrollbar-width: none; }
 .lore-tabs button { flex: none; padding: 6px 12px; font: 500 13px var(--font-sans); color: var(--text-muted); background: none; border: 1px solid transparent; border-radius: 6px; cursor: pointer; }
 .lore-tabs button[aria-selected="true"] { color: var(--text-main); }
-.lore-switch button:focus-visible, .lore-tabs button:focus-visible, .lore-more:focus-visible, .lore-edit:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lore-switch button:focus-visible, .lore-tabs button:focus-visible, .lore-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .lore-report-title { margin: 0 0 4px; font-weight: 600; }
 .lore-unlock { margin: 0 0 10px; font-size: 13px; color: var(--text-muted); }
 .lore-unlock b { color: var(--accent); font-weight: 500; }

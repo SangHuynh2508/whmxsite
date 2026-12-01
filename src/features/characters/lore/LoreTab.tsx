@@ -3,9 +3,7 @@ import { flushSync } from 'react-dom';
 import { createRoot, type Root } from 'react-dom/client';
 
 import '../styles/loreTab.css';
-import { getSession, isAuthorizedEditor } from '../../../app/auth/session.js';
 import { loreOverlayMerged } from '../../../data/loader.js';
-import { recordHref } from '../../../admin/characters/lib/route.mts';
 import { buildLoreView, factSize, factSpans, keepTogether, type FactSize, type LoreFact, type LoreUnit } from './loreView.mts';
 import { useHeightTween, useReveal, useSlider } from '../motion';
 import { s } from '../../../i18n/strings.mts';
@@ -98,16 +96,6 @@ function LoreQuote({ char }: { char: unknown }) {
   return quote ? <blockquote className="lore-quote"><Text unit={quote} as="p" /></blockquote> : null;
 }
 
-function EditorLink({ id }: { id: string }) {
-  const [allowed, setAllowed] = useState(false);
-  useEffect(() => {
-    let live = true;
-    void getSession().then((session: unknown) => { if (live) setAllowed(isAuthorizedEditor(session)); });
-    return () => { live = false; };
-  }, []);
-  return allowed ? <a className="lore-edit" href={recordHref(id, 'lore')}>Sửa trong Admin</a> : null;
-}
-
 function LoreTab({ char }: { char: { id?: string } & Record<string, unknown> }) {
   useOverlayRerender();
   const view = buildLoreView(char);
@@ -192,7 +180,6 @@ function LoreTab({ char }: { char: { id?: string } & Record<string, unknown> }) 
       <article className="lore-main">
         <header className="lore-head">
           <h2>{s('tabLore')}</h2>
-          {char.id && <EditorLink id={char.id} />}
         </header>
         {view.hasUntranslated && (
           <p className="lore-notice"><b>Hồ sơ này chưa dịch xong.</b> Đoạn có chấm nhỏ đang hiện bản gốc tiếng Trung.</p>

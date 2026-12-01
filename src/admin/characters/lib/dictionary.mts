@@ -50,3 +50,23 @@ const official = (t: Translated) => t.viOrigin === 'admin' && t.state === 'ok';
 // Twins whose published translation differs from the row's.
 export const outOfStep = <T extends Keyed>(row: T & { twins: T[] }) =>
   row.twins.filter((t) => t.nameVi !== row.nameVi || t.detailVi !== row.detailVi || official(t) !== official(row));
+
+// Weapon codes are 3 SS T J: series SS, rarity tier T, class J (weapon:30111 / weapon:30121 = the same 路边物件盾 at
+// two rarities). The Vũ khí tab groups by series and orders class before tier so those twins sit together.
+export const weaponSeries = (code: string) => code.split(':')[1]?.slice(0, 3) ?? '';
+const weaponKey = (code: string) => { const id = code.split(':')[1] ?? ''; return id.slice(0, 3) + id.slice(4) + id.slice(3, 4); };
+export const byWeaponOrder = (a: { code: string }, b: { code: string }) => weaponKey(a.code).localeCompare(weaponKey(b.code));
+
+// The translated name of another row with the same Chinese name (an earlier rarity of a weapon, its skill…), for a
+// one-click copy. Only official translations count; the owner still decides whether to use it.
+export function sameNameSource<T extends Translated & { kind: string; code: string }>(terms: T[]) {
+  const done = new Map<string, T>();
+  for (const t of terms) if (t.nameCn && t.nameVi && official(t) && !done.has(`${t.kind}|${t.nameCn}`)) done.set(`${t.kind}|${t.nameCn}`, t);
+  return (t: T) => { const src = done.get(`${t.kind}|${t.nameCn}`); return src && src.code !== t.code ? src : undefined; };
+}
+
+// The first row after `current` (wrapping) that still needs work; undefined when none does.
+export function nextTodo<T extends { code: string }>(rows: T[], current: string | null, todo: (t: T) => boolean) {
+  const start = rows.findIndex((t) => t.code === current) + 1;
+  return [...rows.slice(start), ...rows.slice(0, start)].find((t) => t.code !== current && todo(t));
+}

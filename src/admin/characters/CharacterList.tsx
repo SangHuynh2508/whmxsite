@@ -5,7 +5,7 @@ import { listCharacters } from './charactersApi.js';
 import { getLoreProgress } from './loreApi.js';
 import { recordHref } from './lib/route.mts';
 import { DICTIONARY_HREF } from './lib/dictionary.mts';
-import { filterCharacters, type LoreFilter } from './lib/listFilter.mts';
+import { filterCharacters, sortCharacters, type ListSort, type LoreFilter } from './lib/listFilter.mts';
 import { Avatar, characterAvatar } from './components/Avatar';
 import { RARE_LABEL, type Character } from './types';
 
@@ -15,6 +15,7 @@ export const invalidateCharacterList = () => { cache = null; };
 type Progress = Record<string, { total: number; done: number; legacy: number; changed: number }>;
 let progressCache: Promise<Progress> | null = null;
 export const invalidateLoreProgress = () => { progressCache = null; };
+const SORTS: [ListSort, string][] = [['newest', 'Mới nhất'], ['id', 'Theo mã']];
 const FILTERS: [LoreFilter, string][] = [['all', 'Tất cả'], ['unfinished', 'Chưa xong'], ['legacy', 'Có bản cũ'], ['changed', 'Tiếng Trung đã đổi']];
 
 // Direction C: a register index — kicker, big count, borderless search, two text columns.
@@ -23,6 +24,7 @@ export function CharacterList() {
   const [error, setError] = useState(false);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<LoreFilter>('all');
+  const [sort, setSort] = useState<ListSort>('newest');
   const [progress, setProgress] = useState<Progress>({});
 
   const load = () => {
@@ -34,12 +36,20 @@ export function CharacterList() {
   };
   useEffect(load, []);
 
-  const shown = useMemo(() => items && filterCharacters(items, progress, { query, filter }), [items, progress, query, filter]);
+  const shown = useMemo(() => items && sortCharacters(filterCharacters(items, progress, { query, filter }), sort), [items, progress, query, filter, sort]);
 
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
       <div className="mx-auto max-w-[1100px] px-4 pb-24 pt-8 md:px-10 md:pt-14">
-        <p className="text-[13px] uppercase tracking-[.3em] text-(--text-muted)">Khí Giả</p>
+        <div className="flex items-baseline justify-between gap-4">
+          <p className="text-[13px] uppercase tracking-[.3em] text-(--text-muted)">Khí Giả</p>
+          {/* Newest first by default: a new character (V0187…) would otherwise sit at the bottom of its letter. */}
+          <div role="group" aria-label="Sắp xếp" className="flex gap-4 text-[13px]">
+            {SORTS.map(([id, label]) => (
+              <button key={id} type="button" aria-pressed={sort === id} onClick={() => setSort(id)} className={cn('max-md:min-h-11', sort === id ? 'text-(--text-main)' : 'text-(--text-muted) transition-colors hover:text-(--text-main)')}>{label}</button>
+            ))}
+          </div>
+        </div>
         <h2 className="admin-cn mb-9 mt-4 text-3xl leading-tight md:text-[40px]">
           {items ? `${items.length} hồ sơ` : 'Hồ sơ'}
           <small className="mt-2.5 block font-sans text-sm text-(--text-muted)">Bấm một tên để mở hồ sơ.</small>
@@ -66,9 +76,9 @@ export function CharacterList() {
         {!items && !error && <SkeletonRows count={8} />}
         {shown && shown.length === 0 && <p className="py-8 text-sm text-(--text-muted)">Không có nhân vật khớp.</p>}
         {shown && shown.length > 0 && (
-          <ul className="gap-16 md:columns-2">
+          <ul className="md:grid md:grid-cols-2 md:gap-x-16">
             {shown.map((c) => (
-              <li key={c.characterId} className="break-inside-avoid">
+              <li key={c.characterId} className="min-w-0">
                 <a
                   href={recordHref(c.characterId)}
                   className="grid grid-cols-[44px_1fr_auto] items-center gap-3.5 border-b border-(--border-color) py-3.5 transition-colors hover:bg-[linear-gradient(90deg,transparent,var(--bg-surface),transparent)] focus-visible:outline-1 focus-visible:outline-(--accent)"

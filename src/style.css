@@ -3540,7 +3540,15 @@
 /* 4. Corrected Character Detail Header Layout */
 .cd-breadcrumb-bar {
   margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
 }
+
+.cd-admin-link { font-size: 13px; color: var(--accent); text-decoration: none; }
+.cd-admin-link:hover { text-decoration: underline; }
+.cd-admin-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .cd-breadcrumb-back {
   display: inline-flex;
@@ -4524,6 +4532,23 @@ button.cd-tag-chip:hover { background: color-mix(in oklch, var(--tag, var(--tag-
      One grid: the wrappers step aside (display: contents) so avatar, name, CN name, badges and tags share it. */
   .cd-breadcrumb-bar {
     display: none;
+  }
+
+  /* …except for editors: the bar comes back holding only "Sửa trong Admin". */
+  .cd-breadcrumb-bar:has(.cd-admin-link) {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 0;
+  }
+
+  .cd-breadcrumb-bar .cd-breadcrumb-back {
+    display: none;
+  }
+
+  .cd-admin-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 
   .cd-shared-header {

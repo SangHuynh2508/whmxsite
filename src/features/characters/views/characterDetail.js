@@ -11,6 +11,8 @@ import { getCharacterAvatarUrl } from '../../../ui/utils/avatar.mts';
 import { jobName as jobLabel, RARITY_LABELS } from '../../../ui/utils/gameLabels.mts';
 import { getLang, txt } from '../../../i18n/lang.mts';
 import { s } from '../../../i18n/strings.mts';
+import { getSession, isAuthorizedEditor } from '../../../app/auth/session.js';
+import { recordHref } from '../../../admin/characters/lib/route.mts';
 
 import { renderOverviewTab } from './detail/overviewView.js';
 import { renderInfoTab } from './detail/infoView.js';
@@ -148,7 +150,21 @@ function addVoiceTab(container, char, slug) {
   });
 }
 
+// Public tab → Admin module of the same character; tabs without one open the record's overview.
+const ADMIN_MODULE = { lore: 'lore', tea: 'tea', voice: 'voice', build: 'build', gallery: 'skins' };
+const adminHref = (id, tabName) => recordHref(id, ADMIN_MODULE[tabName]);
+
+// Editors only (same check the lore tab used): a link to this character in Admin, beside the back link.
+function addAdminLink(container, id) {
+  void getSession().then((session) => {
+    const bar = container.querySelector('.cd-breadcrumb-bar');
+    if (!isAuthorizedEditor(session) || !bar || currentRenderedCharId !== id || bar.querySelector('.cd-admin-link')) return;
+    bar.insertAdjacentHTML('beforeend', `<a class="cd-admin-link" href="${adminHref(id, currentActiveTab)}">Sửa trong Admin</a>`);
+  });
+}
+
 function updateNavTabs(container, tabName) {
+  container.querySelector('.cd-admin-link')?.setAttribute('href', adminHref(currentRenderedCharId, tabName));
   const tabLinks = container.querySelectorAll('.cd-tab-item');
   tabLinks.forEach(link => {
     // #/characters/<slug>[/<tab>] — no tab segment means Tổng Quan. (A hard-coded "not info/talents/…" list
@@ -424,6 +440,7 @@ export function renderCharacterDetail(slugOrId, activeTab = 'overview') {
 
   updateNavTabs(container, normTab); // marks the active tab (aria-current) and scrolls it into view on phones
   addVoiceTab(container, char, slug);
+  addAdminLink(container, char.id);
   wireTagChips(container, char, gameData);
 
   // Render initial tab content directly (NO double animation with route entry)
