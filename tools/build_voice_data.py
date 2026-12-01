@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_AUDIO = ROOT.parent / "WHMX_Tool" / "Xuat" / "Audio"
+DEFAULT_AUDIO = ROOT.parent / "WHMX_Tool" / "CDN" / "Xuat" / "Audio"  # `python whmx.py voice` output
 OUT = ROOT / "public" / "voice"
 
 
@@ -61,6 +61,8 @@ def main() -> int:
     ap.add_argument("--audio", type=Path, default=DEFAULT_AUDIO, help="WHMX_Tool Xuat/Audio (has voice_nhanvat.json)")
     ap.add_argument("--out", type=Path, default=OUT)
     ap.add_argument("--base", help="asset_base_url override, for a local test only (default: public/data.json's)")
+    ap.add_argument("--merge", action="store_true",
+                    help="add/replace only the exported characters (e.g. `whmx.py voice --only character_v0187`)")
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")  # Windows pipes default to cp1252
     src = args.audio / "voice_nhanvat.json"
@@ -71,9 +73,12 @@ def main() -> int:
     base = args.base or json.loads((ROOT / "public" / "data.json").read_text(encoding="utf-8")).get("asset_base_url", "")
     index, docs = build(voice, base)
     args.out.mkdir(parents=True, exist_ok=True)
-    for old in args.out.glob("*.json"):  # generated folder: drop characters that lost their voice
-        if old.stem != "index" and old.stem not in docs:
-            old.unlink()
+    if args.merge:  # release day: the export holds only new/changed characters; keep everyone else
+        index["ids"] = sorted(set(index["ids"]) | {p.stem for p in args.out.glob("*.json") if p.stem != "index"})
+    else:
+        for old in args.out.glob("*.json"):  # generated folder: drop characters that lost their voice
+            if old.stem != "index" and old.stem not in docs:
+                old.unlink()
     dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
     for cid, d in docs.items():
         (args.out / f"{cid}.json").write_text(dump(d), encoding="utf-8")

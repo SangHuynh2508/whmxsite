@@ -139,6 +139,11 @@ python tools/copy_assets.py                     # NeoArtifacts → public/assets
 python tools/publish_assets.py --dry-run
 python tools/publish_assets.py                  # ⚠️ upload card/drawing/archive lên R2
 python tools/build_web_data.py                  # workbook → generated_localization.json → public/data.json
+# Lồng tiếng (tab "Lồng Tiếng") — nhân vật mới / bundle character_<id> có trong Xuat/CapNhat_*/Audio/NhanVat của `whmx.py update`
+#   (cd ../WHMX_Tool/CDN && python whmx.py voice --only character_v0187)   # mỗi nhân vật một lần; ra Xuat/Audio/voice_nhanvat.json + mp3
+python tools/build_voice_data.py --merge            # gộp vào public/voice (KHÔNG bỏ --merge: thiếu nó là xóa mọi nhân vật không có trong lần xuất)
+python tools/publish_voice.py                       # ⚠️ mp3 → R2 (--dry-run trước)
+#   bước D import-character-profile đọc public/voice → câu thoại vào DB để dịch ở Admin "Lồng tiếng"
 # Trang chủ (hero KV + phiên bản + sự kiện + banner) — KHÔNG được bỏ, kể cả khi bản cập nhật chỉ có banner/skin
 python tools/publish_banner_art.py --skip-extract   # ⚠️ PoolBg/PoolIcon/KV mới → R2 (bỏ --skip-extract nếu PNG chưa có trong NeoArtifacts/Assets/banners)
 python tools/build_banner_data.py                   # in ra "version 3.5下, hero KV3502": phải là phiên bản của banner MỚI
@@ -185,7 +190,8 @@ LORE_PUBLISH_PREFIX=lore/production/ node --env-file=.env --env-file=.env.produc
 ```
 
 Rồi prune Vercel (§8). Sau đó kiểm trang nhân vật mới trên https://whmxsite.vercel.app (Tổng quan, Thông Tin, Build, Hồ Sơ)
-**và trang chủ**: hero/tiêu đề phiên bản là phiên bản mới, ảnh KV hiện, banner mới nằm đầu "Banner đang mở".
+**và trang chủ**: hero/tiêu đề phiên bản là phiên bản mới, ảnh KV hiện, banner mới nằm đầu "Banner đang mở";
+tab **Lồng Tiếng** của nhân vật mới phát được.
 
 ---
 
