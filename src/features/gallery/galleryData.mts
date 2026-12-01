@@ -147,7 +147,9 @@ export function title(it: GalleryItem, lang: Lang): Text {
 }
 
 const base = (doc: GalleryDoc) => doc.asset_base_url.replace(/\/$/, '');
-export const thumbUrl = (doc: GalleryDoc, it: GalleryItem) => `${base(doc)}/${it.file}/t.webp`;
-export const viewUrl = (doc: GalleryDoc, it: GalleryItem) => `${base(doc)}/${it.file}/v.webp`;
-export const origUrl = (doc: GalleryDoc, it: GalleryItem) => `${base(doc)}/${it.file}/o.png`;
+// ?v=<w>x<h>: R2 objects are cached a week; an image re-exported at a new size (trimmed panels) gets a new URL
+const bust = (it: GalleryItem) => `?v=${it.w}x${it.h}`;
+export const thumbUrl = (doc: GalleryDoc, it: GalleryItem) => `${base(doc)}/${it.file}/t.webp${bust(it)}`;
+export const viewUrl = (doc: GalleryDoc, it: GalleryItem) => `${base(doc)}/${it.file}/v.webp${bust(it)}`;
+export const origUrl = (doc: GalleryDoc, it: GalleryItem) => `${base(doc)}/${it.file}/o.png${bust(it)}`;
 export const downloadName = (it: GalleryItem) => `${it.kind}_${it.id}.png`;

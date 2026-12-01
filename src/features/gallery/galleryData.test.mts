@@ -74,10 +74,10 @@ test('titles: own name, place, the story it opens in, version; a KV version labe
   assert.deepEqual(title(it({ id: '18.2', kind: 'kv' }), 'vi'), { text: 'KV 18.2', zh: false });
 });
 
-test('image urls: thumb, view, original under the item file', () => {
-  assert.equal(thumbUrl(doc, ld), 'https://r2.example/gallery/loading/CG61001/t.webp');
-  assert.equal(viewUrl(doc, ld), 'https://r2.example/gallery/loading/CG61001/v.webp');
-  assert.equal(origUrl(doc, ld), 'https://r2.example/gallery/loading/CG61001/o.png');
+test('image urls: thumb, view, original under the item file, busted by size', () => {
+  assert.equal(thumbUrl(doc, ld), 'https://r2.example/gallery/loading/CG61001/t.webp?v=1680x720');
+  assert.equal(viewUrl(doc, ld), 'https://r2.example/gallery/loading/CG61001/v.webp?v=1680x720');
+  assert.equal(origUrl(doc, ld), 'https://r2.example/gallery/loading/CG61001/o.png?v=1680x720');
 });
 
 test('load returns null on a bad document or a failed fetch', async () => {
