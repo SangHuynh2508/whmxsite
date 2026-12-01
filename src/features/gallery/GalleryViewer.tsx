@@ -9,7 +9,7 @@ import { s } from '../../i18n/strings.mts';
 import type { Lang } from '../../i18n/lang.mts';
 import { reduced } from '../characters/motion.ts';
 import {
-  GROUP_LABEL, KIND_LABEL, downloadName, isVerGroup, origUrl, pick, subText, thumbUrl, title,
+  GROUP_LABEL, KIND_LABEL, downloadName, hasRows, isVerGroup, origUrl, pick, subText, thumbUrl, title,
   type GalleryDoc, type GalleryItem, type StoryGroup, type Text,
 } from './galleryData.mts';
 import { loadImage } from './loadImage.mts';
@@ -141,7 +141,7 @@ const ratio = (it: GalleryItem) => ({ '--r': `${it.w}/${it.h}`, '--ar': it.w / i
 function facts(f: GalleryItem[], at: number, lang: Lang): [string, ReactNode][] {
   const it = f[at];
   const out: [string, ReactNode][] = [[s('gaFactKind', lang), s(KIND_LABEL[it.kind], lang)]];
-  if (it.kind === 'story') {
+  if (hasRows(it.kind) && it.group) {
     out.push([s('gaFactIn', lang), isVerGroup(it.group)
       ? <Name t={subText(it, lang)} />
       : <>{s(GROUP_LABEL[it.group as StoryGroup], lang)} · <Name t={subText(it, lang)} /></>]);

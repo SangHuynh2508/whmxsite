@@ -129,3 +129,11 @@ class NewestFirstTest(unittest.TestCase):
         self.assertEqual(by("postcard"), ["10", "9"])               # numeric, not "10" < "9"
         self.assertEqual(by("kv"), ["3501", "sstt", "zz"])          # login start; unknown last
         self.assertEqual(by("story"), ["b", "a"])
+
+    def test_new_kinds_order_and_rows(self):
+        items = [{"kind": "dispatch", "id": "1001"}, {"kind": "dispatch", "id": "1048"},
+                 {"kind": "event", "id": "old"}, {"kind": "event", "id": "new"}]
+        out = b.newest_first(items, {}, {"old": 3164, "new": 3196})
+        self.assertEqual([x["id"] for x in out], ["1048", "1001", "new", "old"])
+        sb_root = {"kind": "storyboard", "id": "sb_x", "section": "", "group_cn": ""}
+        self.assertEqual(b.story_group(sb_root, {}, []), ("other", b.OTHER_CN))

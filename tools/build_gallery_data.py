@@ -14,8 +14,12 @@ TOOL = ROOT.parent / "WHMX_Tool" / "CDN"  # whmx.py output: Xuat/, PhienBan/
 OUT = ROOT / "public" / "gallery.json"
 GALLERY_VI = Path(__file__).resolve().parent / "gallery_vi.json"
 VARIANTS = Path(__file__).resolve().parent / "gallery_variants.json"  # near-identical image groups (owner 2026-11-17)
+SKIP = Path(__file__).resolve().parent / "gallery_skip.json"  # [[kind, id]] left out: event art that repeats a CG/KV, UI parts
+FIRST_SEEN = Path(__file__).resolve().parent / "gallery_first_seen.json"  # event id → revision it first appeared in
 TEXT = ("name", "note", "place", "sub", "story")
 VERSION = re.compile(r"^\d\.\d[上下]?$")  # "3.4上": the page formats it (musicData versionLabel), not a translation
+ROWS = ("story", "bg", "storyboard")  # kinds placed in the story they appear in (GalleryPage hasRows)
+OTHER_CN = "其他"
 PLACEHOLDER = re.compile(r"^名字测试\d*$")  # dev placeholder names in collectCGs (CG61006, CG61023)
 
 
@@ -33,7 +37,7 @@ def story_group(x: dict, starts: dict[str, int], versions: list[dict]) -> tuple[
         return (f"v{v[0]}", v) if v else ("old", name)  # before 2.5 / undated: one tab per event
     if sec == "Main_Story":
         return "main", re.sub(r"\s*\(.*\)$", "", x.get("group_cn", ""))
-    return "other", split_group(x.get("group_cn", ""), {})[0] or sec
+    return "other", split_group(x.get("group_cn", ""), {})[0] or sec or OTHER_CN  # storyboard root folder: no story
 
 
 def story_name(x: dict) -> str:
@@ -63,13 +67,15 @@ def variant_groups(groups: list, items: list[dict]) -> list:
     return out
 
 
-def newest_first(items: list[dict], kv_start: dict[str, int]) -> list[dict]:
+def newest_first(items: list[dict], kv_start: dict[str, int], seen: dict[str, int] | None = None) -> list[dict]:
     """Every tab but story (ordered by its own rows): newest image first. loading = collectCGs row order (new rows
-    are appended), home/postcard = numeric Id, kv = its LoginBackgroundMap start (unknown KVs last)."""
+    are appended), home/postcard/dispatch = numeric Id, kv = its LoginBackgroundMap start (unknown KVs last),
+    event = the revision it first appeared in (seen: id → revision number, tools/gallery_first_seen.json)."""
+    seen = seen or {}
     pos = {id(x): i for i, x in enumerate(items)}
     num = lambda x: int(x["id"]) if x["id"].isdigit() else -1
-    key = {"loading": lambda x: pos[id(x)], "home": num, "postcard": num,
-           "kv": lambda x: kv_start.get(f"KV{x['id']}".upper(), -1)}
+    key = {"loading": lambda x: pos[id(x)], "home": num, "postcard": num, "dispatch": num,
+           "kv": lambda x: kv_start.get(f"KV{x['id']}".upper(), -1), "event": lambda x: seen.get(x["id"], 0)}
     out = list(items)
     for kind, k in key.items():  # reorder inside each kind, in that kind's own slots
         slots = [i for i, x in enumerate(items) if x["kind"] == kind]
@@ -94,7 +100,7 @@ def kv_starts(master: Path) -> dict[str, int]:
 
 def build_document(index: dict, vi: dict[str, str], base: str, starts: dict[str, int], versions: list[dict],
                    char_vi: dict[str, str] | None = None, variants: list | None = None,
-                   kv_start: dict[str, int] | None = None) -> dict:
+                   kv_start: dict[str, int] | None = None, event_seen: dict[str, int] | None = None) -> dict:
     vi = dict(vi)
     for x in index["items"]:  # a character's story is named after the character: reuse its reviewed VI name
         m = CHAR_STORY.match(x.get("group_cn", ""))
@@ -104,14 +110,14 @@ def build_document(index: dict, vi: dict[str, str], base: str, starts: dict[str,
     for x in index["items"]:
         if not x.get("png"):
             continue
-        group, sub = story_group(x, starts, versions) if x["kind"] == "story" else ("", "")
+        group, sub = story_group(x, starts, versions) if x["kind"] in ROWS else ("", "")
         y = {"id": x["id"], "kind": x["kind"], "file": f"gallery/{x['kind']}/{x['id']}", "w": x["w"], "h": x["h"],
              "name_cn": "" if PLACEHOLDER.match(x.get("name_cn", "")) else x.get("name_cn", ""), "note_cn": x.get("note_cn", ""), "place_cn": x.get("place_cn", ""),
-             "group": group, "sub_cn": sub, "story_cn": story_name(x) if x["kind"] == "story" else ""}
+             "group": group, "sub_cn": sub, "story_cn": story_name(x) if x["kind"] in ROWS else ""}
         for k in TEXT:
             y[f"{k}_vi"] = vi.get(y[f"{k}_cn"], "") if y[f"{k}_cn"] and not VERSION.match(y[f"{k}_cn"]) else ""
         items.append(y)
-    items = newest_first(items, kv_start or {})
+    items = newest_first(items, kv_start or {}, event_seen)
     return {"version": index.get("version", ""), "asset_base_url": base, "items": items,
             "variants": variant_groups(variants or [], items)}
 
@@ -138,6 +144,9 @@ def main() -> int:
         print(f"Thiếu {args.index} (chạy `python whmx.py gallery` trong WHMX_Tool)", file=sys.stderr)
         return 1
     index = json.loads(args.index.read_text(encoding="utf-8"))
+    skip = {tuple(x) for x in json.loads(SKIP.read_text(encoding="utf-8"))} if SKIP.is_file() else set()
+    raw = index["items"]  # the ledger keeps skipped art too, so a later review only looks at what is really new
+    index = {**index, "items": [x for x in raw if (x["kind"], x["id"]) not in skip]}
     vi = json.loads(GALLERY_VI.read_text(encoding="utf-8")) if GALLERY_VI.is_file() else {}
     starts, versions = load_versions(args.master)
     data = json.loads((ROOT / "public" / "data.json").read_text(encoding="utf-8"))
@@ -147,8 +156,13 @@ def main() -> int:
         print("\n".join(untranslated(doc)))
         return 0
     variants = json.loads(VARIANTS.read_text(encoding="utf-8")) if VARIANTS.is_file() else []
+    seen = json.loads(FIRST_SEEN.read_text(encoding="utf-8")) if FIRST_SEEN.is_file() else {}
+    for x in raw:
+        if x["kind"] == "event" and x.get("png"):
+            seen.setdefault(x["id"], index.get("version", ""))
+    FIRST_SEEN.write_text(json.dumps(dict(sorted(seen.items())), indent=1) + "\n", encoding="utf-8")
     doc = build_document(index, vi, args.base or data.get("asset_base_url", ""), starts, versions, char_vi, variants,
-                         kv_starts(args.master))
+                         kv_starts(args.master), {k: int(re.sub(r"\D", "", v) or 0) for k, v in seen.items()})
     args.out.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     miss = untranslated(doc)
     print(f"{args.out}: {len(doc['items'])} ảnh, {len(doc['variants'])} nhóm gần giống, {args.out.stat().st_size // 1024} KB, chưa dịch {len(miss)}")

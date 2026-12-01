@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 THUMB_W = 480
 QUALITY = {"t": 85, "v": 90}  # v ≈ 90 (spec); the 480 px thumb needs less
 CTYPE = {"t": "image/webp", "v": "image/webp", "o": "image/png"}
-SAFE = re.compile(r"gallery/(story|loading|home|kv|postcard)/(?!\.)[A-Za-z0-9_.-]+")
+SAFE = re.compile(r"gallery/(story|bg|storyboard|loading|home|kv|event|dispatch|postcard)/(?!\.)[A-Za-z0-9_.-]+")
 CACHE = "public, max-age=604800"
 
 

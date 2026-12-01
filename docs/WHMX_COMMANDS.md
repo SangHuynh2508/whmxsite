@@ -342,7 +342,13 @@ python tools/build_music_data.py --help
 # Mặc định đọc WHMX_Tool/CDN/Xuat: Audio/bgm (whmx.py bgm), Lore_r<mới nhất>/INDEX.tsv (whmx.py gallery/lore tự tạo),
 # CapNhat_* (nhạc "mới" = có trong lần `whmx.py update` mới nhất; lưu vào tools/music_first_seen.json)
 # gallery.json — Gallery_r<mới nhất>/INDEX.json + PhienBan/r<mới nhất>/masterdata. Các tab trừ CG truyện xếp mới lên đầu
-# (newest_first: màn hình chờ = thứ tự dòng collectCGs, nền sảnh/bưu thiếp = Id số, KV = StartTime LoginBackgroundMap)
+# (newest_first: màn hình chờ = thứ tự dòng collectCGs, nền sảnh/bưu thiếp/ngoại cần = Id số, KV = StartTime LoginBackgroundMap,
+#  nền sự kiện = bản đầu tiên thấy nó, tools/gallery_first_seen.json)
+# Tab: CG truyện / Nền truyện (〔背景 bg…〕 trong lore) / Tranh chibi (images/novel/storyboard, thư mục con = truyện) — ba tab này
+# chia nhóm theo truyện như CG truyện; Màn hình chờ, Hình nền sảnh, KV, Nền sự kiện, Ngoại cần (DispatchStoryMap), Bưu thiếp.
+# Nền sự kiện: whmx.py gallery quét mọi ui_*.ab, lấy texture ui_hd_*_bj/_bg/_kv rộng ≥1280 → có cả lớp ghép trong suốt, khung UI
+# trơn, bản gần trùng. Mỗi bản: xem ảnh event/ MỚI (chưa có trong gallery_first_seen.json), cái không phải tranh hoàn chỉnh
+# thì thêm ["event", "<id>"] vào tools/gallery_skip.json rồi build lại.
 python tools/build_gallery_data.py --strings   # liệt kê chữ CN chưa có trong tools/gallery_vi.json
 ```
 

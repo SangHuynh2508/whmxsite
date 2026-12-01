@@ -10,7 +10,7 @@ import { s } from '../../i18n/strings.mts';
 import { routeString, navigate, ROUTE_EVENT } from '../../app/router/location.mts';
 import { useReveal, useSlider } from '../characters/motion.ts';
 import {
-  DIRECT, GROUPS, GROUP_LABEL, KINDS, KIND_LABEL, cachedGallery, defaultState, families, filterItems, isVerGroup,
+  DIRECT, GROUP_LABEL, KINDS, groupsOf, hasRows, KIND_LABEL, cachedGallery, defaultState, families, filterItems, isVerGroup,
   loadGalleryCached, readState, stateUrl, subText, subs, thumbUrl, tiles, title, viewUrl,
   type GalleryDoc, type GalleryItem, type GalleryKind, type GalleryState, type Tile,
 } from './galleryData.mts';
@@ -214,7 +214,7 @@ function Gallery({ doc }: { doc: GalleryDoc }) {
 
   const searching = !!st.q.trim();
   const rowLabel = isVerGroup(st.g) ? 'gaRowVer' : st.g === 'main' ? 'gaRowChapter' : 'gaRowStory';
-  const subItem = (v: string) => doc.items.find((x) => x.kind === 'story' && x.group === st.g && x.sub_cn === v)!;
+  const subItem = (v: string) => doc.items.find((x) => x.kind === st.kind && x.group === st.g && x.sub_cn === v)!;
   const opened = panel ? shown[panel.n] : null;
   return (
     <div className="ga-page" ref={page}>
@@ -235,11 +235,11 @@ function Gallery({ doc }: { doc: GalleryDoc }) {
         ))}
       </div>
       <div className="ga-groups">
-        {st.kind === 'story' && (
+        {hasRows(st.kind) && (
           <div className="ga-grp" role="group" aria-label={s('gaGroups', lang)}>
-            {GROUPS.map((g) => (
+            {groupsOf(doc, st.kind).map((g) => (
               <button key={g} type="button" aria-pressed={!searching && g === st.g}
-                onClick={() => { setQ(''); set({ g, v: isVerGroup(g) ? subs(doc, g)[0] ?? '' : '', q: '' }); }}>
+                onClick={() => { setQ(''); set({ g, v: isVerGroup(g) ? subs(doc, g, st.kind)[0] ?? '' : '', q: '' }); }}>
                 {s(GROUP_LABEL[g], lang)}
               </button>
             ))}
@@ -247,9 +247,9 @@ function Gallery({ doc }: { doc: GalleryDoc }) {
         )}
         <span className="ga-res" aria-live="polite">{s('gaCount', lang).replace('{n}', String(list.length))}</span>
       </div>
-      {st.kind === 'story' && (
+      {hasRows(st.kind) && (
         <div className="ga-vers" role="group" aria-label={s(rowLabel, lang)} ref={vers}>
-          {['', ...subs(doc, st.g)].map((v) => (
+          {['', ...subs(doc, st.g, st.kind)].map((v) => (
             <button key={v || '*'} type="button" aria-pressed={!searching && v === st.v} onClick={() => { setQ(''); set({ v, q: '' }); }}>
               {v ? <Name t={subText(subItem(v), lang)} /> : s('muAll', lang)}
             </button>

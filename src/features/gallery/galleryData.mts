@@ -3,7 +3,7 @@ import type { Lang } from '../../i18n/lang.mts';
 import { s, type StringKey } from '../../i18n/strings.mts';
 import { versionLabel } from '../music/musicData.mts';
 
-export type GalleryKind = 'story' | 'loading' | 'home' | 'kv' | 'postcard';
+export type GalleryKind = 'story' | 'bg' | 'storyboard' | 'loading' | 'home' | 'kv' | 'event' | 'dispatch' | 'postcard';
 export type StoryGroup = 'v3' | 'v2' | 'old' | 'main' | 'other';
 export type GalleryItem = { id: string; kind: GalleryKind; file: string; w: number; h: number;
   name_cn: string; name_vi: string; note_cn: string; note_vi: string; place_cn: string; place_vi: string;
@@ -13,12 +13,15 @@ export type GalleryState = { kind: GalleryKind; g: StoryGroup | ''; v: string; q
 export type Tile = { it: GalleryItem; f: GalleryItem[] }; // f = the image's family (near-identical versions), it = the one shown
 export type Text = { text: string; zh: boolean };          // zh: Chinese standing in for VI
 
-export const KINDS: GalleryKind[] = ['story', 'loading', 'home', 'kv', 'postcard'];
-export const KIND_LABEL: Record<GalleryKind, StringKey> = { story: 'gaKStory', loading: 'gaKLoading', home: 'gaKHome', kv: 'gaKKv', postcard: 'gaKPostcard' };
+export const KINDS: GalleryKind[] = ['story', 'bg', 'storyboard', 'loading', 'home', 'kv', 'event', 'dispatch', 'postcard'];
+export const KIND_LABEL: Record<GalleryKind, StringKey> = { story: 'gaKStory', bg: 'gaKBg', storyboard: 'gaKStoryboard', loading: 'gaKLoading',
+  home: 'gaKHome', kv: 'gaKKv', event: 'gaKEvent', dispatch: 'gaKDispatch', postcard: 'gaKPostcard' };
+/** Kinds placed in the story they appear in: group row (versions / chapters / stories) + second row. */
+export const hasRows = (k: GalleryKind) => k === 'story' || k === 'bg' || k === 'storyboard';
 export const GROUPS: StoryGroup[] = ['v3', 'v2', 'old', 'main', 'other'];
 export const GROUP_LABEL: Record<StoryGroup, StringKey> = { v3: 'gaGV3', v2: 'gaGV2', old: 'gaGOld', main: 'gaGMain', other: 'gaGOther' };
 /** No versions in these kinds: a tile opens straight to full screen (owner, round 2). */
-export const DIRECT: ReadonlySet<GalleryKind> = new Set<GalleryKind>(['home', 'kv']);
+export const DIRECT: ReadonlySet<GalleryKind> = new Set<GalleryKind>(['home', 'kv', 'event']);
 export const isVerGroup = (g: string) => g === 'v3' || g === 'v2';
 const VERSION = /^(\d)\.(\d)(上|下)?$/;
 
@@ -41,13 +44,18 @@ export async function loadGallery(fetchImpl: typeof fetch = fetch): Promise<Gall
 
 const verKey = (v: string) => { const m = VERSION.exec(v); return m ? (+m[1] * 10 + +m[2]) * 2 + (m[3] === '下' ? 1 : 0) : -1; };
 /** The second row of the story tab: versions newest first; events / chapters / stories in data order. */
-export function subs(doc: GalleryDoc, g: StoryGroup | ''): string[] {
-  const out = [...new Set(doc.items.filter((x) => x.kind === 'story' && x.group === g).map((x) => x.sub_cn))];
+export function subs(doc: GalleryDoc, g: StoryGroup | '', kind: GalleryKind = 'story'): string[] {
+  const out = [...new Set(doc.items.filter((x) => x.kind === kind && x.group === g).map((x) => x.sub_cn))];
   return isVerGroup(g) ? out.sort((p, q) => verKey(q) - verKey(p)) : out;
 }
 
+/** The groups a kind has images in (a background tab may have no 2.x row, say). */
+export const groupsOf = (doc: GalleryDoc, kind: GalleryKind) => GROUPS.filter((g) => doc.items.some((x) => x.kind === kind && x.group === g));
+
 export function defaultState(doc: GalleryDoc, kind: GalleryKind = 'story'): GalleryState {
-  return kind === 'story' ? { kind, g: 'v3', v: subs(doc, 'v3')[0] ?? '', q: '', id: '' } : { kind, g: '', v: '', q: '', id: '' };
+  if (!hasRows(kind)) return { kind, g: '', v: '', q: '', id: '' };
+  const g = groupsOf(doc, kind)[0] ?? '';
+  return { kind, g, v: isVerGroup(g) ? subs(doc, g, kind)[0] ?? '' : '', q: '', id: '' };
 }
 
 /** '/gallery?kind=story&g=v3&v=3.4上&q=…&id=…' (or the router's '#/gallery?…'); anything unknown falls back. */
@@ -55,17 +63,17 @@ export function readState(doc: GalleryDoc, url: string): GalleryState {
   const p = new URLSearchParams(url.includes('?') ? url.slice(url.indexOf('?') + 1) : '');
   const kind = KINDS.find((k) => k === p.get('kind')) ?? 'story';
   const st = { ...defaultState(doc, kind), q: p.get('q') ?? '' };
-  if (kind === 'story') {
-    const g = GROUPS.find((x) => x === p.get('g'));
+  if (hasRows(kind)) {
+    const g = groupsOf(doc, kind).find((x) => x === p.get('g'));
     if (g) { st.g = g; st.v = ''; }
     const v = p.get('v') ?? '';
-    if (v && subs(doc, st.g).includes(v)) st.v = v;
+    if (v && subs(doc, st.g, kind).includes(v)) st.v = v;
   }
   const hit = doc.items.find((x) => x.kind === kind && x.id === p.get('id'));
   if (hit) {
     st.id = hit.id;
     // a shared link to one image: show its own group / version if the link did not name them
-    if (kind === 'story' && !(st.g === hit.group && (!st.v || st.v === hit.sub_cn))) { st.g = hit.group; st.v = hit.sub_cn; }
+    if (hasRows(kind) && !(st.g === hit.group && (!st.v || st.v === hit.sub_cn))) { st.g = hit.group; st.v = hit.sub_cn; }
   }
   return st;
 }
@@ -73,8 +81,8 @@ export function readState(doc: GalleryDoc, url: string): GalleryState {
 export function stateUrl(st: GalleryState): string {
   const p = new URLSearchParams();
   p.set('kind', st.kind);
-  if (st.kind === 'story' && st.g) p.set('g', st.g);
-  if (st.kind === 'story' && st.v) p.set('v', st.v);
+  if (hasRows(st.kind) && st.g) p.set('g', st.g);
+  if (hasRows(st.kind) && st.v) p.set('v', st.v);
   if (st.q.trim()) p.set('q', st.q);
   if (st.id) p.set('id', st.id);
   return `/gallery?${p}`;
@@ -87,12 +95,12 @@ const hay = (x: GalleryItem) => fold([x.id, x.name_cn, x.name_vi, x.place_cn, x.
 /** The images of the tab. A search looks through the whole kind; the group / version rows apply only without one. */
 export function filterItems(doc: GalleryDoc, st: GalleryState): GalleryItem[] {
   const q = fold(st.q.trim());
-  const rows = st.kind === 'story' && !q;
+  const rows = hasRows(st.kind) && !q;
   const out = doc.items.filter((x) => x.kind === st.kind
     && (!rows || ((!st.g || x.group === st.g) && (!st.v || x.sub_cn === st.v)))
     && (!q || hay(x).includes(q)));
   if (!rows || !st.g) return out;
-  const order = subs(doc, st.g); // newest version first, as the row shows them
+  const order = subs(doc, st.g, st.kind); // newest version first, as the row shows them
   return out.sort((p, q2) => order.indexOf(p.sub_cn) - order.indexOf(q2.sub_cn));
 }
 
@@ -134,7 +142,7 @@ export function title(it: GalleryItem, lang: Lang): Text {
   if (it.kind === 'kv') return { text: `KV ${VERSION.test(it.name_cn) ? versionLabel(it.name_cn, lang) : it.id}`, zh: false };
   if (it.name_cn) return pick(lang, it.name_vi, it.name_cn);
   if (it.place_cn) return pick(lang, it.place_vi, it.place_cn);
-  if (it.kind === 'story') return isVerGroup(it.group) && it.story_cn ? pick(lang, it.story_vi, it.story_cn) : subText(it, lang);
+  if (hasRows(it.kind)) return isVerGroup(it.group) && it.story_cn ? pick(lang, it.story_vi, it.story_cn) : subText(it, lang);
   return { text: it.id, zh: false };
 }
 
