@@ -33,7 +33,7 @@ export function shapeBuildEditor({ characterId, characterStyle, job = null, refs
       affixes: present(refs, 'weapon_affix').filter((r) => r.data.jobs.includes(characterJob))
         .map((r) => ({ id: r.code, percent: r.data.percent, name: name('weapon_affix', r.code) })),
       styles: styleIds.map((id) => ({
-        id, name: name('job_style', id),
+        id, name: name('job_style', id), icon: ref('job_style', id)?.icon ?? null, // a file under public/assets/styles
         sectors: (ref('job_style', id)?.sectorIds ?? []).map((sectorId) => ({
           id: sectorId, name: name('style_sector', sectorId),
           talents: (ref('style_sector', sectorId)?.talentIds ?? []).map((point) => point.map((t) => ({ id: t, text: name('style_talent', t) }))),

@@ -38,7 +38,7 @@ test('editor payload: builds in position order; weapons and affixes of the chara
 test('editor payload: the character\'s 3 styles with their columns and talents per point (a style without data keeps its id)', () => {
   const { styles } = shapeBuildEditor({ characterId: 'D0017', characterStyle, refs, texts, builds: [] }).catalogue;
   assert.deepEqual(styles.map((s) => s.id), ['101', '102', '103']);
-  assert.deepEqual(styles[0], { id: '101', name: { cn: '101', vi: null }, sectors: [] });
+  assert.deepEqual(styles[0], { id: '101', name: { cn: '101', vi: null }, icon: null, sectors: [] });
   assert.deepEqual(styles[1].sectors[0].talents[1], [{ id: 'D20102', text: { cn: 'a', vi: null } }, { id: 'D20103', text: { cn: 'b', vi: null } }]);
 });
 
