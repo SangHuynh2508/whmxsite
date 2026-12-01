@@ -10,7 +10,7 @@ from pathlib import Path
 from build_music_data import CHAR_STORY, EVENT_CN, UNKNOWN_EVENT, load_versions, split_group, version_of
 
 ROOT = Path(__file__).resolve().parent.parent
-TOOL = ROOT.parent / "WHMX_Tool"
+TOOL = ROOT.parent / "WHMX_Tool" / "CDN"  # whmx.py output: Xuat/, PhienBan/
 OUT = ROOT / "public" / "gallery.json"
 GALLERY_VI = Path(__file__).resolve().parent / "gallery_vi.json"
 VARIANTS = Path(__file__).resolve().parent / "gallery_variants.json"  # near-identical image groups (owner 2026-11-17)
@@ -63,8 +63,38 @@ def variant_groups(groups: list, items: list[dict]) -> list:
     return out
 
 
+def newest_first(items: list[dict], kv_start: dict[str, int]) -> list[dict]:
+    """Every tab but story (ordered by its own rows): newest image first. loading = collectCGs row order (new rows
+    are appended), home/postcard = numeric Id, kv = its LoginBackgroundMap start (unknown KVs last)."""
+    pos = {id(x): i for i, x in enumerate(items)}
+    num = lambda x: int(x["id"]) if x["id"].isdigit() else -1
+    key = {"loading": lambda x: pos[id(x)], "home": num, "postcard": num,
+           "kv": lambda x: kv_start.get(f"KV{x['id']}".upper(), -1)}
+    out = list(items)
+    for kind, k in key.items():  # reorder inside each kind, in that kind's own slots
+        slots = [i for i, x in enumerate(items) if x["kind"] == kind]
+        for i, x in zip(slots, sorted((items[i] for i in slots), key=lambda x: -k(x))):
+            out[i] = x
+    return out
+
+
+def kv_starts(master: Path) -> dict[str, int]:
+    """'KV3501' -> first StartTime in LoginBackgroundMap (KVOB is listed twice)."""
+    f = master / "LoginBackgroundMap.json"
+    if not f.is_file():
+        return {}
+    d = json.loads(f.read_text(encoding="utf-8"))
+    out: dict[str, int] = {}
+    for r in d if isinstance(d, list) else d.values():
+        k, t = (r.get("KV") or "").upper(), int(r.get("StartTime") or 0)
+        if k and t:
+            out[k] = min(t, out.get(k, t))
+    return out
+
+
 def build_document(index: dict, vi: dict[str, str], base: str, starts: dict[str, int], versions: list[dict],
-                   char_vi: dict[str, str] | None = None, variants: list | None = None) -> dict:
+                   char_vi: dict[str, str] | None = None, variants: list | None = None,
+                   kv_start: dict[str, int] | None = None) -> dict:
     vi = dict(vi)
     for x in index["items"]:  # a character's story is named after the character: reuse its reviewed VI name
         m = CHAR_STORY.match(x.get("group_cn", ""))
@@ -81,6 +111,7 @@ def build_document(index: dict, vi: dict[str, str], base: str, starts: dict[str,
         for k in TEXT:
             y[f"{k}_vi"] = vi.get(y[f"{k}_cn"], "") if y[f"{k}_cn"] and not VERSION.match(y[f"{k}_cn"]) else ""
         items.append(y)
+    items = newest_first(items, kv_start or {})
     return {"version": index.get("version", ""), "asset_base_url": base, "items": items,
             "variants": variant_groups(variants or [], items)}
 
@@ -116,7 +147,8 @@ def main() -> int:
         print("\n".join(untranslated(doc)))
         return 0
     variants = json.loads(VARIANTS.read_text(encoding="utf-8")) if VARIANTS.is_file() else []
-    doc = build_document(index, vi, args.base or data.get("asset_base_url", ""), starts, versions, char_vi, variants)
+    doc = build_document(index, vi, args.base or data.get("asset_base_url", ""), starts, versions, char_vi, variants,
+                         kv_starts(args.master))
     args.out.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     miss = untranslated(doc)
     print(f"{args.out}: {len(doc['items'])} ảnh, {len(doc['variants'])} nhóm gần giống, {args.out.stat().st_size // 1024} KB, chưa dịch {len(miss)}")

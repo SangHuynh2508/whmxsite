@@ -13,10 +13,12 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_BGM = ROOT.parent / "WHMX_Tool" / "Xuat" / "Audio" / "bgm"
-DEFAULT_LORE_INDEX = ROOT.parent / "WHMX_Lore_By_Chapter" / "INDEX.tsv"
+TOOL_OUT = ROOT.parent / "WHMX_Tool" / "CDN" / "Xuat"  # whmx.py output (bgm, gallery, Lore_r<ver>, CapNhat_*)
+DEFAULT_BGM = TOOL_OUT / "Audio" / "bgm"
+_lore = sorted(TOOL_OUT.glob("Lore_r*/INDEX.tsv"), key=lambda p: int(re.sub(r"\D", "", p.parent.name) or 0))
+DEFAULT_LORE_INDEX = _lore[-1] if _lore else ROOT.parent / "WHMX_Lore_By_Chapter" / "INDEX.tsv"  # gallery/lore export writes it
 DEFAULT_MASTER = ROOT.parent / "NeoArtifacts" / "MasterData" / "json"  # activityGroup + ActivityVersionMap
-DEFAULT_UPDATES = ROOT.parent / "WHMX_Tool" / "Xuat"  # `whmx.py update` writes CapNhat_<old>_den_<new>\ here
+DEFAULT_UPDATES = TOOL_OUT  # `whmx.py update` writes CapNhat_<old>_den_<new>\ here
 # {Chinese: Vietnamese} for every string the page shows; Claude translates it (owner 2026-11-08: "trang này nhỏ ko cần admin dịch")
 MUSIC_VI = ROOT / "localization" / "music_vi.json"
 FIRST_SEEN = ROOT / "tools" / "music_first_seen.json"  # {file id: revision it first appeared in}; committed

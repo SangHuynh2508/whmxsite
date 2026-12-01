@@ -115,3 +115,17 @@ class VariantsTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NewestFirstTest(unittest.TestCase):
+    def test_each_tab_newest_first_story_untouched(self):
+        items = [{"kind": "loading", "id": "CG61001"}, {"kind": "loading", "id": "HD11637"},
+                 {"kind": "postcard", "id": "9"}, {"kind": "postcard", "id": "10"},
+                 {"kind": "kv", "id": "sstt"}, {"kind": "kv", "id": "3501"}, {"kind": "kv", "id": "zz"},
+                 {"kind": "story", "id": "b"}, {"kind": "story", "id": "a"}]
+        out = b.newest_first(items, {"KV3501": 300, "KVSSTT": 100})
+        by = lambda k: [x["id"] for x in out if x["kind"] == k]
+        self.assertEqual(by("loading"), ["HD11637", "CG61001"])  # table row order: appended rows are newer
+        self.assertEqual(by("postcard"), ["10", "9"])               # numeric, not "10" < "9"
+        self.assertEqual(by("kv"), ["3501", "sstt", "zz"])          # login start; unknown last
+        self.assertEqual(by("story"), ["b", "a"])

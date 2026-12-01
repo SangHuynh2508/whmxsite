@@ -144,6 +144,10 @@ python tools/build_web_data.py                  # workbook → generated_localiz
 python tools/build_voice_data.py --merge            # gộp vào public/voice (KHÔNG bỏ --merge: thiếu nó là xóa mọi nhân vật không có trong lần xuất)
 python tools/publish_voice.py                       # ⚠️ mp3 → R2 (--dry-run trước)
 #   bước D import-character-profile đọc public/voice → câu thoại vào DB để dịch ở Admin "Lồng tiếng"
+# Âm nhạc + Thư viện ảnh — mỗi bản cập nhật (BGM, CG màn hình chờ, nền sảnh, KV, bưu thiếp, CG truyện mới). Xem §12
+#   (cd ../WHMX_Tool/CDN && python whmx.py bgm && python whmx.py gallery)   # bản đầy đủ vào CDN/Xuat (~700 MB nhạc + ~1,4 GB ảnh)
+python tools/build_music_data.py && python tools/build_gallery_data.py      # in "chưa dịch N": dịch vào localization/music_vi.json / tools/gallery_vi.json rồi chạy lại
+python tools/publish_music.py && python tools/publish_gallery.py            # ⚠️ R2 (chỉ đẩy file mới/đổi; --dry-run để đếm)
 # Trang chủ (hero KV + phiên bản + sự kiện + banner) — KHÔNG được bỏ, kể cả khi bản cập nhật chỉ có banner/skin
 python tools/publish_banner_art.py --skip-extract   # ⚠️ PoolBg/PoolIcon/KV mới → R2 (bỏ --skip-extract nếu PNG chưa có trong NeoArtifacts/Assets/banners)
 python tools/build_banner_data.py                   # in ra "version 3.5下, hero KV3502": phải là phiên bản của banner MỚI
@@ -190,7 +194,7 @@ LORE_PUBLISH_PREFIX=lore/production/ node --env-file=.env --env-file=.env.produc
 ```
 
 Rồi prune Vercel (§8). Sau đó kiểm trang nhân vật mới trên https://whmxsite.vercel.app (Tổng quan, Thông Tin, Build, Hồ Sơ)
-**và trang chủ**: hero/tiêu đề phiên bản là phiên bản mới, ảnh KV hiện, banner mới nằm đầu "Banner đang mở";
+**và trang chủ**: hero/tiêu đề phiên bản là phiên bản mới, ảnh KV hiện, banner mới nằm đầu "Banner đang mở"; /music có nhạc mới, /gallery có ảnh mới ở đầu tab;
 tab **Lồng Tiếng** của nhân vật mới phát được.
 
 ---
@@ -335,6 +339,11 @@ PYTHONIOENCODING=utf8 python tools/banner_focus.py --sheet      # mở scratch/b
 cp ~/Downloads/banner_focus.json tools/banner_focus.json         # rồi chạy lại build_banner_data.py
 # music.json — nhãn phiên bản cần MasterData (--master)
 python tools/build_music_data.py --help
+# Mặc định đọc WHMX_Tool/CDN/Xuat: Audio/bgm (whmx.py bgm), Lore_r<mới nhất>/INDEX.tsv (whmx.py gallery/lore tự tạo),
+# CapNhat_* (nhạc "mới" = có trong lần `whmx.py update` mới nhất; lưu vào tools/music_first_seen.json)
+# gallery.json — Gallery_r<mới nhất>/INDEX.json + PhienBan/r<mới nhất>/masterdata. Các tab trừ CG truyện xếp mới lên đầu
+# (newest_first: màn hình chờ = thứ tự dòng collectCGs, nền sảnh/bưu thiếp = Id số, KV = StartTime LoginBackgroundMap)
+python tools/build_gallery_data.py --strings   # liệt kê chữ CN chưa có trong tools/gallery_vi.json
 ```
 
 ---
