@@ -77,7 +77,7 @@ export function HomePage({ doc }: { doc: BannersDoc | null }) {
   const now = useNow();
   const page = useRef<HTMLDivElement>(null);
   useReveal(page, '.home-block', 'home');
-  const releases = newReleases(characters, Math.floor(now / 1000), doc?.version?.start ?? null);
+  const releases = newReleases(characters, Math.floor(now / 1000), doc?.version?.open ?? doc?.version?.start ?? null);
   const hero = doc?.hero ?? null;
   const heroArt = doc && hero ? artUrl(doc, hero.art) : null;
   const banners = doc ? currentBanners(doc, now) : null;

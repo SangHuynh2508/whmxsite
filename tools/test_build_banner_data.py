@@ -100,6 +100,15 @@ class BuildBannerDataTest(unittest.TestCase):
         self.assertIsNone(b.pick_version(versions, 5000))
         self.assertIsNone(b.pick_hero(logins, 99, Path("/nonexistent")))
 
+    def test_next_version_shown_once_its_banners_open(self):
+        versions = [{"StartTime": 100, "EndTime": 300}, {"StartTime": 300, "EndTime": 500}]
+        pools = [{"startTime": 100, "endTime": 299}, {"startTime": 280, "endTime": 499}]
+        self.assertEqual(b.display_time(versions, pools, 219), 219)  # next banners not open yet
+        self.assertEqual(b.display_time(versions, pools, 280), 300)  # 3.5下 pools open before 3.5下 starts
+        self.assertEqual(b.display_time(versions, pools, 350), 350)
+        self.assertEqual(b.version_open(versions[1], pools), 220)  # one minute before the pool (09:59 release stamp)
+        self.assertEqual(b.version_open(versions[0], pools), 40)
+
     def test_document_is_deterministic(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

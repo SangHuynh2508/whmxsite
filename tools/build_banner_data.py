@@ -35,6 +35,22 @@ def pick_version(rows: list[dict], now: int) -> dict | None:
     return None
 
 
+def version_open(v: dict, pools: list[dict]) -> int:
+    """A version's banners open ~2 days before the version itself (3.5下: pools 12-01, version 12-03): its first pool
+    ending inside the version marks when the site shows it (and what counts as "new" on the home page)."""
+    start, end = int(v["StartTime"]), int(v["EndTime"])
+    # -60: characters/skins are stamped 09:59, their banner opens 10:00 (same offset as restore_first_runs)
+    return min([start] + [int(p["startTime"]) - 60 for p in pools if p.get("startTime") and start < int(p["endTime"]) <= end])
+
+
+def display_time(versions: list[dict], pools: list[dict], now: int) -> int:
+    """Once the next version's banners are open, pick hero/version/events at its start."""
+    for v in versions:
+        if version_open(v, pools) <= now < int(v["StartTime"]):
+            return int(v["StartTime"])
+    return now
+
+
 def pick_events(rows: list[dict], version: dict | None) -> list[dict]:
     if not version:
         return []
@@ -119,11 +135,15 @@ def build_document(master_dir: Path, data_json: Path, art_dir: Path, now: int, m
                    published: set[str] = frozenset(), focus: dict | None = None) -> dict:
     data = json.loads(data_json.read_text(encoding="utf-8"))
     skin_ids = {s["skinID"] for c in data["characters"].values() for s in c.get("skins") or []}
-    version = pick_version(_rows(master_dir / "ActivityVersionMap.json"), now)
+    versions, pools = _rows(master_dir / "ActivityVersionMap.json"), _rows(master_dir / "cardPools.json")
+    shown = display_time(versions, pools, now)
+    version = pick_version(versions, shown)
+    if version:
+        version["open"] = version_open(next(v for v in versions if str(v["Version"]) == version["id"]), pools)
     return {"generated_at": now, "masterdata": masterdata, "asset_base_url": data.get("asset_base_url", ""),
-            "version": version, "hero": pick_hero(_rows(master_dir / "LoginBackgroundMap.json"), now, art_dir, published),
+            "version": version, "hero": pick_hero(_rows(master_dir / "LoginBackgroundMap.json"), shown, art_dir, published),
             "events": pick_events(_rows(master_dir / "ActivityOverAllMap.json"), version),
-            "banners": restore_first_runs(build_banners(_rows(master_dir / "cardPools.json"), skin_ids, art_dir, published, focus),
+            "banners": restore_first_runs(build_banners(pools, skin_ids, art_dir, published, focus),
                                           {cid: c["unlock_date"] for cid, c in data["characters"].items() if c.get("unlock_date")})}
 
 

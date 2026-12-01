@@ -58,7 +58,8 @@ def extract() -> list[Path]:
     idx = {e["Name"]: e for e in N.load_build_ab_json(NEO / "Assets" / "runtime_snapshots" / pointer["snapshot_id"] / "data.dat")["ABList"]}
     master = NEO / "MasterData" / "json"
     logins = json.loads((master / "LoginBackgroundMap.json").read_text(encoding="utf-8"))
-    now = int(time.time())  # only the hero KV active now (older ui_kv bundles are usually not in the local cache)
+    from build_banner_data import _rows, display_time  # same hero as banners.json (next version once its banners open)
+    now = display_time(_rows(master / "ActivityVersionMap.json"), _rows(master / "cardPools.json"), int(time.time()))
     kvs = {r["KV"] for r in (logins if isinstance(logins, list) else logins.values())
            if r.get("KV") and int(r["StartTime"]) <= now < int(r["EndTime"])}
     wanted = {"images_cardpool.ab": lambda n: n.startswith(("PoolBg_", "PoolIcon_"))}

@@ -139,7 +139,14 @@ python tools/copy_assets.py                     # NeoArtifacts → public/assets
 python tools/publish_assets.py --dry-run
 python tools/publish_assets.py                  # ⚠️ upload card/drawing/archive lên R2
 python tools/build_web_data.py                  # workbook → generated_localization.json → public/data.json
+# Trang chủ (hero KV + phiên bản + sự kiện + banner) — KHÔNG được bỏ, kể cả khi bản cập nhật chỉ có banner/skin
+python tools/publish_banner_art.py --skip-extract   # ⚠️ PoolBg/PoolIcon/KV mới → R2 (bỏ --skip-extract nếu PNG chưa có trong NeoArtifacts/Assets/banners)
+python tools/build_banner_data.py                   # in ra "version 3.5下, hero KV3502": phải là phiên bản của banner MỚI
 ```
+
+Hero/phiên bản chọn **lúc build**: phiên bản kế tiếp được hiện ngay khi banner đầu tiên của nó mở (banner mở trước phiên bản
+~2 ngày, vd. r3196: banner 01/12, 3.5下 từ 03/12). Build **trước** giờ banner mới mở thì trang chủ vẫn giữ phiên bản cũ →
+chạy lại `build_banner_data.py` + deploy sau giờ mở banner. Bước F kiểm trang chủ.
 
 Icon mới chưa có pipeline (vd. `Speciality_*` của Thâm tạo, item icon): tra `D:\BaiTapCode\WHMX\allsprites_manual_scan\INDEX.csv`, chép file từ `Packet61_AllSprites` vào `public/assets/styles/` hoặc `public/assets/items/`.
 
@@ -177,7 +184,8 @@ git fetch origin && git merge-base --is-ancestor origin/main HEAD && git push or
 LORE_PUBLISH_PREFIX=lore/production/ node --env-file=.env --env-file=.env.production.local scripts/publish-lore.mjs   # ⚠️ (hoặc nút "Xuất bản ngay" trong Admin)
 ```
 
-Rồi prune Vercel (§8). Sau đó kiểm trang nhân vật mới trên https://whmxsite.vercel.app (Tổng quan, Thông Tin, Build, Hồ Sơ).
+Rồi prune Vercel (§8). Sau đó kiểm trang nhân vật mới trên https://whmxsite.vercel.app (Tổng quan, Thông Tin, Build, Hồ Sơ)
+**và trang chủ**: hero/tiêu đề phiên bản là phiên bản mới, ảnh KV hiện, banner mới nằm đầu "Banner đang mở".
 
 ---
 
@@ -315,6 +323,7 @@ tự xuất bản ~30 giây, như lore.
 ```bash
 # banners.json — chạy khi có banner mới (ngày ra bản). Thoát mã 1, không ghi gì, nếu có banner bị đề ngày sai (misdated)
 python tools/build_banner_data.py --now $(date +%s)
+# hero/phiên bản/sự kiện: phiên bản đang chạy, hoặc phiên bản kế tiếp khi banner của nó đã mở (display_time); KV ảnh lấy theo cùng quy tắc
 # vị trí nhân vật trên banner: có banner/skin mới → tạo trang chỉnh, kéo ảnh + lăn chuột zoom, bấm "Tải banner_focus.json"
 PYTHONIOENCODING=utf8 python tools/banner_focus.py --sheet      # mở scratch/banner_focus_sheet.html
 cp ~/Downloads/banner_focus.json tools/banner_focus.json         # rồi chạy lại build_banner_data.py
