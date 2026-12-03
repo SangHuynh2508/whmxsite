@@ -61,7 +61,7 @@ Anything that reads a detail field of **many** characters at once (for example a
 
 **Options:**
 - Add the small piece it needs to the index in `tools/split_data.mjs`, as was done for the profile brief.
-- Give the feature its own JSON file, the way `/coffee` uses `coffee.json` and `/banners` uses `banners.json`.
+- Give the feature its own JSON file, the way `/banners` uses `banners.json`.
 
 New features (equipment, stages, monsters, etc.) get their own file in `public/`. **They do not go into `data.json`.**
 

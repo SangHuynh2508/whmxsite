@@ -17,7 +17,6 @@ import { mountBannersPage, unmountBannersPage } from '../../features/banners/Ban
 import { mountInfoPage, unmountInfoPage } from '../../features/info/InfoPage.tsx';
 import { mountMusicPage, unmountMusicPage } from '../../features/music/MusicPage.tsx';
 import { mountGalleryPage, unmountGalleryPage } from '../../features/gallery/GalleryPage.tsx';
-import { mountCoffeePage, unmountCoffeePage } from '../../features/coffee/CoffeePage.tsx';
 import { mountTierListPage, unmountTierListPage } from '../../features/tier-list/TierListPage.tsx';
 import { renderSkinGalleryView, renderGalleryDemoView } from '../../features/skins/views/skinGalleryView.js';
 import { renderSkinDetailView } from '../../features/skins/views/skinDetailView.js';
@@ -78,7 +77,6 @@ const VIEW_CONTAINERS = {
   info: 'info-view',
   music: 'music-view',
   gallery: 'gallery-view',
-  coffee: 'coffee-view',
   'tier-list': 'tier-list-view',
   catalog: 'character-catalog-view',
   character: 'character-detail-view',
@@ -98,7 +96,6 @@ function renderRouteView(route, target, gameData) {
       if (id === 'music-view') unmountMusicPage();
       if (id === 'weapons-view') unmountWeaponsPage();
       if (id === 'gallery-view') unmountGalleryPage();
-      if (id === 'coffee-view') unmountCoffeePage();
       if (id === 'tier-list-view') unmountTierListPage();
       if (id === 'character-detail-view') unmountCharacterTabs();
       el.classList.add('hidden');
@@ -113,7 +110,6 @@ function renderRouteView(route, target, gameData) {
     else if (route.view === 'banners') mountBannersPage(target);
     else if (route.view === 'info') mountInfoPage(target);
     else if (route.view === 'music') mountMusicPage(target);
-    else if (route.view === 'coffee') mountCoffeePage(target);
     else if (route.view === 'tier-list') mountTierListPage(target, { slug: route.slug, tab: route.subtab });
     else if (route.view === 'catalog') renderCharacterCatalogView(target);
     else if (route.view === 'character') renderCharacterDetail(route.slug, route.subtab);
