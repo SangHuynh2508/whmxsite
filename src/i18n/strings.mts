@@ -117,6 +117,7 @@ const vi = {
   skToolbar: 'Bộ lọc và tìm kiếm trang phục',
   skSearch: 'Tìm theo tên trang phục, Khí Giả...',
   skFilterChar: 'Lọc theo Khí Giả',
+  skCharSearch: 'Gõ tên Khí Giả…', skCharNone: 'Không có Khí Giả nào khớp',
   skSortAria: 'Sắp xếp trang phục',
   skAcqTitle: 'Phương thức sở hữu',
   skSeriesTitle: 'Dòng Y Phục',
@@ -166,7 +167,7 @@ const vi = {
   trCount: '{n} Khí Giả', trLeft: 'Còn {n} Khí Giả', trNoMatch: 'Không có Khí Giả nào khớp.', trMissing: 'Không tìm thấy tier list này.',
   trSeeAll: 'Xem các tier list', trNone: 'Chưa có tier list.', trLegZ: 'mốc Trí Tri tối thiểu', trLegHc: 'cần Hoán Chương',
   ifBannerDesc: 'Banner đang mở, đếm ngược và toàn bộ banner đã qua.', ifWeapons: 'Vũ Khí',
-  ifWeaponsDesc: 'Toàn bộ vũ khí, kỹ năng và Khí Giả dùng chúng.', ifMusicDesc: 'Nhạc nền trong game, nghe ngay trên web.', ifSoon: 'Đang phát triển', 
+  ifWeaponsDesc: 'Toàn bộ vũ khí, kỹ năng và Khí Giả dùng chúng.', ifMusicDesc: 'Nhạc nền trong game, nghe ngay trên web.', 
   wpCount: '{n} vũ khí', wpSearch: 'Tìm theo tên vũ khí', wpEmpty: 'Không có vũ khí nào phù hợp.', wpLoadError: 'Không tải được dữ liệu vũ khí.', wpLoading: 'Đang tải vũ khí…',
   wpStats: 'Chỉ số', wpGrade: 'Đột phá', wpFile: 'Hồ sơ vũ khí', wpFileType: 'Loại trang bị', wpFileClass: 'Phân loại', wpFileTrait: 'Đặc tính',
   wpFileMaker: 'Nhà chế tạo', wpFileWeight: 'Trọng lượng', wpFileBatch: 'Lô sản xuất',
@@ -369,6 +370,7 @@ const cn: Record<StringKey, string> = {
   skToolbar: '衣装筛选与搜索', // draft
   skSearch: '按衣装、器者名称搜索...', // draft
   skFilterChar: '按器者筛选', // draft
+  skCharSearch: '输入器者名称…', skCharNone: '没有符合的器者', // draft
   skSortAria: '衣装排序', // draft
   skAcqTitle: '获取途径', // game: HeroSkinPanel_UI_6
   skSeriesTitle: '衣装系列', // draft
@@ -419,7 +421,7 @@ const cn: Record<StringKey, string> = {
   trCount: '{n} 位器者', trLeft: '剩余 {n} 位器者', trNoMatch: '没有符合的器者。', trMissing: '未找到该强度榜。', // draft
   trSeeAll: '查看全部强度榜', trNone: '暂无强度榜。', trLegZ: '最低致知阶段', trLegHc: '需要焕彰', // draft
   ifBannerDesc: '当前招集、倒计时与全部往期招集。', ifWeapons: '武器', // draft
-  ifWeaponsDesc: '全部武器、技能与推荐器者。', ifMusicDesc: '游戏背景音乐，在线试听。', ifSoon: '开发中', // draft
+  ifWeaponsDesc: '全部武器、技能与推荐器者。', ifMusicDesc: '游戏背景音乐，在线试听。', // draft
   wpCount: '共 {n} 件武器', wpSearch: '按武器名称搜索', wpEmpty: '没有符合条件的武器。', wpLoadError: '无法加载武器数据。', wpLoading: '武器加载中…', // draft
   wpStats: '属性', wpGrade: '突破', wpFile: '装备档案', wpFileType: '装备类型', wpFileClass: '分类', wpFileTrait: '特性', // game: equipFile labels (draft)
   wpFileMaker: '制造商', wpFileWeight: '重量', wpFileBatch: '生产批号', // draft

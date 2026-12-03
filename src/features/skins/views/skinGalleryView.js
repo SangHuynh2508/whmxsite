@@ -456,7 +456,8 @@ export function renderSkinGalleryView(container) {
                   <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
               </button>
-              <div class="whmx-dropdown-menu" id="gallery-char-menu" role="listbox" aria-label="${tr('skFilterChar')}" tabindex="-1">
+              <div class="whmx-dropdown-menu has-search" id="gallery-char-menu" role="listbox" aria-label="${tr('skFilterChar')}" tabindex="-1" data-lenis-prevent>
+                <input type="search" class="whmx-dropdown-search" placeholder="${tr('skCharSearch')}" aria-label="${tr('skCharSearch')}" autocomplete="off" spellcheck="false" />
                 <div 
                   class="whmx-dropdown-item ${selectedCharacterId === 'all' ? 'active' : ''}" 
                   role="option" 
@@ -472,11 +473,13 @@ export function renderSkinGalleryView(container) {
                     role="option" 
                     aria-selected="${selectedCharacterId === c.id ? 'true' : 'false'}" 
                     data-value="${c.id}" 
+                    data-search="${fold([c.name_vi, c.fullname_vi, c.nickname_vi, c.name_cn, c.fullname_cn, c.id].filter(Boolean).join(' '))}"
                     tabindex="-1"
                   >
                     ${txt(c, 'name')}
                   </div>
                 `).join('')}
+                <p class="whmx-dropdown-none" hidden>${tr('skCharNone')}</p>
               </div>
             </div>
 
@@ -500,7 +503,7 @@ export function renderSkinGalleryView(container) {
                   <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
               </button>
-              <div class="whmx-dropdown-menu menu-align-right" id="gallery-sort-menu" role="listbox" aria-label="${tr('skSortAria')}" tabindex="-1">
+              <div class="whmx-dropdown-menu menu-align-right" id="gallery-sort-menu" role="listbox" aria-label="${tr('skSortAria')}" tabindex="-1" data-lenis-prevent>
                 ${SORT_OPTIONS.map(opt => `
                   <div 
                     class="whmx-dropdown-item ${sortOrder === opt.value ? 'active' : ''}" 
@@ -817,6 +820,9 @@ function setupCustomDropdown({ container, dropdownId, triggerId, menuId, labelId
   const labelEl = container.querySelector(`#${labelId}`);
 
   if (!dropdownEl || !triggerEl || !menuEl) return;
+  const searchEl = menuEl.querySelector('.whmx-dropdown-search'); // type-to-filter (owner 2026-12-03: "vừa chọn vừa viết")
+  const noneEl = menuEl.querySelector('.whmx-dropdown-none');
+  menuEl.addEventListener('click', (e) => e.stopPropagation()); // the document click closes menus; typing in the box must not
 
   function openMenu() {
     // Close other dropdowns
@@ -830,10 +836,11 @@ function setupCustomDropdown({ container, dropdownId, triggerId, menuId, labelId
 
     dropdownEl.classList.add('is-open');
     triggerEl.setAttribute('aria-expanded', 'true');
+    if (searchEl) { searchEl.value = ''; filter(''); }
     const activeItem = menuEl.querySelector('.whmx-dropdown-item.active') || menuEl.querySelector('.whmx-dropdown-item');
     if (activeItem) {
       activeItem.scrollIntoView({ block: 'nearest' });
-      activeItem.focus();
+      (searchEl || activeItem).focus({ preventScroll: true });
     }
   }
 
@@ -865,7 +872,22 @@ function setupCustomDropdown({ container, dropdownId, triggerId, menuId, labelId
   });
 
   const items = Array.from(menuEl.querySelectorAll('.whmx-dropdown-item'));
-  items.forEach((item, idx) => {
+  const shown = () => items.filter(it => !it.hidden);
+  function filter(q) {
+    const f = fold(q.trim());
+    items.forEach(it => { it.hidden = !!f && !(it.dataset.search || '').includes(f); }); // "all" hides while typing
+    if (noneEl) noneEl.hidden = shown().length > 0;
+  }
+  if (searchEl) {
+    searchEl.addEventListener('input', () => { filter(searchEl.value); menuEl.scrollTop = 0; });
+    searchEl.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); shown()[0]?.focus(); }
+      else if (e.key === 'Enter') { e.preventDefault(); shown()[0]?.click(); }
+      else if (e.key === 'Escape') { e.preventDefault(); closeMenu(true); }
+      else if (e.key === 'Tab') closeMenu(false);
+    });
+  }
+  items.forEach((item) => {
     item.addEventListener('click', (e) => {
       e.stopPropagation();
       const val = item.dataset.value;
@@ -884,20 +906,19 @@ function setupCustomDropdown({ container, dropdownId, triggerId, menuId, labelId
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         item.click();
-      } else if (e.key === 'ArrowDown') {
+      } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
-        const next = items[idx + 1] || items[0];
-        if (next) next.focus();
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        const prev = items[idx - 1] || items[items.length - 1];
-        if (prev) prev.focus();
+        const vis = shown(), i = vis.indexOf(item);
+        const to = e.key === 'ArrowDown' ? vis[i + 1] || vis[0] : vis[i - 1] || (searchEl ?? vis[vis.length - 1]);
+        if (to) to.focus();
       } else if (e.key === 'Home') {
         e.preventDefault();
-        if (items[0]) items[0].focus();
+        shown()[0]?.focus();
       } else if (e.key === 'End') {
         e.preventDefault();
-        if (items[items.length - 1]) items[items.length - 1].focus();
+        shown().at(-1)?.focus();
+      } else if (searchEl && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        searchEl.focus(); // typing on a highlighted name goes on into the box
       } else if (e.key === 'Escape') {
         e.preventDefault();
         closeMenu(true);

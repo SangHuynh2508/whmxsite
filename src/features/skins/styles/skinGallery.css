@@ -681,6 +681,30 @@
               visibility 0s linear;
 }
 
+.whmx-dropdown-menu.has-search { padding-top: 0; }
+.whmx-dropdown-search {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: block;
+  width: calc(100% + 8px);
+  margin: 0 -4px 4px;
+  padding: 9px 12px;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-radius: 6px 6px 0 0;
+  background: #15181c;
+  color: #f0ebe1;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+  box-sizing: border-box;
+}
+.whmx-dropdown-search::placeholder { color: #8a857c; }
+.whmx-dropdown-search:focus-visible { border-bottom-color: var(--accent); }
+.whmx-dropdown-none { margin: 0; padding: 8px 10px; font-size: 13px; color: #8a857c; }
+.whmx-dropdown-item[hidden] { display: none; }
+
 .whmx-dropdown-item {
   padding: 7px 10px;
   font-size: 13px;

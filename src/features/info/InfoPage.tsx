@@ -71,7 +71,7 @@ export function InfoPage({ doc }: { doc: BannersDoc | null }) {
           <a key={t.href} className="info-tile" href={t.href}>
             <span className="info-art">{t.art}</span>
             <span className="info-text">
-              <span className="info-name">{t.name}{t.soon && <span className="info-soon">{t.soon}</span>}</span>
+              <span className="info-name">{t.name}</span>
               <span className="info-desc">{t.desc}</span>
             </span>
           </a>
