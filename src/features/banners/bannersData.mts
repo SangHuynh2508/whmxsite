@@ -8,10 +8,10 @@ export type Banner = { id: string; name_cn: string; name_vi: string | null; type
   title: string | null; choice: number | null;
   focus?: BannerFocus | null }; // the UP drawing's face, set by hand (tools/banner_focus.py --sheet)
 export type BannerFocus = { x: number; y: number; h: number }; // 0..1 of the drawing
-export type BannerEvent = { id: number; name_cn: string; kind_cn: string; start: number; end: number };
+export type BannerEvent = { id: number; name_cn: string; name_vi?: string | null; kind_cn: string; start: number; end: number };
 export type BannersDoc = { generated_at: number; masterdata: string; asset_base_url: string;
   version: { id: string; label: string; start: number; end: number; open?: number } | null; // open: first banner of the version
-  hero: { kv: string; name_cn: string; art: string | null; start: number; end: number } | null;
+  hero: { kv: string; name_cn: string; name_vi?: string | null; art: string | null; start: number; end: number } | null;
   events: BannerEvent[]; banners: Banner[] };
 
 // ponytail: one copy per page load (the file only changes with a deploy); lets Back re-render at once, so the router's

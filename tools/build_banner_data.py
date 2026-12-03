@@ -171,6 +171,12 @@ def main() -> int:
     if late := misdated(doc["banners"], unlock):
         print("Khí Giả có banner sớm nhất trễ hơn ngày ra mắt (thiếu lần chạy đầu): " + ", ".join(late), file=sys.stderr)
         return 1
+    vi = load(ROOT / "tools" / "event_vi.json")  # event / KV names: CN → VI, filled by hand each update
+    for x in doc["events"] + [doc["hero"] or {}]:
+        if x.get("name_cn"):
+            x["name_vi"] = vi.get(x["name_cn"])
+    if miss := sorted({x["name_cn"] for x in doc["events"] + [doc["hero"] or {}] if x.get("name_cn") and not x.get("name_vi")}):
+        print("Tên sự kiện chưa dịch (thêm vào tools/event_vi.json rồi chạy lại): " + ", ".join(miss), file=sys.stderr)
     OUT.write_text(dumps(doc), encoding="utf-8")
     print(f"banners.json: {len(doc['banners'])} banners, {len(doc['events'])} events, "
           f"version {doc['version'] and doc['version']['label']}, hero {doc['hero'] and doc['hero']['kv']}, "

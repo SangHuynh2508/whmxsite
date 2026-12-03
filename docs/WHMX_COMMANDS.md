@@ -151,6 +151,7 @@ python tools/publish_music.py && python tools/publish_gallery.py            # �
 # Trang chủ (hero KV + phiên bản + sự kiện + banner) — KHÔNG được bỏ, kể cả khi bản cập nhật chỉ có banner/skin
 python tools/publish_banner_art.py --skip-extract   # ⚠️ PoolBg/PoolIcon/KV mới → R2 (bỏ --skip-extract nếu PNG chưa có trong NeoArtifacts/Assets/banners)
 python tools/build_banner_data.py                   # in ra "version 3.5下, hero KV3502": phải là phiên bản của banner MỚI
+#   in "Tên sự kiện chưa dịch: …" → dịch vào tools/event_vi.json (CN → VI, Hán-Việt cho tên thơ; 试炼 = Thí Luyện) rồi chạy lại
 ```
 
 Hero/phiên bản chọn **lúc build**: phiên bản kế tiếp được hiện ngay khi banner đầu tiên của nó mở (banner mở trước phiên bản

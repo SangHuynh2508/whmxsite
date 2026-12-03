@@ -91,8 +91,8 @@ export function HomePage({ doc }: { doc: BannersDoc | null }) {
           <div className="home-hero-text home-block">
             {doc?.version && <p className="home-hero-version">{formatRange(doc.version.start, doc.version.end)}</p>}
             <h1>{doc?.version ? versionTitle(doc.version.label) : s('homeTitle')}</h1>
-            {hero?.name_cn && <p className="home-hero-cn"><Cn text={hero.name_cn} /></p>}
-            {theme && <p className="home-hero-theme">{s('homeTheme')} <Cn text={theme.name_cn} /><span className="home-hero-left">{s('homeLeftLc')} <b>{remaining(now, theme.end)}</b></span></p>}
+            {hero?.name_cn && <p className="home-hero-cn"><Cn text={hero.name_cn} vi={hero.name_vi} /></p>}
+            {theme && <p className="home-hero-theme">{s('homeTheme')} <Cn text={theme.name_cn} vi={theme.name_vi} /><span className="home-hero-left">{s('homeLeftLc')} <b>{remaining(now, theme.end)}</b></span></p>}
           </div>
         </header>
       )}
@@ -111,7 +111,7 @@ export function HomePage({ doc }: { doc: BannersDoc | null }) {
                 <ul>{events.map((e) => { const kind = eventKind(e.kind_cn); return (
                   <li key={e.id}>
                     <span className="home-event-kind">{kind.vi && lang === 'vi' ? kind.text : <Cn text={e.kind_cn} />}</span>
-                    <span className="home-event-name"><Cn text={e.name_cn} /></span>
+                    <span className="home-event-name"><Cn text={e.name_cn} vi={e.name_vi} /></span>
                     <span className="home-event-left">{s('homeLeft')} <b>{remaining(now, e.end)}</b></span>
                   </li>
                 ); })}</ul>

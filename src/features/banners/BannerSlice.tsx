@@ -9,9 +9,12 @@ import { useLang } from '../../i18n/useLang.ts';
 
 export type SliceChar = { slug: string; name_vi?: string; name_cn: string; skins?: { skinID: string; image?: string }[] };
 
-/** Untranslated text: Chinese, the site's small ash dot, "(chưa dịch)" for screen readers (DESIGN.md Original Name Rule). */
-export function Cn({ text }: { text: string }) {
-  if (useLang() === 'cn') return <span lang="zh">{text}</span>;
+/** Untranslated text: Chinese, the site's small ash dot, "(chưa dịch)" for screen readers (DESIGN.md Original Name Rule).
+ *  With `vi` (a reviewed translation) the VI page shows that instead. */
+export function Cn({ text, vi }: { text: string; vi?: string | null }) {
+  const lang = useLang();
+  if (lang === 'cn') return <span lang="zh">{text}</span>;
+  if (vi) return <span>{vi}</span>;
   return <span className="bn-cn" lang="zh">{text}<span className="bn-sr"> (chưa dịch)</span></span>;
 }
 
