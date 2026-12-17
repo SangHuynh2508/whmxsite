@@ -22,7 +22,8 @@ export function renderOverviewTab(container, char) {
 
   const mainCardImg = char.cards && char.cards.length > 0 ? getCharacterCardUrl(char.cards[0]) : char.icon;
   const cn = getLang() === 'cn';
-  const nickname = cn ? '' : String(char.nickname_vi ?? "").trim();
+  // Admin lets one nickname per line: show them as "A, B, C" (innerHTML collapses the line breaks).
+  const nickname = cn ? '' : String(char.nickname_vi ?? "").trim().split(/\s*\n\s*/).join(', ');
   const fullname = cn ? (char.fullname_cn ?? '') : (char.fullname_vi ?? '');
   const profile = char.profile || {};
 
