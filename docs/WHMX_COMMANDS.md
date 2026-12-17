@@ -131,6 +131,9 @@ python tools/sync_masterdata_incremental.py --character OLD_ID --sheets SKIN --a
 ```
 
 Dịch các dòng mới theo batch (skill `whmx-localization` §6 + `game-translator`). Series mới: tên VI chỉ khi owner duyệt.
+**Trừ sheet SKIN (owner 2026-12-17):** dòng trang phục mới để trống `name_vi` / `desc_vi`, không nháp. Sau `import-character-skin`,
+owner dịch tên + mô tả trong Admin → Khí Giả → Trang phục; bản lưu tự lên web cùng tài liệu lore
+(spec `superpowers/specs/2026-12-17-skin-text-admin-design.md`).
 
 **C. Ảnh + dữ liệu web**
 

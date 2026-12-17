@@ -3,7 +3,7 @@
  */
 import { getGameData } from '../../data/loader.js';
 import { notify, setCharacter, state } from '../../data/state.js';
-import { renderCharacterDetail, unmountCharacterTabs } from '../../features/characters/views/characterDetail.js';
+import { refreshCharacterTab, renderCharacterDetail, unmountCharacterTabs } from '../../features/characters/views/characterDetail.js';
 import { renderCharacterCatalogView } from '../../features/characters/views/characterCatalogView.js';
 import { mountWeaponsPage, unmountWeaponsPage } from '../../features/weapons/WeaponsPage.tsx';
 import { closeCalcPicker, selectCalculatorCharacter } from '../../ui/calcCharacterPicker.js';
@@ -325,4 +325,10 @@ export function initRouter() {
   // Calculator: a language switch re-renders in place (notify) instead of re-selecting the character, which reset
   // its levels and talents.
   window.addEventListener('whmx:lang', () => (parseHash().view === 'calculator' && state.character ? notify() : handleRoute()));
+  // Skin names/stories published from Admin land after the first render (loader.js): redraw a page that shows them.
+  window.addEventListener('whmx:skin-text', () => {
+    const route = parseHash();
+    if (route.view === 'skins' || route.view === 'skin-detail') handleRoute();
+    else if (route.view === 'character' && route.subtab === 'gallery') refreshCharacterTab();
+  });
 }

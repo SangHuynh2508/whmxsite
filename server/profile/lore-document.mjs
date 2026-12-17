@@ -7,8 +7,16 @@ export const VOICE_POINTER_NAME = 'voice.pointer.json'; // server/profile/voice-
 export const IMMUTABLE = 'public, max-age=31536000, immutable';
 export const POINTER_CACHE = 'public, max-age=60';
 
-export function buildLoreDocument(profiles) {
-  const body = JSON.stringify({ version: 1, characters: Object.fromEntries(profiles) });
+// skinTexts: Admin Trang phục overrides [{skinId, fieldName: 'name_vi'|'description_vi', value}] → `skins`
+// (spec 2026-12-17-skin-text-admin §4); the web overlays them on data.json's name_vi / story_vi.
+const SKIN_KEY = { name_vi: 'name_vi', description_vi: 'story_vi' };
+export function buildLoreDocument(profiles, skinTexts = []) {
+  const skins = {};
+  for (const t of [...skinTexts].sort((a, b) => a.skinId.localeCompare(b.skinId) || a.fieldName.localeCompare(b.fieldName))) {
+    const value = typeof t.value === 'string' ? t.value.trim() : '';
+    if (value && SKIN_KEY[t.fieldName]) (skins[t.skinId] ??= {})[SKIN_KEY[t.fieldName]] = value;
+  }
+  const body = JSON.stringify({ version: 1, characters: Object.fromEntries(profiles), skins });
   const hash = createHash('sha256').update(body).digest('hex').slice(0, 12);
   return { body, hash, fileName: `lore.${hash}.json` };
 }

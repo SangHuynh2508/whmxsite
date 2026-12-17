@@ -90,11 +90,15 @@ function normalizeText(value) {
   return normalized || null;
 }
 
-// null/empty input means "back to source"; returns null when nothing changes.
+// null/empty input means "back to source"; returns null when nothing changes. The source text itself sent
+// while there is no override approves it as an override ("Duyệt bản thô", spec 2026-12-17-skin-text-admin §3).
 export function planFieldChange(sourceValue, existing, rawValue) {
   const source = normalizeText(sourceValue);
-  const next = normalizeText(rawValue) ?? source;
-  const previous = existing && existing.state !== 'cleared' ? existing.overrideValue : source;
+  const typed = normalizeText(rawValue);
+  const next = typed ?? source;
+  const active = existing && existing.state !== 'cleared';
+  if (!active && typed !== null && jsonEqual(typed, source)) return { previous: source, next, clear: false };
+  const previous = active ? existing.overrideValue : source;
   if (jsonEqual(previous, next)) return null;
   return { previous, next, clear: jsonEqual(source, next) };
 }

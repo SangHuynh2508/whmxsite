@@ -1,7 +1,8 @@
 // src/features/profile/api/loreOverlay.mts
 // DB-owned lore text published on R2 (architecture §11). Any failure keeps the CN in data.json.
-export type LoreOverlay = { version: 1; characters: Record<string, unknown> };
-type GameData = { characters?: Record<string, { profile?: unknown }> };
+export type SkinText = { name_vi?: string; story_vi?: string };
+export type LoreOverlay = { version: 1; characters: Record<string, unknown>; skins?: Record<string, SkinText> };
+type GameData = { characters?: Record<string, { profile?: unknown; skins?: ({ skinID?: string } & SkinText)[] }> };
 
 // A published DB document: tiny pointer → immutable content file next to it. Any failure → null (the page keeps
 // what it has). 20 s: loaded after the page renders (never blocks it); the lore file is ~0.3–1.8 MB.
@@ -54,4 +55,24 @@ export function mergeLoreOverlay(gameData: GameData, overlay: LoreOverlay | null
     }
   }
   return merged;
+}
+
+// Admin Trang phục name/story overrides (server buildLoreDocument `skins`) over data.json's workbook text.
+// Returns how many skins now read differently, so the caller re-renders only when something changed.
+export function mergeSkinTexts(gameData: GameData, overlay: LoreOverlay | null): number {
+  const texts = overlay?.skins;
+  if (!texts || !gameData.characters) return 0;
+  let changed = 0;
+  for (const character of Object.values(gameData.characters)) {
+    for (const skin of character.skins ?? []) {
+      const t = skin.skinID ? texts[skin.skinID] : undefined;
+      if (!t) continue;
+      let differs = false;
+      for (const key of ['name_vi', 'story_vi'] as const) {
+        if (typeof t[key] === 'string' && t[key] !== skin[key]) { skin[key] = t[key]; differs = true; }
+      }
+      if (differs) changed += 1;
+    }
+  }
+  return changed;
 }

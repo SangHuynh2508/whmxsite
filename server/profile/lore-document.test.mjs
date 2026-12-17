@@ -8,11 +8,22 @@ test('same profiles give the same immutable file name', () => {
   assert.equal(a.fileName, buildLoreDocument([['A0001', { record_id: '1' }]]).fileName);
   assert.match(a.fileName, /^lore\.[0-9a-f]{12}\.json$/);
   assert.notEqual(a.fileName, buildLoreDocument([['A0001', { record_id: '2' }]]).fileName);
-  assert.deepEqual(JSON.parse(a.body), { version: 1, characters: { A0001: { record_id: '1' } } });
+  assert.deepEqual(JSON.parse(a.body), { version: 1, characters: { A0001: { record_id: '1' } }, skins: {} });
 });
 
 test('pointer and backup key', () => {
   const now = new Date('2026-09-24T23:59:00Z');
   assert.deepEqual(JSON.parse(buildPointer('lore.abc.json', now)), { file: 'lore.abc.json', publishedAt: '2026-09-24T23:59:00.000Z' });
   assert.equal(backupKey('production', now), 'backups/lore/production/2026-09-24.json.gz');
+});
+
+// Skin name/story overrides from Admin Trang phục (spec 2026-12-17-skin-text-admin §4).
+test('skin overrides: web key names, sorted, empty values dropped', () => {
+  const doc = buildLoreDocument([], [
+    { skinId: 'B0002003', fieldName: 'description_vi', value: 'Mô tả B' },
+    { skinId: 'A0001003', fieldName: 'name_vi', value: 'Tên A' },
+    { skinId: 'A0001003', fieldName: 'description_vi', value: '  ' },
+    { skinId: 'C0003003', fieldName: 'name_vi', value: null },
+  ]);
+  assert.equal(doc.body, JSON.stringify({ version: 1, characters: {}, skins: { A0001003: { name_vi: 'Tên A' }, B0002003: { story_vi: 'Mô tả B' } } }));
 });

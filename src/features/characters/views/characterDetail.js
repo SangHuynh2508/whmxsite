@@ -185,6 +185,14 @@ function updateNavTabs(container, tabName) {
   }
 }
 
+// Re-draws the open tab in place: renderCharacterDetail skips an unchanged character + tab, but skin names published
+// from Admin arrive after the first render (router.js 'whmx:skin-text').
+export function refreshCharacterTab() {
+  const el = document.getElementById('cd-tab-content');
+  const char = currentRenderedCharId ? getGameData()?.characters?.[currentRenderedCharId] : null;
+  if (el && char && currentActiveTab && !activeTabTransition) renderTabContent(el, char, currentActiveTab);
+}
+
 export function renderCharacterDetail(slugOrId, activeTab = 'overview') {
   const container = document.getElementById('character-detail-view');
   if (!container) return;

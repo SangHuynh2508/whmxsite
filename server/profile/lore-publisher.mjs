@@ -12,7 +12,7 @@ import { buildVoiceDocument } from './voice-document.mjs';
 // only when its pointer doesn't already name it; the admin's published state follows the lore file, as before.
 export async function publishLore({ repo, storage, actorUserId = null, now = new Date() }) {
   return repo.withPublishLock(async (tx) => {
-    const lore = buildLoreDocument(await repo.loadPublishProfiles(tx));
+    const lore = buildLoreDocument(await repo.loadPublishProfiles(tx), await repo.loadPublishSkinTexts(tx));
     const game = buildGameDocument(await repo.loadGameDocumentInput(tx));
     const voice = buildVoiceDocument(await repo.loadVoiceDocumentInput(tx));
     // One backup per day (the first publish of the day): the payload re-reads the whole lore table and

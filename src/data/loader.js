@@ -1,4 +1,4 @@
-import { loadGameDocument, loadLoreOverlay, mergeLoreOverlay } from '../features/profile/api/loreOverlay.mts';
+import { loadGameDocument, loadLoreOverlay, mergeLoreOverlay, mergeSkinTexts } from '../features/profile/api/loreOverlay.mts';
 
 // Data split (owner 2026-11-14, docs/DATA_SPLIT.md): public/data.json stays the source for tools and the server;
 // the browser loads data/index.json (every character without skills/talents/zhizhi/brilliant_*/profile) up front,
@@ -32,6 +32,8 @@ export async function loadGameData() {
     loreMerged = overlayPromise.then((overlay) => {
       mergeLoreOverlay(gameData, overlay);
       for (const id of Object.keys(overlay?.characters ?? {})) overlayIds.add(id);
+      // Admin skin name/story arrived after the first render: the router re-renders a skin page (router.js).
+      if (mergeSkinTexts(gameData, overlay)) window.dispatchEvent(new Event('whmx:skin-text'));
     });
     return gameData;
   } catch (error) {

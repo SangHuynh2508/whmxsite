@@ -7,6 +7,9 @@ import { OverridableField, PairHead } from '../components/OverridableField';
 import { SaveBar } from '../components/SaveBar';
 import { Avatar, skinAvatar } from '../components/Avatar';
 import type { ModuleProps, Skin } from '../types';
+import { lorePublisher, usePublishStatus } from '../lorePublish';
+import { useIsOwner } from '../useIsOwner';
+import { PUBLISHED_KEYS, skinTextCounts, skinTextStatus, withOfficial, type SkinTextStatus } from '../lib/skinText.mts';
 
 const KEYS = ['skinNameVi', 'descriptionVi', 'obtainVi'];
 const FIELDS: { key: 'skinNameVi' | 'descriptionVi' | 'obtainVi'; cn: 'skinNameCn' | 'descriptionCn' | 'obtainCn'; label: string; multiline?: boolean }[] = [
@@ -16,6 +19,9 @@ const FIELDS: { key: 'skinNameVi' | 'descriptionVi' | 'obtainVi'; cn: 'skinNameC
 ];
 export const SKIN_FIELD_LABELS: Record<string, string> = { name_vi: 'Tên trang phục', description_vi: 'Mô tả', obtain_vi: 'Cách nhận' };
 type DirtyFlag = { __whmxAdminDirty?: boolean };
+// Same dots as Lore: grey = approved, gold = workbook draft, ring = no VI yet.
+const DOT: Record<SkinTextStatus, string> = { done: 'bg-(--text-muted)', raw: 'bg-(--accent)', todo: 'border border-(--text-muted)' };
+const STATUS_LABEL: Record<SkinTextStatus, string> = { done: 'đã duyệt', raw: 'còn bản thô', todo: 'chưa dịch' };
 
 // Direction B: skin list (left / chip strip on phones) · the open skin's pairs · its image and relations.
 export function SkinsModule({ data, reload }: ModuleProps) {
@@ -26,8 +32,17 @@ export function SkinsModule({ data, reload }: ModuleProps) {
     setOpenId(skinId);
   };
 
+  const publish = usePublishStatus();
+  const isOwner = useIsOwner();
   if (!data.skins.length) return <p className="px-4 py-8 text-sm text-(--text-muted) md:px-8">Không có trang phục liên kết.</p>;
+  const counts = skinTextCounts(data.skins);
   return (
+    <div className="flex min-h-0 flex-1 flex-col">
+    <div className="flex flex-none flex-wrap items-center gap-x-4 gap-y-1 border-b border-(--border-color) px-4 py-2 text-xs text-(--text-muted) lg:px-5">
+      <span className="tabular-nums">{counts.done}/{counts.total} tên và mô tả đã duyệt</span>
+      <span role="status" className="ml-auto">{publish.state !== 'idle' && publish.message}</span>
+      {isOwner && <Button variant="ghost" className="h-7 max-md:h-11" onClick={() => lorePublisher.now()} disabled={publish.state === 'publishing'}>Xuất bản ngay</Button>}
+    </div>
     <div className="flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-[260px_1fr]">
       <nav aria-label="Trang phục" className="flex gap-1 overflow-x-auto border-b border-(--border-color) px-2 py-1.5 [scrollbar-width:none] lg:block lg:overflow-y-auto lg:border-b-0 lg:border-r lg:px-0 lg:py-2.5">
         {data.skins.map((s) => (
@@ -42,6 +57,7 @@ export function SkinsModule({ data, reload }: ModuleProps) {
               s.skinId === openId && 'border-(--accent) bg-(--accent-light)',
             )}
           >
+            <span aria-label={STATUS_LABEL[skinTextStatus(s)]} role="img" className={cn('size-[7px] shrink-0 rounded-full', DOT[skinTextStatus(s)])} />
             <Avatar src={skinAvatar(s.skinId)} label={s.skinId} className="size-8 rounded-md max-lg:hidden" />
             <span className="min-w-0">
               <span className="block truncate text-[13px]">{s.skinNameVi.value || s.skinNameCn}</span>
@@ -52,6 +68,7 @@ export function SkinsModule({ data, reload }: ModuleProps) {
       </nav>
       {openId && <SkinEditor key={openId} skinId={openId} summary={data.skins.find((s) => s.skinId === openId)} onSaved={reload} />}
     </div>
+    </div>
   );
 }
 
@@ -60,19 +77,19 @@ function SkinEditor({ skinId, summary, onSaved }: { skinId: string; summary?: Sk
   const [skin, setSkin] = useState<Skin | null>(null);
   const [error, setError] = useState(false);
   const reload = useCallback(async () => {
-    const next: { skin: Skin } = await getSkin(skinId);
-    setSkin(next.skin);
-    return next.skin;
+    const next = withOfficial((await getSkin(skinId)).skin);
+    setSkin(next);
+    return next;
   }, [skinId]);
   const load = () => { setError(false); reload().catch(() => setError(true)); };
   useEffect(load, [reload]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const save = useCallback(
     // The character record's skin list and history also change: refresh it after the skin saves.
-    (changes: Record<string, string | null>) => patchSkin(skinId, { expectedRevision: skin?.revision, changes }).then(() => onSaved()),
+    (changes: Record<string, string | null>) => patchSkin(skinId, { expectedRevision: skin?.revision, changes }).then(() => { lorePublisher.schedule(); return onSaved(); }),
     [skinId, skin?.revision, onSaved],
   );
-  const peek = useCallback(() => getSkin(skinId).then((d: { skin: Skin }) => d.skin), [skinId]);
+  const peek = useCallback(() => getSkin(skinId).then((d: { skin: Skin }) => withOfficial(d.skin)), [skinId]);
   const editor = useEditor({ scope: 'skin', id: skinId, record: skin, keys: KEYS, save, reload, peek });
 
   if (error) return <Notice className="m-4">Không tải được trang phục {skinId}. <Button variant="ghost" onClick={load}>Thử lại</Button></Notice>;
@@ -97,6 +114,8 @@ function SkinEditor({ skinId, summary, onSaved }: { skinId: string; summary?: Sk
               multiline={f.multiline}
               onChange={(v) => editor.setField(f.key, v)}
               onRevert={() => editor.setField(f.key, '')}
+              onConfirm={(PUBLISHED_KEYS as readonly string[]).includes(f.key) ? () => editor.confirm(f.key) : undefined}
+              confirmed={editor.confirmed.includes(f.key)}
             />
           ))}
         </section>

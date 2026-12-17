@@ -1,8 +1,8 @@
 // server/profile/lore-repository.mjs
-import { eq, getTableColumns, inArray, like, sql } from 'drizzle-orm';
+import { and, eq, getTableColumns, inArray, like, notInArray, sql } from 'drizzle-orm';
 
 import { characterBuilds, gameReferences, gameTexts } from '../../db/schema/build.mjs';
-import { characters } from '../../db/schema/character-skin.mjs';
+import { characters, fieldOverrides, skins } from '../../db/schema/character-skin.mjs';
 import { editHistory } from '../../db/schema/core.mjs';
 import { tierLists } from '../../db/schema/tier-list.mjs';
 import { characterProfiles, lorePublishLockKey, lorePublishState, loreTerms, profileTexts } from '../../db/schema/profile.mjs';
@@ -16,6 +16,10 @@ export function selectProfileTextsWithCharacterId(db) {
     .innerJoin(characters, eq(characters.entityId, characterProfiles.characterEntityId));
 }
 
+const selectSkinOverrides = (db) =>
+  db.select({ skinId: skins.skinId, fieldName: fieldOverrides.fieldName, value: fieldOverrides.overrideValue, state: fieldOverrides.state, updatedAt: fieldOverrides.updatedAt })
+    .from(fieldOverrides).innerJoin(skins, eq(skins.entityId, fieldOverrides.entityId));
+
 export function createLoreRepository(db) {
   return {
     async withPublishLock(fn) {
@@ -27,6 +31,10 @@ export function createLoreRepository(db) {
     },
     async loadPublishProfiles(tx) {
       return resolveAllProfiles(await loadProfileContext(tx), { shape: 'v2' });
+    },
+    // Admin Trang phục overrides of skin name / story (spec 2026-12-17-skin-text-admin §4); obtain_vi stays unpublished.
+    async loadPublishSkinTexts(tx) {
+      return selectSkinOverrides(tx).where(and(inArray(fieldOverrides.fieldName, ['name_vi', 'description_vi']), notInArray(fieldOverrides.state, ['cleared', 'none'])));
     },
     // game.<hash>.json input (server/game/game-document.mjs): the whole game catalogue, its texts and every build.
     async loadGameDocumentInput(tx) {
@@ -53,6 +61,7 @@ export function createLoreRepository(db) {
         profileTexts: await selectProfileTextsWithCharacterId(tx),
         loreTerms: await tx.select().from(loreTerms),
         lorePublishState: await tx.select().from(lorePublishState),
+        skinOverrides: await selectSkinOverrides(tx).where(notInArray(fieldOverrides.state, ['cleared', 'none'])),
         // human-written game data (game_references are re-imported from MasterData, not backed up)
         characterBuilds: await tx.select().from(characterBuilds),
         gameTexts: await tx.select().from(gameTexts),

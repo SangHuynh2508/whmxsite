@@ -14,7 +14,7 @@ import { publishLore, repointLore } from '../server/profile/lore-publisher.mjs';
 const argv = process.argv.slice(2);
 try {
   if (argv[0] === '--dry-run') {
-    const doc = buildLoreDocument(resolveAllProfiles(await loadProfileContext(getDb()), { shape: 'v2' }));
+    const doc = buildLoreDocument(resolveAllProfiles(await loadProfileContext(getDb()), { shape: 'v2' }), await createLoreRepository(getDb()).loadPublishSkinTexts(getDb()));
     writeFileSync(argv[1], doc.body);
     console.log(JSON.stringify({ dryRun: true, file: doc.fileName, bytes: Buffer.byteLength(doc.body) }));
   } else if (argv[0] === '--repoint') {

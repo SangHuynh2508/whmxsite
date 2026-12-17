@@ -1,7 +1,7 @@
 // src/features/profile/api/loreOverlay.test.mts
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadGameDocument, loadLoreOverlay, mergeLoreOverlay } from './loreOverlay.mts';
+import { loadGameDocument, loadLoreOverlay, mergeLoreOverlay, mergeSkinTexts } from './loreOverlay.mts';
 
 const POINTER = 'https://cdn.example/lore/production/lore.pointer.json';
 const ok = (body: unknown) => new Response(JSON.stringify(body), { status: 200 });
@@ -65,4 +65,17 @@ test('game document: game.pointer.json next to the lore pointer, then its game.<
   assert.equal(await loadGameDocument(POINTER, (async () => ok({ file: 'lore.0123456789ab.json' })) as typeof fetch), null);
   const noBuilds = async (url: string) => (url.endsWith('pointer.json') ? ok({ file: 'game.0123456789ab.json' }) : ok({ version: 1, refs: {} }));
   assert.equal(await loadGameDocument(POINTER, noBuilds as typeof fetch), null);
+});
+
+// Admin Trang phục name/story (spec 2026-12-17-skin-text-admin §5).
+test('skin texts from the lore file replace name_vi / story_vi and count the skins that changed', () => {
+  const data = { characters: { A0001: { skins: [
+    { skinID: 'A0001001', name_vi: 'Gốc', story_vi: '' },
+    { skinID: 'A0001003', name_vi: 'Tên thô', story_vi: 'Mô tả thô' },
+  ] } } };
+  const overlay = { version: 1 as const, characters: {}, skins: { A0001003: { story_vi: 'Mô tả mới' }, A0001001: { name_vi: 'Gốc' }, Z9999003: { name_vi: 'x' } } };
+  assert.equal(mergeSkinTexts(data, overlay), 1); // A0001001 is approved as it is: nothing to re-render
+  assert.deepEqual(data.characters.A0001.skins[1], { skinID: 'A0001003', name_vi: 'Tên thô', story_vi: 'Mô tả mới' });
+  assert.equal(mergeSkinTexts(data, null), 0);
+  assert.equal(mergeSkinTexts(data, { version: 1, characters: {} }), 0); // a lore file from before the skins section
 });

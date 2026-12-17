@@ -194,7 +194,7 @@
 | Character header + tabs (owner 2026-09-28) | **Done:** role tags = outlined chips, one colour per tag (`--tag-*` tokens, `src/ui/utils/tagColors.mts`, renamed from `.js`; test: no character has two tags alike); tab clicks `location.replace` (Back leaves the character page; URLs keep `/build` etc., not `?tab=`); ≤ 768 px no "Danh Sách Khí Giả" button, class icon + rarity beside the CN name. Verified dev 3003 (Playwright): catalog → character → 4 tabs → one Back = catalog; 390 px no horizontal scroll, tabs start at y 206 |
 | Public inline edit ("Sửa" on Tổng quan, `characterInlineEdit.js`) | Switched off 2026-09-26; re-enable with P5 and fix L142 then |
 | Public "Sửa build" / "Tạo build" on the Build tab | Slots exist (`action` on `Block` and `BuildSheet`); buttons, session check and admin deep link not built |
-| Publish path for character/skin names/descriptions (P5; workbook reconciliation gate decision) | Not started |
+| Publish path for character/skin names/descriptions (P5; workbook reconciliation gate decision) | **Skin name + story done 2026-12-17** (spec `superpowers/specs/2026-12-17-skin-text-admin-design.md`): Admin Trang phục overrides of `name_vi` / `description_vi` go out in `lore.<hash>.json` `skins` and overlay data.json; "Duyệt bản thô" approves the workbook draft as is; new SKIN rows are no longer drafted (owner translates in Admin). Still open: skin `obtain_vi`, character names/tags, public inline edit |
 | P5 next domains: Hoán Chương, archive-image asset role, skills (translation frame) | Not started |
 | Admin Build module visual redesign | Later (owner: public first) |
 | Localization → PostgreSQL authority transfer | Deferred by decision (after the DB has every feature) |

@@ -10,6 +10,7 @@ function fakes({ locked = true, publishedHash = null, failPointer = false, liveP
   const repo = {
     withPublishLock: async (fn) => (locked ? fn('tx') : { status: 'busy' }),
     loadPublishProfiles: async () => [['A0001', { record_id: '1' }]],
+    loadPublishSkinTexts: async () => [{ skinId: 'A0001003', fieldName: 'description_vi', value: 'Mô tả' }],
     loadGameDocumentInput: async () => ({ refs: [], texts: [], builds }),
     loadVoiceDocumentInput: async () => ({ texts: [], unlocks: [] }),
     loadBackupPayload: async () => { writes.push(['backup-read']); return { version: 1, profileTexts: [] }; },
@@ -112,4 +113,11 @@ test('the game document (game.<hash>.json: catalogue + texts + builds) is publis
   const content = f.writes.find((w) => w[0] === 'public' && w[1] === result.game);
   assert.deepEqual(JSON.parse(gunzipSync(content[3]).toString()).builds.D0017[0].name, 'Chuẩn');
   assert.equal(f.getState().publishedFile, file); // the admin's "published" state follows lore as before
+});
+
+test('the lore file carries the Admin skin texts (spec 2026-12-17-skin-text-admin §4)', async () => {
+  const f = fakes();
+  await publishLore({ repo: f.repo, storage: f.storage, now });
+  const lore = f.writes.find((w) => w[0] === 'public' && w[1].startsWith('lore.') && w[1] !== 'lore.pointer.json');
+  assert.deepEqual(JSON.parse(gunzipSync(lore[3]).toString()).skins, { A0001003: { story_vi: 'Mô tả' } });
 });

@@ -1,7 +1,7 @@
 import type { HistoryEntry } from './components/HistoryList';
 
 // Shapes returned by /api/admin/characters and /api/admin/skins (server/character-skin-admin-domain.mjs).
-export type FieldState = { value: string | null; source: string | null; override: string | null; state: string };
+export type FieldState = { value: string | null; source: string | null; override: string | null; state: string; official?: boolean };
 
 export type Character = {
   entityId: string;
