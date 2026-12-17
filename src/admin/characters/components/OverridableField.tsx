@@ -14,6 +14,8 @@ type Props = {
   // Skin name/story (spec 2026-12-17-skin-text-admin §6): "Duyệt bản thô" makes the workbook draft official as it is.
   onConfirm?: () => void;
   confirmed?: boolean;
+  // Characters the public merge refuses (src/features/profile/api/loreOverlay.mts safeText): warn before it is saved.
+  blocked?: RegExp;
 };
 
 // Sticky column captions above a list of pairs (desktop only; phones stack the pair).
@@ -27,7 +29,7 @@ export function PairHead() {
 }
 
 // A source-backed field (character/skin): CN left, VI override right, "Trả về gốc" when overridden.
-export function OverridableField({ label, original, sourceVi, override, value, dirty, onChange, onRevert, multiline, onConfirm, confirmed }: Props) {
+export function OverridableField({ label, original, sourceVi, override, value, dirty, onChange, onRevert, multiline, onConfirm, confirmed, blocked }: Props) {
   const id = useId();
   const empty = value.trim() === '';
   return (
@@ -35,6 +37,7 @@ export function OverridableField({ label, original, sourceVi, override, value, d
       <ViCell id={id} value={value} dirty={dirty} multiline={multiline} onChange={onChange}
         placeholder={sourceVi ? `Để trống = dùng bản gốc: ${sourceVi}` : 'Viết bản tiếng Việt…'}
         notes={<>
+          {blocked?.test(value) && <span className="text-(--rarity-ssr-text)">Có ký tự {blocked.source.slice(1, -1)}: web sẽ giữ bản cũ</span>}
           {onConfirm && override == null && sourceVi && !dirty && <><span className="text-(--accent)">Bản thô</span><button type="button" onClick={onConfirm} className="transition-colors hover:text-(--text-main)">Duyệt bản thô</button></>}
           {confirmed && <span className="text-(--accent)">Sẽ lưu thành bản chính thức</span>}
           {onConfirm && override != null && override === sourceVi && !dirty && <span>Đã duyệt bản thô</span>}

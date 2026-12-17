@@ -11,6 +11,7 @@ function fakes({ locked = true, publishedHash = null, failPointer = false, liveP
     withPublishLock: async (fn) => (locked ? fn('tx') : { status: 'busy' }),
     loadPublishProfiles: async () => [['A0001', { record_id: '1' }]],
     loadPublishSkinTexts: async () => [{ skinId: 'A0001003', fieldName: 'description_vi', value: 'Mô tả' }],
+    loadPublishCharacterTexts: async () => [{ characterId: 'A0001', fieldName: 'name_vi', value: 'Tên' }],
     loadGameDocumentInput: async () => ({ refs: [], texts: [], builds }),
     loadVoiceDocumentInput: async () => ({ texts: [], unlocks: [] }),
     loadBackupPayload: async () => { writes.push(['backup-read']); return { version: 1, profileTexts: [] }; },
@@ -119,5 +120,7 @@ test('the lore file carries the Admin skin texts (spec 2026-12-17-skin-text-admi
   const f = fakes();
   await publishLore({ repo: f.repo, storage: f.storage, now });
   const lore = f.writes.find((w) => w[0] === 'public' && w[1].startsWith('lore.') && w[1] !== 'lore.pointer.json');
-  assert.deepEqual(JSON.parse(gunzipSync(lore[3]).toString()).skins, { A0001003: { story_vi: 'Mô tả' } });
+  const doc = JSON.parse(gunzipSync(lore[3]).toString());
+  assert.deepEqual(doc.skins, { A0001003: { story_vi: 'Mô tả' } });
+  assert.deepEqual(doc.names, { A0001: { name_vi: 'Tên' } });
 });

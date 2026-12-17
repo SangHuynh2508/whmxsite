@@ -90,9 +90,6 @@ function renderTabContent(container, char, tabName) {
     default:
       renderOverviewTab(container, char);
       mountLoreQuote(container.querySelector('.overview-quote-slot'), char);
-      // ponytail: public inline edit (components/characterInlineEdit.js) is off until P5 publishes
-      // admin overrides — until then an edit there never shows on the public page. Re-add
-      // `void enhanceCharacterOverviewEditing(container, char);` here when P5 lands.
       break;
   }
 }
@@ -183,6 +180,11 @@ function updateNavTabs(container, tabName) {
       inline: 'center'
     });
   }
+}
+
+// The next renderCharacterDetail draws the whole page again (header names included), not only a changed tab.
+export function resetCharacterDetail() {
+  currentRenderedCharId = null;
 }
 
 // Re-draws the open tab in place: renderCharacterDetail skips an unchanged character + tab, but skin names published

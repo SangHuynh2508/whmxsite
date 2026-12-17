@@ -1,8 +1,9 @@
 // src/features/profile/api/loreOverlay.mts
 // DB-owned lore text published on R2 (architecture §11). Any failure keeps the CN in data.json.
 export type SkinText = { name_vi?: string; story_vi?: string };
-export type LoreOverlay = { version: 1; characters: Record<string, unknown>; skins?: Record<string, SkinText> };
-type GameData = { characters?: Record<string, { profile?: unknown; skins?: ({ skinID?: string } & SkinText)[] }> };
+export type CharacterNames = { name_vi?: string; fullname_vi?: string; nickname_vi?: string };
+export type LoreOverlay = { version: 1; characters: Record<string, unknown>; skins?: Record<string, SkinText>; names?: Record<string, CharacterNames> };
+type GameData = { characters?: Record<string, { profile?: unknown; skins?: ({ skinID?: string } & SkinText)[] } & CharacterNames> };
 
 // A published DB document: tiny pointer → immutable content file next to it. Any failure → null (the page keeps
 // what it has). 20 s: loaded after the page renders (never blocks it); the lore file is ~0.3–1.8 MB.
@@ -57,6 +58,11 @@ export function mergeLoreOverlay(gameData: GameData, overlay: LoreOverlay | null
   return merged;
 }
 
+// Legacy views put names and stories into innerHTML unescaped, names also into attributes (alt, data-search); they
+// used to come only from the workbook. Admin text that could open a tag (or, for names, close an attribute) is
+// not merged: the workbook text stays. Stories never go into an attribute, so a straight quote is fine there.
+const safeText = (v: unknown, attr = true): v is string => typeof v === 'string' && !(attr ? /[<>"]/ : /[<>]/).test(v);
+
 // Admin Trang phục name/story overrides (server buildLoreDocument `skins`) over data.json's workbook text.
 // Returns how many skins now read differently, so the caller re-renders only when something changed.
 export function mergeSkinTexts(gameData: GameData, overlay: LoreOverlay | null): number {
@@ -69,10 +75,26 @@ export function mergeSkinTexts(gameData: GameData, overlay: LoreOverlay | null):
       if (!t) continue;
       let differs = false;
       for (const key of ['name_vi', 'story_vi'] as const) {
-        if (typeof t[key] === 'string' && t[key] !== skin[key]) { skin[key] = t[key]; differs = true; }
+        if (safeText(t[key], key === 'name_vi') && t[key] !== skin[key]) { skin[key] = t[key]; differs = true; }
       }
       if (differs) changed += 1;
     }
+  }
+  return changed;
+}
+
+// Admin Tổng quan name overrides (server buildLoreDocument `names`) over data.json's workbook names.
+export function mergeCharacterNames(gameData: GameData, overlay: LoreOverlay | null): number {
+  if (!overlay?.names || !gameData.characters) return 0;
+  let changed = 0;
+  for (const [id, names] of Object.entries(overlay.names)) {
+    const character = gameData.characters[id];
+    if (!character) continue;
+    let differs = false;
+    for (const key of ['name_vi', 'fullname_vi', 'nickname_vi'] as const) {
+      if (safeText(names[key]) && names[key] !== character[key]) { character[key] = names[key]; differs = true; }
+    }
+    if (differs) changed += 1;
   }
   return changed;
 }

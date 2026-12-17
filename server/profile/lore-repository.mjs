@@ -20,6 +20,10 @@ const selectSkinOverrides = (db) =>
   db.select({ skinId: skins.skinId, fieldName: fieldOverrides.fieldName, value: fieldOverrides.overrideValue, state: fieldOverrides.state, updatedAt: fieldOverrides.updatedAt })
     .from(fieldOverrides).innerJoin(skins, eq(skins.entityId, fieldOverrides.entityId));
 
+const selectCharacterOverrides = (db) =>
+  db.select({ characterId: characters.characterId, fieldName: fieldOverrides.fieldName, value: fieldOverrides.overrideValue, state: fieldOverrides.state, updatedAt: fieldOverrides.updatedAt })
+    .from(fieldOverrides).innerJoin(characters, eq(characters.entityId, fieldOverrides.entityId));
+
 export function createLoreRepository(db) {
   return {
     async withPublishLock(fn) {
@@ -35,6 +39,10 @@ export function createLoreRepository(db) {
     // Admin Trang phục overrides of skin name / story (spec 2026-12-17-skin-text-admin §4); obtain_vi stays unpublished.
     async loadPublishSkinTexts(tx) {
       return selectSkinOverrides(tx).where(and(inArray(fieldOverrides.fieldName, ['name_vi', 'description_vi']), notInArray(fieldOverrides.state, ['cleared', 'none'])));
+    },
+    // Admin Tổng quan overrides of character names (spec 2026-12-17-character-names-publish §3); tags_vi stays unpublished.
+    async loadPublishCharacterTexts(tx) {
+      return selectCharacterOverrides(tx).where(and(inArray(fieldOverrides.fieldName, ['name_vi', 'fullname_vi', 'nickname_vi']), notInArray(fieldOverrides.state, ['cleared', 'none'])));
     },
     // game.<hash>.json input (server/game/game-document.mjs): the whole game catalogue, its texts and every build.
     async loadGameDocumentInput(tx) {
@@ -62,6 +70,7 @@ export function createLoreRepository(db) {
         loreTerms: await tx.select().from(loreTerms),
         lorePublishState: await tx.select().from(lorePublishState),
         skinOverrides: await selectSkinOverrides(tx).where(notInArray(fieldOverrides.state, ['cleared', 'none'])),
+        characterOverrides: await selectCharacterOverrides(tx).where(notInArray(fieldOverrides.state, ['cleared', 'none'])),
         // human-written game data (game_references are re-imported from MasterData, not backed up)
         characterBuilds: await tx.select().from(characterBuilds),
         gameTexts: await tx.select().from(gameTexts),

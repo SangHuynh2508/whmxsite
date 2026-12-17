@@ -15,7 +15,7 @@ const KEYS = ['skinNameVi', 'descriptionVi', 'obtainVi'];
 const FIELDS: { key: 'skinNameVi' | 'descriptionVi' | 'obtainVi'; cn: 'skinNameCn' | 'descriptionCn' | 'obtainCn'; label: string; multiline?: boolean }[] = [
   { key: 'skinNameVi', cn: 'skinNameCn', label: 'Tên trang phục' },
   { key: 'descriptionVi', cn: 'descriptionCn', label: 'Mô tả', multiline: true },
-  { key: 'obtainVi', cn: 'obtainCn', label: 'Cách nhận' },
+  { key: 'obtainVi', cn: 'obtainCn', label: 'Cách nhận · chỉ lưu, chưa lên web' },
 ];
 export const SKIN_FIELD_LABELS: Record<string, string> = { name_vi: 'Tên trang phục', description_vi: 'Mô tả', obtain_vi: 'Cách nhận' };
 type DirtyFlag = { __whmxAdminDirty?: boolean };
@@ -116,6 +116,7 @@ function SkinEditor({ skinId, summary, onSaved }: { skinId: string; summary?: Sk
               onRevert={() => editor.setField(f.key, '')}
               onConfirm={(PUBLISHED_KEYS as readonly string[]).includes(f.key) ? () => editor.confirm(f.key) : undefined}
               confirmed={editor.confirmed.includes(f.key)}
+              blocked={f.key === 'skinNameVi' ? /[<>"]/ : f.key === 'descriptionVi' ? /[<>]/ : undefined}
             />
           ))}
         </section>

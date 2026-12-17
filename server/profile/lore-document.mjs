@@ -9,14 +9,22 @@ export const POINTER_CACHE = 'public, max-age=60';
 
 // skinTexts: Admin Trang phục overrides [{skinId, fieldName: 'name_vi'|'description_vi', value}] → `skins`
 // (spec 2026-12-17-skin-text-admin §4); the web overlays them on data.json's name_vi / story_vi.
+// characterTexts: Admin Tổng quan overrides [{characterId, fieldName, value}] → `names` (spec
+// 2026-12-17-character-names-publish §3); tags_vi stays workbook-only (the tag filter keys on it).
 const SKIN_KEY = { name_vi: 'name_vi', description_vi: 'story_vi' };
-export function buildLoreDocument(profiles, skinTexts = []) {
-  const skins = {};
-  for (const t of [...skinTexts].sort((a, b) => a.skinId.localeCompare(b.skinId) || a.fieldName.localeCompare(b.fieldName))) {
+const NAME_KEY = { name_vi: 'name_vi', fullname_vi: 'fullname_vi', nickname_vi: 'nickname_vi' };
+function overrideMap(rows, idKey, keyMap) {
+  const out = {};
+  for (const t of [...rows].sort((a, b) => a[idKey].localeCompare(b[idKey]) || a.fieldName.localeCompare(b.fieldName))) {
     const value = typeof t.value === 'string' ? t.value.trim() : '';
-    if (value && SKIN_KEY[t.fieldName]) (skins[t.skinId] ??= {})[SKIN_KEY[t.fieldName]] = value;
+    if (value && keyMap[t.fieldName]) (out[t[idKey]] ??= {})[keyMap[t.fieldName]] = value;
   }
-  const body = JSON.stringify({ version: 1, characters: Object.fromEntries(profiles), skins });
+  return out;
+}
+export function buildLoreDocument(profiles, skinTexts = [], characterTexts = []) {
+  const skins = overrideMap(skinTexts, 'skinId', SKIN_KEY);
+  const names = overrideMap(characterTexts, 'characterId', NAME_KEY);
+  const body = JSON.stringify({ version: 1, characters: Object.fromEntries(profiles), skins, names });
   const hash = createHash('sha256').update(body).digest('hex').slice(0, 12);
   return { body, hash, fileName: `lore.${hash}.json` };
 }

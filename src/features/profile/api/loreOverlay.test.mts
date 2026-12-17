@@ -1,7 +1,7 @@
 // src/features/profile/api/loreOverlay.test.mts
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadGameDocument, loadLoreOverlay, mergeLoreOverlay, mergeSkinTexts } from './loreOverlay.mts';
+import { loadGameDocument, loadLoreOverlay, mergeCharacterNames, mergeLoreOverlay, mergeSkinTexts } from './loreOverlay.mts';
 
 const POINTER = 'https://cdn.example/lore/production/lore.pointer.json';
 const ok = (body: unknown) => new Response(JSON.stringify(body), { status: 200 });
@@ -78,4 +78,21 @@ test('skin texts from the lore file replace name_vi / story_vi and count the ski
   assert.deepEqual(data.characters.A0001.skins[1], { skinID: 'A0001003', name_vi: 'Tên thô', story_vi: 'Mô tả mới' });
   assert.equal(mergeSkinTexts(data, null), 0);
   assert.equal(mergeSkinTexts(data, { version: 1, characters: {} }), 0); // a lore file from before the skins section
+});
+
+test('character names from the lore file replace the workbook names and count the characters that changed', () => {
+  const data = { characters: { A0001: { name_vi: 'Thô', fullname_vi: 'Thô đủ', nickname_vi: '' }, A0003: { name_vi: 'Giữ' } } };
+  const overlay = { version: 1 as const, characters: {}, names: { A0001: { nickname_vi: 'Gương' }, A0003: { name_vi: 'Giữ' }, Z9999: { name_vi: 'x' } } };
+  assert.equal(mergeCharacterNames(data, overlay), 1);
+  assert.deepEqual(data.characters.A0001, { name_vi: 'Thô', fullname_vi: 'Thô đủ', nickname_vi: 'Gương' });
+  assert.equal(mergeCharacterNames(data, { version: 1, characters: {} }), 0);
+});
+
+test('Admin text with markup characters is not merged (legacy views use innerHTML)', () => {
+  const data = { characters: { A0001: { name_vi: 'Thô', skins: [{ skinID: 'A0001003', story_vi: 'Thô' }] } } };
+  const overlay = { version: 1 as const, characters: {}, names: { A0001: { name_vi: 'A" onmouseover="x' } }, skins: { A0001003: { story_vi: '<img src=x onerror=alert(1)>' } } };
+  assert.equal(mergeCharacterNames(data, overlay), 0);
+  assert.equal(mergeSkinTexts(data, overlay), 0);
+  assert.equal(data.characters.A0001.name_vi, 'Thô');
+  assert.equal(mergeSkinTexts(data, { ...overlay, skins: { A0001003: { story_vi: 'Nói "xin chào"' } } }), 1); // quotes are fine in a story
 });
