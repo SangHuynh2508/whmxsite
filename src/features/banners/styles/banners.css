@@ -60,9 +60,9 @@
   gap: 4px;
   text-shadow: var(--art-slice-text-shadow);
 }
-.bn-slice-logo { max-height: 40%; max-width: 60%; object-fit: contain; object-position: left; align-self: flex-start; }
+.bn-slice-logo { min-height: 0; max-height: 40%; max-width: 60%; object-fit: contain; object-position: left; align-self: flex-start; }
 /* up to two lines, never an ellipsis on the name the reader scans for (critique 2026-09-30) */
-.bn-slice-name { font: 700 22px/1.25 var(--font-serif); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.bn-slice-name { flex-shrink: 0; font: 700 22px/1.25 var(--font-serif); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .bn-grid--odd .bn-slice:nth-last-child(-n+3) .bn-slice-name { font-size: 19px; }
 .bn-slice-meta { font: 500 13px/1.4 var(--font-sans); }
 .bn-slice-meta b { font-weight: 600; }

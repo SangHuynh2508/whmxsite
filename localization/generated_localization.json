@@ -1903,6 +1903,26 @@
       "tags_cn": "近战;输出;爆发",
       "tags_vi": "Cận Chiến; Sát Thương; Bạo Phát",
       "status": "TRANSLATED"
+    },
+    "S0188": {
+      "name_cn": "文徵明手植藤",
+      "name_vi": "Văn Trưng Minh Thủ Thực Đằng",
+      "fullname_cn": "文衡山先生手植藤",
+      "fullname_vi": "Văn Hành Sơn Tiên Sinh Thủ Thực Đằng",
+      "nickname_vi": "",
+      "tags_cn": "远程;支援;治疗;增益",
+      "tags_vi": "Viễn Chiến; Hỗ Trợ; Trị Liệu; Buff",
+      "status": "TRANSLATED"
+    },
+    "W0145": {
+      "name_cn": "宋氏出行图",
+      "name_vi": "Tống Thị Xuất Hành Đồ",
+      "fullname_cn": "宋国河内郡夫人宋氏出行图",
+      "fullname_vi": "Tống Quốc Hà Nội Quận Phu Nhân Tống Thị Xuất Hành Đồ",
+      "nickname_vi": "",
+      "tags_cn": "远程;支援;控制",
+      "tags_vi": "Viễn Chiến; Hỗ Trợ; Khống Chế",
+      "status": "TRANSLATED"
     }
   },
   "skills": {
@@ -26763,6 +26783,402 @@
       "desc_cn": "被自身随行的友方单位生命偷取率增加<color=#158bdb>5%</color>，移动力增加<color=#158bdb>2</color>；\n被自身随行的友方单位进行常击和回击前，使该单位<color=#158bdb>周围3圈</color>的敌方全体受到的常击伤害和回击伤害提高<color=#158bdb>20%</color>，效果持续至该回合结束；\n自身使用绝技后，使<color=#158bdb>周围2格</color>内的友方全体获得<color=#158bdb>1</color>层持续<color=#158bdb>2</color>回合的<color=#ff6724>铁甲</color>和<color=#ff6724>裳衫</color>状态；\n被动技能<color=#ff6724>薄如蝉翼</color>的触发额外构素伤害的限制变为每回合最多触发<color=#158bdb>1</color>次；\n被动技能<color=#ff6724>轻若烟雾</color>中，自身获得<color=#ff6724>烟雾</color>状态的限制时间消除；\n我方器者每获得<color=#158bdb>1</color>层<color=#ff6724>蚕丝</color>状态，则使其造成的物理伤害增加<color=#158bdb>10%</color>，此效果最多可触发<color=#158bdb>3</color>次，持续2轮次。",
       "desc_vi": "Đồng minh được bản thân đồng hành tăng <color=#158bdb>5%</color> Tỷ Lệ Hút Máu và <color=#158bdb>2</color> Lực di chuyển;\nTrước khi đồng minh được bản thân đồng hành Đánh thường hoặc Phản Kích, khiến toàn bộ địch trong <color=#158bdb>3 vòng xung quanh</color> đơn vị đó chịu thêm <color=#158bdb>20%</color> sát thương Đánh thường và sát thương Phản Kích, kéo dài đến hết lượt đó;\nSau khi bản thân dùng Tuyệt Kỹ, khiến toàn bộ đồng minh trong <color=#158bdb>2 ô xung quanh</color> nhận <color=#158bdb>1</color> tầng <color=#ff6724>Thiết Giáp</color> và <color=#ff6724>Thường Sam</color> kéo dài <color=#158bdb>2</color> lượt;\nGiới hạn kích hoạt Sát Thương Cấu Tố bổ sung của Nội tại <color=#ff6724>Bạc Như Thiền Dực</color> đổi thành mỗi lượt tối đa kích hoạt <color=#158bdb>1</color> lần;\nTrong Nội tại <color=#ff6724>Khinh Nhược Yên Vụ</color>, bỏ giới hạn thời gian nhận trạng thái <color=#ff6724>Yên Vụ</color> của bản thân;\nMỗi khi Khí Giả phe ta nhận <color=#158bdb>1</color> tầng <color=#ff6724>Tàm Ti</color>, Sát Thương Vật Lý mà Khí Giả đó gây ra tăng <color=#158bdb>10%</color>; hiệu ứng này tối đa kích hoạt <color=#158bdb>3</color> lần, kéo dài 2 vòng.",
       "status": "TRANSLATED"
+    },
+    "S018801_1": {
+      "character_id": "S0188",
+      "group_id": "S018801",
+      "skill_name_cn": "游仙",
+      "skill_name_vi": "Du Tiên",
+      "desc_cn": "自身无法进行常击；\n进入战斗后，自身立即获得<color=#ff6724>登天门</color>状态，持续整场战斗。{Buff_S0188_1}",
+      "desc_vi": "Bản thân không thể thực hiện Đánh thường;\nSau khi vào trận, bản thân lập tức nhận trạng thái <color=#ff6724>Đăng Thiên Môn</color>, kéo dài suốt trận.{Buff_S0188_1}",
+      "status": "TRANSLATED"
+    },
+    "S018801_2": {
+      "character_id": "S0188",
+      "group_id": "S018801",
+      "skill_name_cn": "游仙",
+      "skill_name_vi": "Du Tiên",
+      "desc_cn": "自身无法进行常击；\n进入战斗后，自身立即获得<color=#ff6724>登天门</color>状态，持续整场战斗。{Buff_S0188_1}",
+      "desc_vi": "Bản thân không thể thực hiện Đánh thường;\nSau khi vào trận, bản thân lập tức nhận trạng thái <color=#ff6724>Đăng Thiên Môn</color>, kéo dài suốt trận.{Buff_S0188_1}",
+      "status": "TRANSLATED"
+    },
+    "S018801_3": {
+      "character_id": "S0188",
+      "group_id": "S018801",
+      "skill_name_cn": "游仙",
+      "skill_name_vi": "Du Tiên",
+      "desc_cn": "自身无法进行常击；\n进入战斗后，自身立即获得<color=#ff6724>登天门</color>状态，持续整场战斗。{Buff_S0188_1}",
+      "desc_vi": "Bản thân không thể thực hiện Đánh thường;\nSau khi vào trận, bản thân lập tức nhận trạng thái <color=#ff6724>Đăng Thiên Môn</color>, kéo dài suốt trận.{Buff_S0188_1}",
+      "status": "TRANSLATED"
+    },
+    "S018801_4": {
+      "character_id": "S0188",
+      "group_id": "S018801",
+      "skill_name_cn": "游仙",
+      "skill_name_vi": "Du Tiên",
+      "desc_cn": "自身无法进行常击；\n进入战斗后，自身立即获得<color=#ff6724>登天门</color>状态，持续整场战斗。{Buff_S0188_1}",
+      "desc_vi": "Bản thân không thể thực hiện Đánh thường;\nSau khi vào trận, bản thân lập tức nhận trạng thái <color=#ff6724>Đăng Thiên Môn</color>, kéo dài suốt trận.{Buff_S0188_1}",
+      "status": "TRANSLATED"
+    },
+    "S018801_5": {
+      "character_id": "S0188",
+      "group_id": "S018801",
+      "skill_name_cn": "游仙",
+      "skill_name_vi": "Du Tiên",
+      "desc_cn": "自身无法进行常击；\n进入战斗后，自身立即获得<color=#ff6724>登天门</color>状态，持续整场战斗。{Buff_S0188_1}",
+      "desc_vi": "Bản thân không thể thực hiện Đánh thường;\nSau khi vào trận, bản thân lập tức nhận trạng thái <color=#ff6724>Đăng Thiên Môn</color>, kéo dài suốt trận.{Buff_S0188_1}",
+      "status": "TRANSLATED"
+    },
+    "S018802_1": {
+      "character_id": "S0188",
+      "group_id": "S018802",
+      "skill_name_cn": "紫英满庭",
+      "skill_name_vi": "Tử Anh Mãn Đình",
+      "desc_cn": "选定任意地块，在该地块<color=#158bdb>周围3格</color>地块生成对应的<color=#ff6724>紫藤领域</color>，并为自身填充<color=#158bdb>[Effect4Para,1]</color>枚<color=#ff6724>礼弹</color>；\n从<color=#ff6724>紫藤领域</color>外进入<color=#ff6724>紫藤领域</color>的敌方单位，将无法离开该领域的范围，并获得<color=#ff6724>藤绞</color>状态；\n<color=#ff6724>紫藤领域</color>持续<color=#158bdb>2</color>回合，且场上只能同时存在<color=#158bdb>1</color>个该领域。{Buff_S0188_4}",
+      "desc_vi": "Chọn một ô bất kỳ, tạo <color=#ff6724>Tử Đằng Lĩnh Vực</color> trên các ô trong <color=#158bdb>3 ô xung quanh</color> ô đó, đồng thời nạp cho bản thân <color=#158bdb>[Effect4Para,1]</color> viên <color=#ff6724>Lễ Đạn</color>;\nĐơn vị địch từ ngoài <color=#ff6724>Tử Đằng Lĩnh Vực</color> tiến vào <color=#ff6724>Tử Đằng Lĩnh Vực</color> sẽ không thể rời khỏi phạm vi lĩnh vực này và nhận trạng thái <color=#ff6724>Đằng Giảo</color>;\n<color=#ff6724>Tử Đằng Lĩnh Vực</color> kéo dài <color=#158bdb>2</color> lượt, trên sân cùng lúc chỉ có thể tồn tại <color=#158bdb>1</color> lĩnh vực này.{Buff_S0188_4}",
+      "status": "TRANSLATED"
+    },
+    "S018802_2": {
+      "character_id": "S0188",
+      "group_id": "S018802",
+      "skill_name_cn": "紫英满庭",
+      "skill_name_vi": "Tử Anh Mãn Đình",
+      "desc_cn": "选定任意地块，在该地块<color=#158bdb>周围3格</color>地块生成对应的<color=#ff6724>紫藤领域</color>，并为自身填充<color=#158bdb>[Effect4Para,1]</color>枚<color=#ff6724>礼弹</color>；\n从<color=#ff6724>紫藤领域</color>外进入<color=#ff6724>紫藤领域</color>的敌方单位，将无法离开该领域的范围，并获得<color=#ff6724>藤绞</color>状态；\n<color=#ff6724>紫藤领域</color>持续<color=#158bdb>2</color>回合，且场上只能同时存在<color=#158bdb>1</color>个该领域。{Buff_S0188_4}",
+      "desc_vi": "Chọn một ô bất kỳ, tạo <color=#ff6724>Tử Đằng Lĩnh Vực</color> trên các ô trong <color=#158bdb>3 ô xung quanh</color> ô đó, đồng thời nạp cho bản thân <color=#158bdb>[Effect4Para,1]</color> viên <color=#ff6724>Lễ Đạn</color>;\nĐơn vị địch từ ngoài <color=#ff6724>Tử Đằng Lĩnh Vực</color> tiến vào <color=#ff6724>Tử Đằng Lĩnh Vực</color> sẽ không thể rời khỏi phạm vi lĩnh vực này và nhận trạng thái <color=#ff6724>Đằng Giảo</color>;\n<color=#ff6724>Tử Đằng Lĩnh Vực</color> kéo dài <color=#158bdb>2</color> lượt, trên sân cùng lúc chỉ có thể tồn tại <color=#158bdb>1</color> lĩnh vực này.{Buff_S0188_4}",
+      "status": "TRANSLATED"
+    },
+    "S018802_3": {
+      "character_id": "S0188",
+      "group_id": "S018802",
+      "skill_name_cn": "紫英满庭",
+      "skill_name_vi": "Tử Anh Mãn Đình",
+      "desc_cn": "选定任意地块，在该地块<color=#158bdb>周围3格</color>地块生成对应的<color=#ff6724>紫藤领域</color>，并为自身填充<color=#158bdb>[Effect4Para,1]</color>枚<color=#ff6724>礼弹</color>；\n从<color=#ff6724>紫藤领域</color>外进入<color=#ff6724>紫藤领域</color>的敌方单位，将无法离开该领域的范围，并获得<color=#ff6724>藤绞</color>状态；\n<color=#ff6724>紫藤领域</color>持续<color=#158bdb>2</color>回合，且场上只能同时存在<color=#158bdb>1</color>个该领域。{Buff_S0188_4}",
+      "desc_vi": "Chọn một ô bất kỳ, tạo <color=#ff6724>Tử Đằng Lĩnh Vực</color> trên các ô trong <color=#158bdb>3 ô xung quanh</color> ô đó, đồng thời nạp cho bản thân <color=#158bdb>[Effect4Para,1]</color> viên <color=#ff6724>Lễ Đạn</color>;\nĐơn vị địch từ ngoài <color=#ff6724>Tử Đằng Lĩnh Vực</color> tiến vào <color=#ff6724>Tử Đằng Lĩnh Vực</color> sẽ không thể rời khỏi phạm vi lĩnh vực này và nhận trạng thái <color=#ff6724>Đằng Giảo</color>;\n<color=#ff6724>Tử Đằng Lĩnh Vực</color> kéo dài <color=#158bdb>2</color> lượt, trên sân cùng lúc chỉ có thể tồn tại <color=#158bdb>1</color> lĩnh vực này.{Buff_S0188_4}",
+      "status": "TRANSLATED"
+    },
+    "S018803_1": {
+      "character_id": "S0188",
+      "group_id": "S018803",
+      "skill_name_cn": "文脉风雅",
+      "skill_name_vi": "Văn Mạch Phong Nhã",
+      "desc_cn": "进入战斗后，自身无法进行常规移动；\n自身行动期间，可移动至任意友方单位<color=#158bdb>周围1格</color>内的空地块，每轮次最多可移动<color=#158bdb>1</color>次；\n友方单位对<color=#ff6724>紫藤领域</color>内的敌方单体进行警戒攻击后，使<color=#ff6724>紫藤领域</color>内的敌方全体受到该次警戒攻击伤害<color=#158bdb>[Effect1Para,1]%</color>的<color=#ff6724>额外真实伤害</color>。{Buff_RealDamge_Lan_Special}",
+      "desc_vi": "Sau khi vào trận, bản thân không thể di chuyển thông thường;\nTrong lượt hành động của mình, bản thân có thể di chuyển đến ô trống trong <color=#158bdb>1 ô xung quanh</color> một đồng minh bất kỳ, mỗi vòng tối đa di chuyển <color=#158bdb>1</color> lần;\nSau khi đồng minh tấn công Cảnh Giới một đơn vị địch trong <color=#ff6724>Tử Đằng Lĩnh Vực</color>, toàn bộ địch trong <color=#ff6724>Tử Đằng Lĩnh Vực</color> chịu <color=#ff6724>Sát Thương Chuẩn Bổ Sung</color> bằng <color=#158bdb>[Effect1Para,1]%</color> sát thương của lần tấn công Cảnh Giới đó.{Buff_RealDamge_Lan_Special}",
+      "status": "TRANSLATED"
+    },
+    "S018803_2": {
+      "character_id": "S0188",
+      "group_id": "S018803",
+      "skill_name_cn": "文脉风雅",
+      "skill_name_vi": "Văn Mạch Phong Nhã",
+      "desc_cn": "进入战斗后，自身无法进行常规移动；\n自身行动期间，可移动至任意友方单位<color=#158bdb>周围1格</color>内的空地块，每轮次最多可移动<color=#158bdb>1</color>次；\n友方单位对<color=#ff6724>紫藤领域</color>内的敌方单体进行警戒攻击后，使<color=#ff6724>紫藤领域</color>内的敌方全体受到该次警戒攻击伤害<color=#158bdb>[Effect1Para,1]%</color>的<color=#ff6724>额外真实伤害</color>。{Buff_RealDamge_Lan_Special}",
+      "desc_vi": "Sau khi vào trận, bản thân không thể di chuyển thông thường;\nTrong lượt hành động của mình, bản thân có thể di chuyển đến ô trống trong <color=#158bdb>1 ô xung quanh</color> một đồng minh bất kỳ, mỗi vòng tối đa di chuyển <color=#158bdb>1</color> lần;\nSau khi đồng minh tấn công Cảnh Giới một đơn vị địch trong <color=#ff6724>Tử Đằng Lĩnh Vực</color>, toàn bộ địch trong <color=#ff6724>Tử Đằng Lĩnh Vực</color> chịu <color=#ff6724>Sát Thương Chuẩn Bổ Sung</color> bằng <color=#158bdb>[Effect1Para,1]%</color> sát thương của lần tấn công Cảnh Giới đó.{Buff_RealDamge_Lan_Special}",
+      "status": "TRANSLATED"
+    },
+    "S018803_3": {
+      "character_id": "S0188",
+      "group_id": "S018803",
+      "skill_name_cn": "文脉风雅",
+      "skill_name_vi": "Văn Mạch Phong Nhã",
+      "desc_cn": "进入战斗后，自身无法进行常规移动；\n自身行动期间，可移动至任意友方单位<color=#158bdb>周围1格</color>内的空地块，每轮次最多可移动<color=#158bdb>1</color>次；\n友方单位对<color=#ff6724>紫藤领域</color>内的敌方单体进行警戒攻击后，使<color=#ff6724>紫藤领域</color>内的敌方全体受到该次警戒攻击伤害<color=#158bdb>[Effect1Para,1]%</color>的<color=#ff6724>额外真实伤害</color>。{Buff_RealDamge_Lan_Special}",
+      "desc_vi": "Sau khi vào trận, bản thân không thể di chuyển thông thường;\nTrong lượt hành động của mình, bản thân có thể di chuyển đến ô trống trong <color=#158bdb>1 ô xung quanh</color> một đồng minh bất kỳ, mỗi vòng tối đa di chuyển <color=#158bdb>1</color> lần;\nSau khi đồng minh tấn công Cảnh Giới một đơn vị địch trong <color=#ff6724>Tử Đằng Lĩnh Vực</color>, toàn bộ địch trong <color=#ff6724>Tử Đằng Lĩnh Vực</color> chịu <color=#ff6724>Sát Thương Chuẩn Bổ Sung</color> bằng <color=#158bdb>[Effect1Para,1]%</color> sát thương của lần tấn công Cảnh Giới đó.{Buff_RealDamge_Lan_Special}",
+      "status": "TRANSLATED"
+    },
+    "S018804_1": {
+      "character_id": "S0188",
+      "group_id": "S018804",
+      "skill_name_cn": "园林妍华",
+      "skill_name_vi": "Viên Lâm Nghiên Hoa",
+      "desc_cn": "自身对友方单位进行警戒治疗时，若此次治疗量溢出，则该单位获得自身最大生命值<color=#158bdb>[Effect1Para,1]%</color>的构素护盾；\n自身对友方单位进行警戒治疗时，使其获得<color=#ff6724>飞花信</color>状态。{Buff_S0188_2}",
+      "desc_vi": "Khi bản thân Cảnh Giới Trị Liệu cho đồng minh, nếu lượng trị liệu lần này bị tràn, đồng minh đó nhận Hộ Thuẫn Cấu Tố bằng <color=#158bdb>[Effect1Para,1]%</color> Sinh Mệnh tối đa của chính họ;\nKhi bản thân Cảnh Giới Trị Liệu cho đồng minh, khiến đồng minh đó nhận trạng thái <color=#ff6724>Phi Hoa Tín</color>.{Buff_S0188_2}",
+      "status": "TRANSLATED"
+    },
+    "S018804_2": {
+      "character_id": "S0188",
+      "group_id": "S018804",
+      "skill_name_cn": "园林妍华",
+      "skill_name_vi": "Viên Lâm Nghiên Hoa",
+      "desc_cn": "自身对友方单位进行警戒治疗时，若此次治疗量溢出，则该单位获得自身最大生命值<color=#158bdb>[Effect1Para,1]%</color>的构素护盾；\n自身对友方单位进行警戒治疗时，使其获得<color=#ff6724>飞花信</color>状态。{Buff_S0188_2}",
+      "desc_vi": "Khi bản thân Cảnh Giới Trị Liệu cho đồng minh, nếu lượng trị liệu lần này bị tràn, đồng minh đó nhận Hộ Thuẫn Cấu Tố bằng <color=#158bdb>[Effect1Para,1]%</color> Sinh Mệnh tối đa của chính họ;\nKhi bản thân Cảnh Giới Trị Liệu cho đồng minh, khiến đồng minh đó nhận trạng thái <color=#ff6724>Phi Hoa Tín</color>.{Buff_S0188_2}",
+      "status": "TRANSLATED"
+    },
+    "S018804_3": {
+      "character_id": "S0188",
+      "group_id": "S018804",
+      "skill_name_cn": "园林妍华",
+      "skill_name_vi": "Viên Lâm Nghiên Hoa",
+      "desc_cn": "自身对友方单位进行警戒治疗时，若此次治疗量溢出，则该单位获得自身最大生命值<color=#158bdb>[Effect1Para,1]%</color>的构素护盾；\n自身对友方单位进行警戒治疗时，使其获得<color=#ff6724>飞花信</color>状态。{Buff_S0188_2}",
+      "desc_vi": "Khi bản thân Cảnh Giới Trị Liệu cho đồng minh, nếu lượng trị liệu lần này bị tràn, đồng minh đó nhận Hộ Thuẫn Cấu Tố bằng <color=#158bdb>[Effect1Para,1]%</color> Sinh Mệnh tối đa của chính họ;\nKhi bản thân Cảnh Giới Trị Liệu cho đồng minh, khiến đồng minh đó nhận trạng thái <color=#ff6724>Phi Hoa Tín</color>.{Buff_S0188_2}",
+      "status": "TRANSLATED"
+    },
+    "S018805_1": {
+      "character_id": "S0188",
+      "group_id": "S018805",
+      "skill_name_cn": "顺天应时",
+      "skill_name_vi": "Thuận Thiên Ứng Thời",
+      "desc_cn": "<color=#ff6724>紫藤领域</color>内的敌方单位受到警戒攻击前，获得<color=#ff6724>密缀</color>状态；\n<color=#ff6724>紫藤领域</color>内被击败的敌方单位累计达到<color=#158bdb>[Effect2Para,1]</color>个时，使文徵明手植藤的绝技冷却时间减少<color=#158bdb>1</color>回合，此效果每轮次最多可触发<color=#158bdb>1</color>次。{Buff_S0188_3}",
+      "desc_vi": "Đơn vị địch trong <color=#ff6724>Tử Đằng Lĩnh Vực</color> nhận trạng thái <color=#ff6724>Mật Chuế</color> trước khi chịu tấn công Cảnh Giới;\nKhi số đơn vị địch bị đánh bại trong <color=#ff6724>Tử Đằng Lĩnh Vực</color> tích lũy đủ <color=#158bdb>[Effect2Para,1]</color>, thời gian hồi Tuyệt Kỹ của Văn Trưng Minh Thủ Thực Đằng giảm <color=#158bdb>1</color> lượt, hiệu ứng này mỗi vòng tối đa kích hoạt <color=#158bdb>1</color> lần.{Buff_S0188_3}",
+      "status": "TRANSLATED"
+    },
+    "S018805_2": {
+      "character_id": "S0188",
+      "group_id": "S018805",
+      "skill_name_cn": "顺天应时",
+      "skill_name_vi": "Thuận Thiên Ứng Thời",
+      "desc_cn": "<color=#ff6724>紫藤领域</color>内的敌方单位受到警戒攻击前，获得<color=#ff6724>密缀</color>状态；\n<color=#ff6724>紫藤领域</color>内被击败的敌方单位累计达到<color=#158bdb>[Effect2Para,1]</color>个时，使文徵明手植藤的绝技冷却时间减少<color=#158bdb>1</color>回合，此效果每轮次最多可触发<color=#158bdb>1</color>次。{Buff_S0188_3}",
+      "desc_vi": "Đơn vị địch trong <color=#ff6724>Tử Đằng Lĩnh Vực</color> nhận trạng thái <color=#ff6724>Mật Chuế</color> trước khi chịu tấn công Cảnh Giới;\nKhi số đơn vị địch bị đánh bại trong <color=#ff6724>Tử Đằng Lĩnh Vực</color> tích lũy đủ <color=#158bdb>[Effect2Para,1]</color>, thời gian hồi Tuyệt Kỹ của Văn Trưng Minh Thủ Thực Đằng giảm <color=#158bdb>1</color> lượt, hiệu ứng này mỗi vòng tối đa kích hoạt <color=#158bdb>1</color> lần.{Buff_S0188_3}",
+      "status": "TRANSLATED"
+    },
+    "S018805_3": {
+      "character_id": "S0188",
+      "group_id": "S018805",
+      "skill_name_cn": "顺天应时",
+      "skill_name_vi": "Thuận Thiên Ứng Thời",
+      "desc_cn": "<color=#ff6724>紫藤领域</color>内的敌方单位受到警戒攻击前，获得<color=#ff6724>密缀</color>状态；\n<color=#ff6724>紫藤领域</color>内被击败的敌方单位累计达到<color=#158bdb>[Effect2Para,1]</color>个时，使文徵明手植藤的绝技冷却时间减少<color=#158bdb>1</color>回合，此效果每轮次最多可触发<color=#158bdb>1</color>次。{Buff_S0188_3}",
+      "desc_vi": "Đơn vị địch trong <color=#ff6724>Tử Đằng Lĩnh Vực</color> nhận trạng thái <color=#ff6724>Mật Chuế</color> trước khi chịu tấn công Cảnh Giới;\nKhi số đơn vị địch bị đánh bại trong <color=#ff6724>Tử Đằng Lĩnh Vực</color> tích lũy đủ <color=#158bdb>[Effect2Para,1]</color>, thời gian hồi Tuyệt Kỹ của Văn Trưng Minh Thủ Thực Đằng giảm <color=#158bdb>1</color> lượt, hiệu ứng này mỗi vòng tối đa kích hoạt <color=#158bdb>1</color> lần.{Buff_S0188_3}",
+      "status": "TRANSLATED"
+    },
+    "S018805ex_1": {
+      "character_id": "S0188",
+      "group_id": "S018805ex",
+      "skill_name_cn": "顺天应时-超群",
+      "skill_name_vi": "Thuận Thiên Ứng Thời - Siêu Quần",
+      "desc_cn": "<color=#ff6724>紫藤领域</color>内的敌方单位受到警戒攻击前，获得<color=#ff6724>密缀</color>状态；\n友方单位对<color=#ff6724>紫藤领域</color>内的敌方单位进行警戒攻击后，该单位填充<color=#158bdb>4</color>枚<color=#ff6724>礼弹</color>，此效果每名友方单位每轮次最多可触发<color=#158bdb>1</color>次；\n使用绝技后，自身获得再行动<color=#158bdb>1</color>次，此效果每轮次最多可触发<color=#158bdb>1</color>次；\n累计进行<color=#158bdb>3</color>次治疗时，自身绝技和职业技能的冷却时间减少<color=#158bdb>1</color>回合，此效果每轮次最多可触发<color=#158bdb>1</color>次；\n<color=#ff6724>紫藤领域</color>内被击败的敌方单位累计达到<color=#158bdb>[Effect2Para,1]</color>个时，使文徵明手植藤的绝技冷却时间减少<color=#158bdb>1</color>回合，此效果每轮次最多可触发<color=#158bdb>1</color>次；\n场上敌方单位数量小于<color=#158bdb>[Effect5Para,1]</color>个时，攻击力最高的友方战略职业器者警戒范围增加<color=#158bdb>2</color>格。{Buff_S0188_3}",
+      "desc_vi": "Đơn vị địch trong <color=#ff6724>Tử Đằng Lĩnh Vực</color> nhận trạng thái <color=#ff6724>Mật Chuế</color> trước khi chịu tấn công Cảnh Giới;\nSau khi đồng minh tấn công Cảnh Giới đơn vị địch trong <color=#ff6724>Tử Đằng Lĩnh Vực</color>, đồng minh đó nạp <color=#158bdb>4</color> viên <color=#ff6724>Lễ Đạn</color>, hiệu ứng này mỗi đồng minh mỗi vòng tối đa kích hoạt <color=#158bdb>1</color> lần;\nSau khi dùng Tuyệt Kỹ, bản thân nhận <color=#158bdb>1</color> lần tái hành động, hiệu ứng này mỗi vòng tối đa kích hoạt <color=#158bdb>1</color> lần;\nKhi tích lũy thực hiện <color=#158bdb>3</color> lần trị liệu, thời gian hồi Tuyệt Kỹ và Kỹ Năng Nghề của bản thân giảm <color=#158bdb>1</color> lượt, hiệu ứng này mỗi vòng tối đa kích hoạt <color=#158bdb>1</color> lần;\nKhi số đơn vị địch bị đánh bại trong <color=#ff6724>Tử Đằng Lĩnh Vực</color> tích lũy đủ <color=#158bdb>[Effect2Para,1]</color>, thời gian hồi Tuyệt Kỹ của Văn Trưng Minh Thủ Thực Đằng giảm <color=#158bdb>1</color> lượt, hiệu ứng này mỗi vòng tối đa kích hoạt <color=#158bdb>1</color> lần;\nKhi số đơn vị địch trên sân ít hơn <color=#158bdb>[Effect5Para,1]</color>, Khí Giả nghề Chiến Lược phe ta có Tấn Công cao nhất tăng phạm vi Cảnh Giới thêm <color=#158bdb>2</color> ô.{Buff_S0188_3}",
+      "status": "TRANSLATED"
+    },
+    "S018805ex_2": {
+      "character_id": "S0188",
+      "group_id": "S018805ex",
+      "skill_name_cn": "顺天应时-超群",
+      "skill_name_vi": "Thuận Thiên Ứng Thời - Siêu Quần",
+      "desc_cn": "<color=#ff6724>紫藤领域</color>内的敌方单位受到警戒攻击前，获得<color=#ff6724>密缀</color>状态；\n友方单位对<color=#ff6724>紫藤领域</color>内的敌方单位进行警戒攻击后，该单位填充<color=#158bdb>4</color>枚<color=#ff6724>礼弹</color>，此效果每名友方单位每轮次最多可触发<color=#158bdb>1</color>次；\n使用绝技后，自身获得再行动<color=#158bdb>1</color>次，此效果每轮次最多可触发<color=#158bdb>1</color>次；\n累计进行<color=#158bdb>3</color>次治疗时，自身绝技和职业技能的冷却时间减少<color=#158bdb>1</color>回合，此效果每轮次最多可触发<color=#158bdb>1</color>次；\n<color=#ff6724>紫藤领域</color>内被击败的敌方单位累计达到<color=#158bdb>[Effect2Para,1]</color>个时，使文徵明手植藤的绝技冷却时间减少<color=#158bdb>1</color>回合，此效果每轮次最多可触发<color=#158bdb>1</color>次；\n场上敌方单位数量小于<color=#158bdb>[Effect5Para,1]</color>个时，攻击力最高的友方战略职业器者警戒范围增加<color=#158bdb>2</color>格。{Buff_S0188_3}",
+      "desc_vi": "Đơn vị địch trong <color=#ff6724>Tử Đằng Lĩnh Vực</color> nhận trạng thái <color=#ff6724>Mật Chuế</color> trước khi chịu tấn công Cảnh Giới;\nSau khi đồng minh tấn công Cảnh Giới đơn vị địch trong <color=#ff6724>Tử Đằng Lĩnh Vực</color>, đồng minh đó nạp <color=#158bdb>4</color> viên <color=#ff6724>Lễ Đạn</color>, hiệu ứng này mỗi đồng minh mỗi vòng tối đa kích hoạt <color=#158bdb>1</color> lần;\nSau khi dùng Tuyệt Kỹ, bản thân nhận <color=#158bdb>1</color> lần tái hành động, hiệu ứng này mỗi vòng tối đa kích hoạt <color=#158bdb>1</color> lần;\nKhi tích lũy thực hiện <color=#158bdb>3</color> lần trị liệu, thời gian hồi Tuyệt Kỹ và Kỹ Năng Nghề của bản thân giảm <color=#158bdb>1</color> lượt, hiệu ứng này mỗi vòng tối đa kích hoạt <color=#158bdb>1</color> lần;\nKhi số đơn vị địch bị đánh bại trong <color=#ff6724>Tử Đằng Lĩnh Vực</color> tích lũy đủ <color=#158bdb>[Effect2Para,1]</color>, thời gian hồi Tuyệt Kỹ của Văn Trưng Minh Thủ Thực Đằng giảm <color=#158bdb>1</color> lượt, hiệu ứng này mỗi vòng tối đa kích hoạt <color=#158bdb>1</color> lần;\nKhi số đơn vị địch trên sân ít hơn <color=#158bdb>[Effect5Para,1]</color>, Khí Giả nghề Chiến Lược phe ta có Tấn Công cao nhất tăng phạm vi Cảnh Giới thêm <color=#158bdb>2</color> ô.{Buff_S0188_3}",
+      "status": "TRANSLATED"
+    },
+    "S018805ex_3": {
+      "character_id": "S0188",
+      "group_id": "S018805ex",
+      "skill_name_cn": "顺天应时-超群",
+      "skill_name_vi": "Thuận Thiên Ứng Thời - Siêu Quần",
+      "desc_cn": "<color=#ff6724>紫藤领域</color>内的敌方单位受到警戒攻击前，获得<color=#ff6724>密缀</color>状态；\n友方单位对<color=#ff6724>紫藤领域</color>内的敌方单位进行警戒攻击后，该单位填充<color=#158bdb>4</color>枚<color=#ff6724>礼弹</color>，此效果每名友方单位每轮次最多可触发<color=#158bdb>1</color>次；\n使用绝技后，自身获得再行动<color=#158bdb>1</color>次，此效果每轮次最多可触发<color=#158bdb>1</color>次；\n累计进行<color=#158bdb>3</color>次治疗时，自身绝技和职业技能的冷却时间减少<color=#158bdb>1</color>回合，此效果每轮次最多可触发<color=#158bdb>1</color>次；\n<color=#ff6724>紫藤领域</color>内被击败的敌方单位累计达到<color=#158bdb>[Effect2Para,1]</color>个时，使文徵明手植藤的绝技冷却时间减少<color=#158bdb>1</color>回合，此效果每轮次最多可触发<color=#158bdb>1</color>次；\n场上敌方单位数量小于<color=#158bdb>[Effect5Para,1]</color>个时，攻击力最高的友方战略职业器者警戒范围增加<color=#158bdb>2</color>格。{Buff_S0188_3}",
+      "desc_vi": "Đơn vị địch trong <color=#ff6724>Tử Đằng Lĩnh Vực</color> nhận trạng thái <color=#ff6724>Mật Chuế</color> trước khi chịu tấn công Cảnh Giới;\nSau khi đồng minh tấn công Cảnh Giới đơn vị địch trong <color=#ff6724>Tử Đằng Lĩnh Vực</color>, đồng minh đó nạp <color=#158bdb>4</color> viên <color=#ff6724>Lễ Đạn</color>, hiệu ứng này mỗi đồng minh mỗi vòng tối đa kích hoạt <color=#158bdb>1</color> lần;\nSau khi dùng Tuyệt Kỹ, bản thân nhận <color=#158bdb>1</color> lần tái hành động, hiệu ứng này mỗi vòng tối đa kích hoạt <color=#158bdb>1</color> lần;\nKhi tích lũy thực hiện <color=#158bdb>3</color> lần trị liệu, thời gian hồi Tuyệt Kỹ và Kỹ Năng Nghề của bản thân giảm <color=#158bdb>1</color> lượt, hiệu ứng này mỗi vòng tối đa kích hoạt <color=#158bdb>1</color> lần;\nKhi số đơn vị địch bị đánh bại trong <color=#ff6724>Tử Đằng Lĩnh Vực</color> tích lũy đủ <color=#158bdb>[Effect2Para,1]</color>, thời gian hồi Tuyệt Kỹ của Văn Trưng Minh Thủ Thực Đằng giảm <color=#158bdb>1</color> lượt, hiệu ứng này mỗi vòng tối đa kích hoạt <color=#158bdb>1</color> lần;\nKhi số đơn vị địch trên sân ít hơn <color=#158bdb>[Effect5Para,1]</color>, Khí Giả nghề Chiến Lược phe ta có Tấn Công cao nhất tăng phạm vi Cảnh Giới thêm <color=#158bdb>2</color> ô.{Buff_S0188_3}",
+      "status": "TRANSLATED"
+    },
+    "S018811_1": {
+      "character_id": "S0188",
+      "group_id": "S018811",
+      "skill_name_cn": "拙者为政",
+      "skill_name_vi": "Chuyết Giả Vi Chính",
+      "desc_cn": "使用后为自身填充<color=#158bdb>[Effect2Para,1]</color>枚<color=#ff6724>礼弹</color>并进入警戒状态：以自身<color=#158bdb>周围3格</color>为警戒范围，对进入该范围的任意友方单位进行警戒治疗，回复攻击力<color=#158bdb>[Effect1Para,3]</color>的生命值。{Buff_lidan}",
+      "desc_vi": "Sau khi dùng, nạp cho bản thân <color=#158bdb>[Effect2Para,1]</color> viên <color=#ff6724>Lễ Đạn</color> và vào trạng thái Cảnh Giới: lấy <color=#158bdb>3 ô xung quanh</color> bản thân làm phạm vi Cảnh Giới, Cảnh Giới Trị Liệu cho bất kỳ đồng minh nào tiến vào phạm vi này, hồi Sinh Mệnh bằng <color=#158bdb>[Effect1Para,3]</color> Tấn Công.{Buff_lidan}",
+      "status": "TRANSLATED"
+    },
+    "W014501_1": {
+      "character_id": "W0145",
+      "group_id": "W014501",
+      "skill_name_cn": "出巡",
+      "skill_name_vi": "Xuất Tuần",
+      "desc_cn": "对选定的敌方单体造成自身攻击力<color=#158bdb>[Effect1Para,1]%</color>的构素伤害。",
+      "desc_vi": "Gây Sát thương Cấu Tố bằng <color=#158bdb>[Effect1Para,1]%</color> Tấn Công của bản thân lên một đơn vị địch được chọn.",
+      "status": "TRANSLATED"
+    },
+    "W014501_2": {
+      "character_id": "W0145",
+      "group_id": "W014501",
+      "skill_name_cn": "出巡",
+      "skill_name_vi": "Xuất Tuần",
+      "desc_cn": "对选定的敌方单体造成自身攻击力<color=#158bdb>[Effect1Para,1]%</color>的构素伤害。",
+      "desc_vi": "Gây Sát thương Cấu Tố bằng <color=#158bdb>[Effect1Para,1]%</color> Tấn Công của bản thân lên một đơn vị địch được chọn.",
+      "status": "TRANSLATED"
+    },
+    "W014501_3": {
+      "character_id": "W0145",
+      "group_id": "W014501",
+      "skill_name_cn": "出巡",
+      "skill_name_vi": "Xuất Tuần",
+      "desc_cn": "对选定的敌方单体造成自身攻击力<color=#158bdb>[Effect1Para,1]%</color>的构素伤害。",
+      "desc_vi": "Gây Sát thương Cấu Tố bằng <color=#158bdb>[Effect1Para,1]%</color> Tấn Công của bản thân lên một đơn vị địch được chọn.",
+      "status": "TRANSLATED"
+    },
+    "W014501_4": {
+      "character_id": "W0145",
+      "group_id": "W014501",
+      "skill_name_cn": "出巡",
+      "skill_name_vi": "Xuất Tuần",
+      "desc_cn": "对选定的敌方单体造成自身攻击力<color=#158bdb>[Effect1Para,1]%</color>的构素伤害。",
+      "desc_vi": "Gây Sát thương Cấu Tố bằng <color=#158bdb>[Effect1Para,1]%</color> Tấn Công của bản thân lên một đơn vị địch được chọn.",
+      "status": "TRANSLATED"
+    },
+    "W014501_5": {
+      "character_id": "W0145",
+      "group_id": "W014501",
+      "skill_name_cn": "出巡",
+      "skill_name_vi": "Xuất Tuần",
+      "desc_cn": "对选定的敌方单体造成自身攻击力<color=#158bdb>[Effect1Para,1]%</color>的构素伤害。",
+      "desc_vi": "Gây Sát thương Cấu Tố bằng <color=#158bdb>[Effect1Para,1]%</color> Tấn Công của bản thân lên một đơn vị địch được chọn.",
+      "status": "TRANSLATED"
+    },
+    "W014502_1": {
+      "character_id": "W0145",
+      "group_id": "W014502",
+      "skill_name_cn": "望族威仪",
+      "skill_name_vi": "Vọng Tộc Uy Nghi",
+      "desc_cn": "选定任意地块，使该地块<color=#158bdb>周围5格</color>内的最多<color=#158bdb>[Effect1Para,1]</color>个敌方单位，随机传送至该地块<color=#158bdb>周围1圈</color>的范围内。",
+      "desc_vi": "Chọn một ô bất kỳ, dịch chuyển ngẫu nhiên tối đa <color=#158bdb>[Effect1Para,1]</color> đơn vị địch trong <color=#158bdb>5 ô xung quanh</color> ô đó đến phạm vi <color=#158bdb>1 vòng xung quanh</color> ô đó.",
+      "status": "TRANSLATED"
+    },
+    "W014502_2": {
+      "character_id": "W0145",
+      "group_id": "W014502",
+      "skill_name_cn": "望族威仪",
+      "skill_name_vi": "Vọng Tộc Uy Nghi",
+      "desc_cn": "选定任意地块，使该地块<color=#158bdb>周围5格</color>内的最多<color=#158bdb>[Effect1Para,1]</color>个敌方单位，随机传送至该地块<color=#158bdb>周围1圈</color>的范围内。",
+      "desc_vi": "Chọn một ô bất kỳ, dịch chuyển ngẫu nhiên tối đa <color=#158bdb>[Effect1Para,1]</color> đơn vị địch trong <color=#158bdb>5 ô xung quanh</color> ô đó đến phạm vi <color=#158bdb>1 vòng xung quanh</color> ô đó.",
+      "status": "TRANSLATED"
+    },
+    "W014502_3": {
+      "character_id": "W0145",
+      "group_id": "W014502",
+      "skill_name_cn": "望族威仪",
+      "skill_name_vi": "Vọng Tộc Uy Nghi",
+      "desc_cn": "选定任意地块，使该地块<color=#158bdb>周围5格</color>内的最多<color=#158bdb>[Effect1Para,1]</color>个敌方单位，随机传送至该地块<color=#158bdb>周围1圈</color>的范围内。",
+      "desc_vi": "Chọn một ô bất kỳ, dịch chuyển ngẫu nhiên tối đa <color=#158bdb>[Effect1Para,1]</color> đơn vị địch trong <color=#158bdb>5 ô xung quanh</color> ô đó đến phạm vi <color=#158bdb>1 vòng xung quanh</color> ô đó.",
+      "status": "TRANSLATED"
+    },
+    "W014503_1": {
+      "character_id": "W0145",
+      "group_id": "W014503",
+      "skill_name_cn": "都卢寻橦",
+      "skill_name_vi": "Đô Lư Tầm Tràng",
+      "desc_cn": "敌方任意单位进行传送时，获得<color=#ff6724>同命</color>状态；\n宋氏出行图使用绝技后，该轮次内后续任意单位回合结束时，若处于<color=#ff6724>同命</color>状态的敌方单位数量不少于<color=#158bdb>[Effect3Para,1]</color>个，则使宋氏出行图获得额外行动<color=#158bdb>1</color>次，此效果每轮次最多可触发<color=#158bdb>1</color>次。{Buff_Chain}",
+      "desc_vi": "Khi bất kỳ đơn vị địch nào bị dịch chuyển, đơn vị đó nhận trạng thái <color=#ff6724>Đồng Mệnh</color>;\nSau khi Tống Thị Xuất Hành Đồ dùng Tuyệt Kỹ, trong phần còn lại của vòng đó, khi lượt của bất kỳ đơn vị nào kết thúc, nếu có từ <color=#158bdb>[Effect3Para,1]</color> đơn vị địch trở lên đang ở trạng thái <color=#ff6724>Đồng Mệnh</color>, Tống Thị Xuất Hành Đồ nhận thêm <color=#158bdb>1</color> lần hành động, hiệu ứng này mỗi vòng tối đa kích hoạt <color=#158bdb>1</color> lần.{Buff_Chain}",
+      "status": "TRANSLATED"
+    },
+    "W014503_2": {
+      "character_id": "W0145",
+      "group_id": "W014503",
+      "skill_name_cn": "都卢寻橦",
+      "skill_name_vi": "Đô Lư Tầm Tràng",
+      "desc_cn": "敌方任意单位进行传送时，获得<color=#ff6724>同命</color>状态；\n宋氏出行图使用绝技后，该轮次内后续任意单位回合结束时，若处于<color=#ff6724>同命</color>状态的敌方单位数量不少于<color=#158bdb>[Effect3Para,1]</color>个，则使宋氏出行图获得额外行动<color=#158bdb>1</color>次，此效果每轮次最多可触发<color=#158bdb>1</color>次。{Buff_Chain}",
+      "desc_vi": "Khi bất kỳ đơn vị địch nào bị dịch chuyển, đơn vị đó nhận trạng thái <color=#ff6724>Đồng Mệnh</color>;\nSau khi Tống Thị Xuất Hành Đồ dùng Tuyệt Kỹ, trong phần còn lại của vòng đó, khi lượt của bất kỳ đơn vị nào kết thúc, nếu có từ <color=#158bdb>[Effect3Para,1]</color> đơn vị địch trở lên đang ở trạng thái <color=#ff6724>Đồng Mệnh</color>, Tống Thị Xuất Hành Đồ nhận thêm <color=#158bdb>1</color> lần hành động, hiệu ứng này mỗi vòng tối đa kích hoạt <color=#158bdb>1</color> lần.{Buff_Chain}",
+      "status": "TRANSLATED"
+    },
+    "W014503_3": {
+      "character_id": "W0145",
+      "group_id": "W014503",
+      "skill_name_cn": "都卢寻橦",
+      "skill_name_vi": "Đô Lư Tầm Tràng",
+      "desc_cn": "敌方任意单位进行传送时，获得<color=#ff6724>同命</color>状态；\n宋氏出行图使用绝技后，该轮次内后续任意单位回合结束时，若处于<color=#ff6724>同命</color>状态的敌方单位数量不少于<color=#158bdb>[Effect3Para,1]</color>个，则使宋氏出行图获得额外行动<color=#158bdb>1</color>次，此效果每轮次最多可触发<color=#158bdb>1</color>次。{Buff_Chain}",
+      "desc_vi": "Khi bất kỳ đơn vị địch nào bị dịch chuyển, đơn vị đó nhận trạng thái <color=#ff6724>Đồng Mệnh</color>;\nSau khi Tống Thị Xuất Hành Đồ dùng Tuyệt Kỹ, trong phần còn lại của vòng đó, khi lượt của bất kỳ đơn vị nào kết thúc, nếu có từ <color=#158bdb>[Effect3Para,1]</color> đơn vị địch trở lên đang ở trạng thái <color=#ff6724>Đồng Mệnh</color>, Tống Thị Xuất Hành Đồ nhận thêm <color=#158bdb>1</color> lần hành động, hiệu ứng này mỗi vòng tối đa kích hoạt <color=#158bdb>1</color> lần.{Buff_Chain}",
+      "status": "TRANSLATED"
+    },
+    "W014504_1": {
+      "character_id": "W0145",
+      "group_id": "W014504",
+      "skill_name_cn": "河西长平",
+      "skill_name_vi": "Hà Tây Trường Bình",
+      "desc_cn": "进入战斗后，自身获得<color=#158bdb>2</color>点能量；\n自身对处于<color=#ff6724>禁火</color>状态的敌方单位造成常击伤害时，对该单位造成自身攻击力<color=#158bdb>[Effect3Para,1]%</color>的<color=#ff6724>额外构素伤害</color>，该伤害可暴击；\n处于<color=#ff6724>禁火</color>状态的敌方单位被击败后，宋氏出行图获得<color=#158bdb>[Effect2Para,1]</color>点能量。{Buff_W0145_1}",
+      "desc_vi": "Sau khi vào trận, bản thân nhận <color=#158bdb>2</color> điểm Năng Lượng;\nKhi bản thân gây sát thương Đánh thường lên đơn vị địch đang ở trạng thái <color=#ff6724>Cấm Hỏa</color>, gây <color=#ff6724>Sát Thương Cấu Tố Bổ Sung</color> bằng <color=#158bdb>[Effect3Para,1]%</color> Tấn Công của bản thân lên đơn vị đó, sát thương này có thể Bạo Kích;\nSau khi đơn vị địch đang ở trạng thái <color=#ff6724>Cấm Hỏa</color> bị đánh bại, Tống Thị Xuất Hành Đồ nhận <color=#158bdb>[Effect2Para,1]</color> điểm Năng Lượng.{Buff_W0145_1}",
+      "status": "TRANSLATED"
+    },
+    "W014504_2": {
+      "character_id": "W0145",
+      "group_id": "W014504",
+      "skill_name_cn": "河西长平",
+      "skill_name_vi": "Hà Tây Trường Bình",
+      "desc_cn": "进入战斗后，自身获得<color=#158bdb>2</color>点能量；\n自身对处于<color=#ff6724>禁火</color>状态的敌方单位造成常击伤害时，对该单位造成自身攻击力<color=#158bdb>[Effect3Para,1]%</color>的<color=#ff6724>额外构素伤害</color>，该伤害可暴击；\n处于<color=#ff6724>禁火</color>状态的敌方单位被击败后，宋氏出行图获得<color=#158bdb>[Effect2Para,1]</color>点能量。{Buff_W0145_1}",
+      "desc_vi": "Sau khi vào trận, bản thân nhận <color=#158bdb>2</color> điểm Năng Lượng;\nKhi bản thân gây sát thương Đánh thường lên đơn vị địch đang ở trạng thái <color=#ff6724>Cấm Hỏa</color>, gây <color=#ff6724>Sát Thương Cấu Tố Bổ Sung</color> bằng <color=#158bdb>[Effect3Para,1]%</color> Tấn Công của bản thân lên đơn vị đó, sát thương này có thể Bạo Kích;\nSau khi đơn vị địch đang ở trạng thái <color=#ff6724>Cấm Hỏa</color> bị đánh bại, Tống Thị Xuất Hành Đồ nhận <color=#158bdb>[Effect2Para,1]</color> điểm Năng Lượng.{Buff_W0145_1}",
+      "status": "TRANSLATED"
+    },
+    "W014504_3": {
+      "character_id": "W0145",
+      "group_id": "W014504",
+      "skill_name_cn": "河西长平",
+      "skill_name_vi": "Hà Tây Trường Bình",
+      "desc_cn": "进入战斗后，自身获得<color=#158bdb>2</color>点能量；\n自身对处于<color=#ff6724>禁火</color>状态的敌方单位造成常击伤害时，对该单位造成自身攻击力<color=#158bdb>[Effect3Para,1]%</color>的<color=#ff6724>额外构素伤害</color>，该伤害可暴击；\n处于<color=#ff6724>禁火</color>状态的敌方单位被击败后，宋氏出行图获得<color=#158bdb>[Effect2Para,1]</color>点能量。{Buff_W0145_1}",
+      "desc_vi": "Sau khi vào trận, bản thân nhận <color=#158bdb>2</color> điểm Năng Lượng;\nKhi bản thân gây sát thương Đánh thường lên đơn vị địch đang ở trạng thái <color=#ff6724>Cấm Hỏa</color>, gây <color=#ff6724>Sát Thương Cấu Tố Bổ Sung</color> bằng <color=#158bdb>[Effect3Para,1]%</color> Tấn Công của bản thân lên đơn vị đó, sát thương này có thể Bạo Kích;\nSau khi đơn vị địch đang ở trạng thái <color=#ff6724>Cấm Hỏa</color> bị đánh bại, Tống Thị Xuất Hành Đồ nhận <color=#158bdb>[Effect2Para,1]</color> điểm Năng Lượng.{Buff_W0145_1}",
+      "status": "TRANSLATED"
+    },
+    "W014504ex_1": {
+      "character_id": "W0145",
+      "group_id": "W014504ex",
+      "skill_name_cn": "河西长平-超群",
+      "skill_name_vi": "Hà Tây Trường Bình - Siêu Quần",
+      "desc_cn": "进入战斗后，自身获得<color=#158bdb>2</color>点能量；\n自身对处于<color=#ff6724>禁火</color>状态的敌方单位造成常击伤害时，对该单位及其<color=#158bdb>周围1圈</color>的敌方全体造成自身攻击力<color=#158bdb>[Effect3Para,1]%</color>的<color=#ff6724>额外构素伤害</color>，该伤害可暴击；\n处于<color=#ff6724>禁火</color>状态的敌方单位被击败后，使距离宋氏出行图最近的处于<color=#ff6724>同命</color>状态的敌方单体获得<color=#ff6724>禁火</color>状态，并使宋氏出行图获得<color=#158bdb>[Effect2Para,1]</color>点能量。{Buff_W0145_1}",
+      "desc_vi": "Sau khi vào trận, bản thân nhận <color=#158bdb>2</color> điểm Năng Lượng;\nKhi bản thân gây sát thương Đánh thường lên đơn vị địch đang ở trạng thái <color=#ff6724>Cấm Hỏa</color>, gây <color=#ff6724>Sát Thương Cấu Tố Bổ Sung</color> bằng <color=#158bdb>[Effect3Para,1]%</color> Tấn Công của bản thân lên đơn vị đó và toàn bộ địch trong <color=#158bdb>1 vòng xung quanh</color> nó, sát thương này có thể Bạo Kích;\nSau khi đơn vị địch đang ở trạng thái <color=#ff6724>Cấm Hỏa</color> bị đánh bại, khiến một đơn vị địch gần Tống Thị Xuất Hành Đồ nhất đang ở trạng thái <color=#ff6724>Đồng Mệnh</color> nhận trạng thái <color=#ff6724>Cấm Hỏa</color>, đồng thời Tống Thị Xuất Hành Đồ nhận <color=#158bdb>[Effect2Para,1]</color> điểm Năng Lượng.{Buff_W0145_1}",
+      "status": "TRANSLATED"
+    },
+    "W014504ex_2": {
+      "character_id": "W0145",
+      "group_id": "W014504ex",
+      "skill_name_cn": "河西长平-超群",
+      "skill_name_vi": "Hà Tây Trường Bình - Siêu Quần",
+      "desc_cn": "进入战斗后，自身获得<color=#158bdb>2</color>点能量；\n自身对处于<color=#ff6724>禁火</color>状态的敌方单位造成常击伤害时，对该单位及其<color=#158bdb>周围1圈</color>的敌方全体造成自身攻击力<color=#158bdb>[Effect3Para,1]%</color>的<color=#ff6724>额外构素伤害</color>，该伤害可暴击；\n处于<color=#ff6724>禁火</color>状态的敌方单位被击败后，使距离宋氏出行图最近的处于<color=#ff6724>同命</color>状态的敌方单体获得<color=#ff6724>禁火</color>状态，并使宋氏出行图获得<color=#158bdb>[Effect2Para,1]</color>点能量。{Buff_W0145_1}",
+      "desc_vi": "Sau khi vào trận, bản thân nhận <color=#158bdb>2</color> điểm Năng Lượng;\nKhi bản thân gây sát thương Đánh thường lên đơn vị địch đang ở trạng thái <color=#ff6724>Cấm Hỏa</color>, gây <color=#ff6724>Sát Thương Cấu Tố Bổ Sung</color> bằng <color=#158bdb>[Effect3Para,1]%</color> Tấn Công của bản thân lên đơn vị đó và toàn bộ địch trong <color=#158bdb>1 vòng xung quanh</color> nó, sát thương này có thể Bạo Kích;\nSau khi đơn vị địch đang ở trạng thái <color=#ff6724>Cấm Hỏa</color> bị đánh bại, khiến một đơn vị địch gần Tống Thị Xuất Hành Đồ nhất đang ở trạng thái <color=#ff6724>Đồng Mệnh</color> nhận trạng thái <color=#ff6724>Cấm Hỏa</color>, đồng thời Tống Thị Xuất Hành Đồ nhận <color=#158bdb>[Effect2Para,1]</color> điểm Năng Lượng.{Buff_W0145_1}",
+      "status": "TRANSLATED"
+    },
+    "W014504ex_3": {
+      "character_id": "W0145",
+      "group_id": "W014504ex",
+      "skill_name_cn": "河西长平-超群",
+      "skill_name_vi": "Hà Tây Trường Bình - Siêu Quần",
+      "desc_cn": "进入战斗后，自身获得<color=#158bdb>2</color>点能量；\n自身对处于<color=#ff6724>禁火</color>状态的敌方单位造成常击伤害时，对该单位及其<color=#158bdb>周围1圈</color>的敌方全体造成自身攻击力<color=#158bdb>[Effect3Para,1]%</color>的<color=#ff6724>额外构素伤害</color>，该伤害可暴击；\n处于<color=#ff6724>禁火</color>状态的敌方单位被击败后，使距离宋氏出行图最近的处于<color=#ff6724>同命</color>状态的敌方单体获得<color=#ff6724>禁火</color>状态，并使宋氏出行图获得<color=#158bdb>[Effect2Para,1]</color>点能量。{Buff_W0145_1}",
+      "desc_vi": "Sau khi vào trận, bản thân nhận <color=#158bdb>2</color> điểm Năng Lượng;\nKhi bản thân gây sát thương Đánh thường lên đơn vị địch đang ở trạng thái <color=#ff6724>Cấm Hỏa</color>, gây <color=#ff6724>Sát Thương Cấu Tố Bổ Sung</color> bằng <color=#158bdb>[Effect3Para,1]%</color> Tấn Công của bản thân lên đơn vị đó và toàn bộ địch trong <color=#158bdb>1 vòng xung quanh</color> nó, sát thương này có thể Bạo Kích;\nSau khi đơn vị địch đang ở trạng thái <color=#ff6724>Cấm Hỏa</color> bị đánh bại, khiến một đơn vị địch gần Tống Thị Xuất Hành Đồ nhất đang ở trạng thái <color=#ff6724>Đồng Mệnh</color> nhận trạng thái <color=#ff6724>Cấm Hỏa</color>, đồng thời Tống Thị Xuất Hành Đồ nhận <color=#158bdb>[Effect2Para,1]</color> điểm Năng Lượng.{Buff_W0145_1}",
+      "status": "TRANSLATED"
+    },
+    "W014505_1": {
+      "character_id": "W0145",
+      "group_id": "W014505",
+      "skill_name_cn": "端方得体",
+      "skill_name_vi": "Đoan Phương Đắc Thể",
+      "desc_cn": "每当任意敌方单位获得<color=#ff6724>同命</color>状态时，自身获得<color=#158bdb>1</color>层<color=#ff6724>雅正</color>状态。{Buff_W0145_8_1}",
+      "desc_vi": "Mỗi khi bất kỳ đơn vị địch nào nhận trạng thái <color=#ff6724>Đồng Mệnh</color>, bản thân nhận <color=#158bdb>1</color> tầng <color=#ff6724>Nhã Chính</color>.{Buff_W0145_8_1}",
+      "status": "TRANSLATED"
+    },
+    "W014505_2": {
+      "character_id": "W0145",
+      "group_id": "W014505",
+      "skill_name_cn": "端方得体",
+      "skill_name_vi": "Đoan Phương Đắc Thể",
+      "desc_cn": "每当任意敌方单位获得<color=#ff6724>同命</color>状态时，自身获得<color=#158bdb>1</color>层<color=#ff6724>雅正</color>状态。{Buff_W0145_8_1}",
+      "desc_vi": "Mỗi khi bất kỳ đơn vị địch nào nhận trạng thái <color=#ff6724>Đồng Mệnh</color>, bản thân nhận <color=#158bdb>1</color> tầng <color=#ff6724>Nhã Chính</color>.{Buff_W0145_8_1}",
+      "status": "TRANSLATED"
+    },
+    "W014505_3": {
+      "character_id": "W0145",
+      "group_id": "W014505",
+      "skill_name_cn": "端方得体",
+      "skill_name_vi": "Đoan Phương Đắc Thể",
+      "desc_cn": "每当任意敌方单位获得<color=#ff6724>同命</color>状态时，自身获得<color=#158bdb>1</color>层<color=#ff6724>雅正</color>状态。{Buff_W0145_8_1}",
+      "desc_vi": "Mỗi khi bất kỳ đơn vị địch nào nhận trạng thái <color=#ff6724>Đồng Mệnh</color>, bản thân nhận <color=#158bdb>1</color> tầng <color=#ff6724>Nhã Chính</color>.{Buff_W0145_8_1}",
+      "status": "TRANSLATED"
+    },
+    "W014511_1": {
+      "character_id": "W0145",
+      "group_id": "W014511",
+      "skill_name_cn": "舞乐偕行",
+      "skill_name_vi": "Vũ Nhạc Giai Hành",
+      "desc_cn": "使选定的敌方单位获得<color=#ff6724>禁火</color>状态；\n<color=#ff6724>禁火</color>状态持续整场战斗，且场上只能同时存在<color=#158bdb>1</color>个处于该状态的敌方单位。{Buff_W0145_1}",
+      "desc_vi": "Khiến đơn vị địch được chọn nhận trạng thái <color=#ff6724>Cấm Hỏa</color>;\n<color=#ff6724>Cấm Hỏa</color> kéo dài suốt trận, trên sân cùng lúc chỉ có thể có <color=#158bdb>1</color> đơn vị địch ở trạng thái này.{Buff_W0145_1}",
+      "status": "TRANSLATED"
+    },
+    "V0172061": {
+      "character_id": "V0172",
+      "group_id": "V017206",
+      "skill_name_cn": "一棹归舟",
+      "skill_name_vi": "Nhất Trạo Quy Chu",
+      "desc_cn": "绝技造成的额外伤害提升<color=#158bdb>2.5</color>倍；\n自身在<color=#ff6724>构术形态</color>下使用绝技后，使受到绝技额外伤害的敌方全体获得<color=#ff6724>朽舟</color>状态；\n若处于<color=#ff6724>朽舟</color>状态的敌方单位被击败，则使赤壁赋页<color=#158bdb>周围5格</color>内任意处于<color=#ff6724>同命</color>状态的敌方单体获得<color=#ff6724>朽舟</color>状态。\n{Buff_V0172_Hz_C_Buff}",
+      "desc_vi": "Sát Thương Bổ Sung do Tuyệt Kỹ gây ra tăng thêm <color=#158bdb>2.5</color> lần;\nSau khi bản thân dùng Tuyệt Kỹ trong <color=#ff6724>Hình Thái Cấu Thuật</color>, toàn bộ địch chịu Sát Thương Bổ Sung của Tuyệt Kỹ nhận trạng thái <color=#ff6724>Hủ Chu</color>;\nNếu đơn vị địch đang ở trạng thái <color=#ff6724>Hủ Chu</color> bị đánh bại, khiến một đơn vị địch bất kỳ đang ở trạng thái <color=#ff6724>Đồng Mệnh</color> trong <color=#158bdb>5 ô xung quanh</color> Xích Bích Phú Hiệt nhận trạng thái <color=#ff6724>Hủ Chu</color>.\n{Buff_V0172_Hz_C_Buff}",
+      "status": "TRANSLATED"
+    },
+    "W0173061": {
+      "character_id": "W0173",
+      "group_id": "W017306",
+      "skill_name_cn": "未签字的晋升通知",
+      "skill_name_vi": "Thông Báo Thăng Chức Chưa Ký",
+      "desc_cn": "自身使用职业技能前，受击敌方全体获得<color=#ff6724>同命</color>状态；\n敌方单位处于<color=#ff6724>同命</color>状态时，受到的额外伤害提升<color=#158bdb>0.3</color>倍；\n自身对处于<color=#ff6724>同命</color>状态的敌方单位将使用常击或职业技能时，对受击敌方单位造成自身攻击力<color=#158bdb>300%</color>的<color=#ff6724>额外构素伤害</color>，该伤害可暴击；\n自身处于<color=#ff6724>辑录</color>状态时，造成的伤害提高<color=#158bdb>50%</color>，防御穿透提高<color=#158bdb>50%</color>。",
+      "desc_vi": "Trước khi bản thân dùng Kỹ Năng Nghề, toàn bộ địch trúng đòn nhận trạng thái <color=#ff6724>Đồng Mệnh</color>;\nKhi đơn vị địch ở trạng thái <color=#ff6724>Đồng Mệnh</color>, Sát Thương Bổ Sung phải chịu tăng thêm <color=#158bdb>0.3</color> lần;\nKhi bản thân sắp dùng Đánh thường hoặc Kỹ Năng Nghề lên đơn vị địch đang ở trạng thái <color=#ff6724>Đồng Mệnh</color>, gây <color=#ff6724>Sát Thương Cấu Tố Bổ Sung</color> bằng <color=#158bdb>300%</color> Tấn Công của bản thân lên đơn vị địch trúng đòn, sát thương này có thể Bạo Kích;\nKhi bản thân ở trạng thái <color=#ff6724>Tập Lục</color>, sát thương gây ra tăng <color=#158bdb>50%</color>, Xuyên phòng ngự tăng <color=#158bdb>50%</color>.",
+      "status": "TRANSLATED"
     }
   },
   "buffs": {
@@ -45287,6 +45703,69 @@
       "buff_desc_vi": "Khi ở trạng thái này, sát thương bản thân phải chịu giảm <color=#158bdb>50%</color>, kéo dài <color=#158bdb>2</color> lượt;\nSau khi chịu bất kỳ sát thương nào, trạng thái này biến mất.",
       "classification_scope": "PLAYER_FACING",
       "status": "TRANSLATED"
+    },
+    "Buff_S0188_1": {
+      "group_root_id": "Buff_S0188_1",
+      "buff_name_cn": "<color=#ff6724>登天门</color>",
+      "buff_name_vi": "<color=#ff6724>Đăng Thiên Môn</color>",
+      "buff_desc_cn": "处于此状态时，自身治疗量提高<color=#158bdb>[EffectParam,2]%</color>，且受到敌方单位攻击的概率降低；\n每次进行治疗后，自身获得<color=#158bdb>1</color>点能量并填充<color=#158bdb>1</color>枚<color=#ff6724>礼弹</color>；\n此状态持续整场战斗。",
+      "buff_desc_vi": "Khi ở trạng thái này, lượng trị liệu của bản thân tăng <color=#158bdb>[EffectParam,2]%</color>, đồng thời xác suất bị đơn vị địch tấn công giảm;\nSau mỗi lần trị liệu, bản thân nhận <color=#158bdb>1</color> điểm Năng Lượng và nạp <color=#158bdb>1</color> viên <color=#ff6724>Lễ Đạn</color>;\nTrạng thái này kéo dài suốt trận.",
+      "classification_scope": "PLAYER_FACING",
+      "status": "TRANSLATED"
+    },
+    "Buff_S0188_2": {
+      "group_root_id": "Buff_S0188_2",
+      "buff_name_cn": "<color=#ff6724>飞花信</color>",
+      "buff_name_vi": "<color=#ff6724>Phi Hoa Tín</color>",
+      "buff_desc_cn": "自身当前生命值低于<color=#158bdb>[EffectParam,2]%</color>时，消耗文徵明手植藤的<color=#158bdb>3</color>枚<color=#ff6724>礼弹</color>，为自身回复最大生命值<color=#158bdb>[EffectParam,3]%</color>的生命值，并使自身在下<color=#158bdb>1</color>个单位行动期间受到敌方单位攻击的概率降低；\n触发上述效果后，此状态清除；每轮次我方单位最多可累计触发此状态<color=#158bdb>2</color>次。",
+      "buff_desc_vi": "Khi Sinh Mệnh hiện tại của bản thân thấp hơn <color=#158bdb>[EffectParam,2]%</color>, tiêu hao <color=#158bdb>3</color> viên <color=#ff6724>Lễ Đạn</color> của Văn Trưng Minh Thủ Thực Đằng để hồi cho bản thân lượng Sinh Mệnh bằng <color=#158bdb>[EffectParam,3]%</color> Sinh Mệnh tối đa, đồng thời trong lượt hành động của <color=#158bdb>1</color> đơn vị kế tiếp, xác suất bản thân bị đơn vị địch tấn công giảm;\nSau khi kích hoạt hiệu ứng trên, trạng thái này bị xóa; mỗi vòng, các đơn vị phe ta tổng cộng tối đa kích hoạt trạng thái này <color=#158bdb>2</color> lần.",
+      "classification_scope": "PLAYER_FACING",
+      "status": "TRANSLATED"
+    },
+    "Buff_S0188_3": {
+      "group_root_id": "Buff_S0188_3",
+      "buff_name_cn": "<color=#ff6724>密缀</color>",
+      "buff_name_vi": "<color=#ff6724>Mật Chuế</color>",
+      "buff_desc_cn": "自身受到的警戒伤害提升至<color=#158bdb>[EffectParam,2]</color>倍。",
+      "buff_desc_vi": "Sát thương Cảnh Giới bản thân phải chịu tăng lên <color=#158bdb>[EffectParam,2]</color> lần.",
+      "classification_scope": "PLAYER_FACING",
+      "status": "TRANSLATED"
+    },
+    "Buff_S0188_4": {
+      "group_root_id": "Buff_S0188_4",
+      "buff_name_cn": "<color=#ff6724>藤绞</color>",
+      "buff_name_vi": "<color=#ff6724>Đằng Giảo</color>",
+      "buff_desc_cn": "自身移动力减少<color=#158bdb>2</color>，持续<color=#158bdb>3</color>回合。",
+      "buff_desc_vi": "Lực di chuyển của bản thân giảm <color=#158bdb>2</color>, kéo dài <color=#158bdb>3</color> lượt.",
+      "classification_scope": "PLAYER_FACING",
+      "status": "TRANSLATED"
+    },
+    "Buff_W0145_1": {
+      "group_root_id": "Buff_W0145_1",
+      "buff_name_cn": "<color=#ff6724>禁火</color>",
+      "buff_name_vi": "<color=#ff6724>Cấm Hỏa</color>",
+      "buff_desc_cn": "此状态同时只能存在<color=#158bdb>1</color>个；\n任意处于<color=#ff6724>同命</color>状态的其他友方单位受到额外伤害时，自身在该回合结束时受到宋氏出行图攻击力<color=#158bdb>150%</color>的<color=#ff6724>额外构素伤害</color>，该伤害可暴击；\n此效果每回合最多可触发<color=#158bdb>1</color>次。",
+      "buff_desc_vi": "Trạng thái này cùng lúc chỉ có thể tồn tại <color=#158bdb>1</color>;\nKhi bất kỳ đồng minh nào khác đang ở trạng thái <color=#ff6724>Đồng Mệnh</color> chịu Sát Thương Bổ Sung, vào cuối lượt đó bản thân chịu <color=#ff6724>Sát Thương Cấu Tố Bổ Sung</color> bằng <color=#158bdb>150%</color> Tấn Công của Tống Thị Xuất Hành Đồ, sát thương này có thể Bạo Kích;\nHiệu ứng này mỗi lượt tối đa kích hoạt <color=#158bdb>1</color> lần.",
+      "classification_scope": "PLAYER_FACING",
+      "status": "TRANSLATED"
+    },
+    "Buff_W0145_8_1": {
+      "group_root_id": "Buff_W0145_8_1",
+      "buff_name_cn": "<color=#ff6724>雅正</color>",
+      "buff_name_vi": "<color=#ff6724>Nhã Chính</color>",
+      "buff_desc_cn": "每层此状态使自身攻击力提高<color=#158bdb>[EffectParam,2]%</color>，防御穿透提高<color=#158bdb>[EffectParam,3]%</color>；\n此状态最多可叠加<color=#158bdb>8</color>层，持续<color=#158bdb>2</color>回合。",
+      "buff_desc_vi": "Mỗi tầng trạng thái này khiến Tấn Công của bản thân tăng <color=#158bdb>[EffectParam,2]%</color>, Xuyên phòng ngự tăng <color=#158bdb>[EffectParam,3]%</color>;\nTrạng thái này tối đa cộng dồn <color=#158bdb>8</color> tầng, kéo dài <color=#158bdb>2</color> lượt.",
+      "classification_scope": "PLAYER_FACING",
+      "status": "TRANSLATED"
+    },
+    "Buff_V0172_Hz_C_Buff": {
+      "group_root_id": "Buff_V0172_Hz_C_Buff",
+      "buff_name_cn": "<color=#ff6724>朽舟</color>",
+      "buff_name_vi": "<color=#ff6724>Hủ Chu</color>",
+      "buff_desc_cn": "自身处于此状态受到任意构素伤害后，受到敌方赤壁赋页攻击力<color=#158bdb>300%</color>的额外构素伤害，该伤害可暴击；\n若自身处于此状态被击败，则使自身<color=#158bdb>周围3格</color>内处于<color=#ff6724>同命</color>状态的友方全体受到自身最大生命值<color=#158bdb>50%</color>的额外真实伤害；\n此状态持续整场战斗。",
+      "buff_desc_vi": "Khi ở trạng thái này, sau khi chịu bất kỳ Sát thương Cấu Tố nào, bản thân chịu thêm Sát Thương Cấu Tố Bổ Sung bằng <color=#158bdb>300%</color> Tấn Công của Xích Bích Phú Hiệt phe địch, sát thương này có thể Bạo Kích;\nNếu bản thân bị đánh bại khi đang ở trạng thái này, toàn bộ đồng minh đang ở trạng thái <color=#ff6724>Đồng Mệnh</color> trong <color=#158bdb>3 ô xung quanh</color> bản thân chịu Sát Thương Chuẩn Bổ Sung bằng <color=#158bdb>50%</color> Sinh Mệnh tối đa của bản thân;\nTrạng thái này kéo dài suốt trận.",
+      "classification_scope": "PLAYER_FACING",
+      "status": "TRANSLATED"
     }
   },
   "talents": {
@@ -53445,6 +53924,114 @@
       "effect_summary_cn": "MagicDmgIncrease_FIX,15",
       "effect_summary_vi": "",
       "status": "PENDING"
+    },
+    "S0188_1": {
+      "star": 1,
+      "rank_numeral_cn": "致知一",
+      "rank_numeral_vi": "Trí Tri I",
+      "effect_type": "stat_bonus",
+      "effect_summary_cn": "Atk_PERCENT,14",
+      "effect_summary_vi": "",
+      "status": "PENDING"
+    },
+    "S0188_2": {
+      "star": 2,
+      "rank_numeral_cn": "致知二",
+      "rank_numeral_vi": "Trí Tri II",
+      "effect_type": "stat_bonus",
+      "effect_summary_cn": "PhysicDef_PERCENT,20",
+      "effect_summary_vi": "",
+      "status": "PENDING"
+    },
+    "S0188_3": {
+      "star": 3,
+      "rank_numeral_cn": "致知三",
+      "rank_numeral_vi": "Trí Tri III",
+      "effect_type": "skill_upgrade",
+      "effect_summary_cn": "SkillUP,S018805",
+      "effect_summary_vi": "",
+      "status": "PENDING"
+    },
+    "S0188_4": {
+      "star": 4,
+      "rank_numeral_cn": "致知四",
+      "rank_numeral_vi": "Trí Tri IV",
+      "effect_type": "stat_bonus",
+      "effect_summary_cn": "Hp_PERCENT,14",
+      "effect_summary_vi": "",
+      "status": "PENDING"
+    },
+    "S0188_5": {
+      "star": 5,
+      "rank_numeral_cn": "致知五",
+      "rank_numeral_vi": "Trí Tri V",
+      "effect_type": "stat_bonus",
+      "effect_summary_cn": "MagicDef_PERCENT,20",
+      "effect_summary_vi": "",
+      "status": "PENDING"
+    },
+    "S0188_6": {
+      "star": 6,
+      "rank_numeral_cn": "致知六",
+      "rank_numeral_vi": "Trí Tri VI",
+      "effect_type": "stat_bonus",
+      "effect_summary_cn": "HealIncrease_FIX,10",
+      "effect_summary_vi": "",
+      "status": "PENDING"
+    },
+    "W0145_1": {
+      "star": 1,
+      "rank_numeral_cn": "致知一",
+      "rank_numeral_vi": "Trí Tri I",
+      "effect_type": "stat_bonus",
+      "effect_summary_cn": "Atk_PERCENT,14",
+      "effect_summary_vi": "",
+      "status": "PENDING"
+    },
+    "W0145_2": {
+      "star": 2,
+      "rank_numeral_cn": "致知二",
+      "rank_numeral_vi": "Trí Tri II",
+      "effect_type": "stat_bonus",
+      "effect_summary_cn": "PhysicDef_PERCENT,20",
+      "effect_summary_vi": "",
+      "status": "PENDING"
+    },
+    "W0145_3": {
+      "star": 3,
+      "rank_numeral_cn": "致知三",
+      "rank_numeral_vi": "Trí Tri III",
+      "effect_type": "skill_upgrade",
+      "effect_summary_cn": "SkillUP,W014504",
+      "effect_summary_vi": "",
+      "status": "PENDING"
+    },
+    "W0145_4": {
+      "star": 4,
+      "rank_numeral_cn": "致知四",
+      "rank_numeral_vi": "Trí Tri IV",
+      "effect_type": "stat_bonus",
+      "effect_summary_cn": "Hp_PERCENT,14",
+      "effect_summary_vi": "",
+      "status": "PENDING"
+    },
+    "W0145_5": {
+      "star": 5,
+      "rank_numeral_cn": "致知五",
+      "rank_numeral_vi": "Trí Tri V",
+      "effect_type": "stat_bonus",
+      "effect_summary_cn": "MagicDef_PERCENT,20",
+      "effect_summary_vi": "",
+      "status": "PENDING"
+    },
+    "W0145_6": {
+      "star": 6,
+      "rank_numeral_cn": "致知六",
+      "rank_numeral_vi": "Trí Tri VI",
+      "effect_type": "stat_bonus",
+      "effect_summary_cn": "MagicDmgIncrease_FIX,15",
+      "effect_summary_vi": "",
+      "status": "PENDING"
     }
   },
   "huanzhang": {
@@ -54104,6 +54691,26 @@
       "icon_name_vi": "Ngẫu Đoạn Ti Liên",
       "icon_info_cn": "素纱单衣很喜欢藕。自从学习到“器者可以像人类一样进食”之后，她的这一偏好就成为了共识，也被最擅长摆弄吃食的朋友记得清清楚楚。“素纱单衣，还在做你的钩针莲藕小人吗？来来，开饭啦——新鲜的排骨莲藕汤，正宗汉寿玉臂藕，又香又甜，刚从常德寄来的！”餐盘放在桌上，白玉般的莲藕孔洞分明，闪着亮晶晶的油光。朋友甩着尾巴，对自己的出品也很是满意，又转向她：“我都忘了问问，你为什么这么喜欢藕呢？”“谢谢你，老猫。至于为什么喜欢藕……”“什么什么，你叫我什么？老猫？”“据我了解，人类会这样称呼认识很久的朋友，你不喜欢吗？哦，老帛，你也来了。”“嗯。这老藕做得不错。”“这可不是老藕——不不，T型帛画你学得太快了吧！这到底莫子喊法？”“藕也不知道。”“……老纱，你差不多也该迭代一下冷笑话了。”“老友的称呼来源，还需要进行分析核实，不过我可以回答前一个问题。”湘地的藕历史悠久，“褰衣来水上，捧玉出泥中”。宜甜宜咸，应和湘菜丰富的食感，许多品种以脆闻名，又似湖南人爽利的性情。还有淤泥中相连的根、断裂后牵拉的藕丝，正如养育了它的洞庭湖平原，水网密布，连接着广阔的土地，和生长于土地上的漫长岁月。“马王堆不是也出土了藕汤么？”“啊……你这样一说确实是，说不定这也是她喜欢的菜呢。”“此外，我个人对藕丝的性能很有兴趣，你们知道，纱衣用的蚕丝极细，仿制非常困难。有一天喝汤时我想到，藕的丝说不定可以一用，你们看——啊，抱歉。”“不可以浪费食物！算了算了，掉了的就当给那位很老的朋友吃吧。”“老藕给老友。”“那位老友也会喜欢吃藕吗？”“放心吧，她呀，什么都吃。而且这是家乡的菜，没道理不喜欢！好啦快收拾收拾，我去叫他们都来吃饭。”朋友们叽叽喳喳地张罗起来，餐盘磕碰出热闹的声响，莲藕的清香串联其中，仿佛仍与两千多年前一样。",
       "icon_info_vi": "Tố Sa Đơn Y rất thích củ sen. Từ khi biết rằng “Khí Giả có thể ăn uống như con người”, sở thích ấy của nàng đã thành chuyện ai cũng biết, và người bạn giỏi bày biện món ăn nhất thì càng nhớ rõ mồn một. “Tố Sa Đơn Y, cô vẫn đang móc mấy con búp bê củ sen đấy à? Lại đây lại đây, ăn cơm nào — canh sườn hầm củ sen tươi rói, đúng loại Ngọc Tý Ngẫu chính gốc Hán Thọ, vừa thơm vừa ngọt, mới gửi từ Thường Đức sang đấy!” Đĩa thức ăn đặt lên bàn, những khoanh củ sen trắng như ngọc lộ rõ từng lỗ, bóng loáng dầu. Người bạn vẫy vẫy đuôi, rất hài lòng với tác phẩm của mình, rồi quay sang nàng: “Tôi quên hỏi mất, sao cô lại thích củ sen đến vậy?” “Cảm ơn cậu, lão Miêu. Còn vì sao lại thích củ sen thì…” “Gì cơ gì cơ, cô gọi tôi là gì? Lão Miêu?” “Theo tôi được biết, con người hay gọi những người bạn quen lâu năm như vậy, cậu không thích sao? À, lão Bạch, cậu cũng tới rồi.” “Ừm. Món ‘lão ngẫu’ này nấu ngon đấy.” “Đây có phải sen già đâu — không không, T Hình Bạch Họa, cậu học nhanh quá rồi đấy! Rốt cuộc là gọi kiểu gì thế này?” “Ngẫu… à không, tôi cũng không biết.” “…Lão Sa, cô cũng nên cập nhật kho chuyện cười nhạt của mình đi thôi.” “Nguồn gốc của cách gọi bạn già còn cần phân tích và xác minh thêm, nhưng câu hỏi trước thì tôi trả lời được.” Củ sen đất Tương có lịch sử lâu đời, “vén áo lên mặt nước, nâng ngọc khỏi bùn sâu”. Ngọt cũng hợp mà mặn cũng hợp, ăn khớp với vị phong phú của món Tương; nhiều giống nổi tiếng nhờ độ giòn, lại giống tính cách thẳng thắn, sảng khoái của người Hồ Nam. Còn những rễ sen nối liền nhau dưới bùn, những sợi tơ kéo dài khi củ sen bẻ đôi, hệt như đồng bằng hồ Động Đình đã nuôi lớn nó — sông ngòi chằng chịt, nối liền cả vùng đất mênh mông cùng những năm tháng dài đằng đẵng lớn lên trên mảnh đất ấy. “Ở Mã Vương Đôi chẳng phải cũng khai quật được canh củ sen sao?” “À… cậu nói vậy thì đúng thật, biết đâu đó cũng là món bà ấy thích.” “Ngoài ra, cá nhân tôi rất hứng thú với đặc tính của tơ sen. Các cậu biết đấy, tơ tằm dùng dệt áo sa cực mảnh, mô phỏng lại rất khó. Có hôm đang uống canh tôi chợt nghĩ, tơ sen biết đâu dùng được, các cậu xem này — á, xin lỗi.” “Không được lãng phí đồ ăn! Thôi thôi, miếng rơi rồi thì coi như mời người bạn rất già kia ăn đi.” “Lão ngẫu tặng lão hữu.” “Người bạn già đó cũng thích ăn củ sen à?” “Yên tâm đi, bà ấy á, cái gì cũng ăn. Huống hồ đây còn là món quê nhà, chẳng có lý gì lại không thích! Được rồi mau dọn dẹp đi, tôi đi gọi mọi người tới ăn cơm.” Đám bạn ríu rít bày biện, bát đĩa va nhau lách cách rộn ràng, hương sen thanh mát len lỏi giữa tất cả, như thể vẫn y hệt hơn hai nghìn năm trước.",
+      "buff_show_cn": "",
+      "buff_show_vi": "",
+      "status": "TRANSLATED"
+    },
+    "V01724": {
+      "character_id": "V0172",
+      "icon_name_cn": "一棹归舟",
+      "icon_name_vi": "Nhất Trạo Quy Chu",
+      "icon_info_cn": "赤壁赋页去往了何处？\n即便回归了基金会日常工作，某位神秘侠客的下落仍是基金会一大谜团，故宫？雪堂？西湖？拙政园？三苏祠？天南地北，在人们需要的时候，他依旧会义无反顾、神出鬼没地出现在人们身边。当然——\n终于记得携带上基金会的远程打卡机了，终于记得接终端通讯了。\n金石录曾同他开玩笑：你也算是资料部外勤召唤小精灵了。\n他总是笑笑：那出差费、考察费、餐饮费、酒费资料部可以报销不？\n“下次去哪？提前看看有啥分部的活可以派给你……”\n“去哪啊……谁知道呢。且趁闲身未老，须放我、些子疏狂。百年里，浑教是醉，三万六千场。”\n此时的江南已落了寒意，并不是历来文人雅客广为赞颂的时节。\n文思游魂在江上飘荡了九百年，诗一篇接着一篇，赤壁赋页在人间行遯四百年，酒一盅接着一盅。\n一篇篇有名的、无名的诗句，编成了厚厚的诗册，与拍岸的惊涛、刻凿的摩崖一道，吟唱着山川日月的往复。\n一杯杯甘醇的、苦涩的酒液，和着无需言说的牵挂，在觥筹交错、杯盘狼藉中，讲述着他与故人们的交集。\n但没关系，即便冬日将近，万物凋零，器物、雕刻、书画，是会记得过去的。\n“扑通——”有物落入水中之声。\n醉眼朦胧的赤壁赋页，把手伸进庭院潺潺的流水中，拦住了一颗顺水漂流的核舟。抬头往上看，不远处亭中站着朦胧又熟悉的身影，他迷迷糊糊地向那边招招手：\n“早啊，要来玩曲水流觞么？”\n“回来躲闲？下次又要去哪？”\n“下次啊……下次……”\n在天的尽头，朝阳缓缓升起，遥遥照向曲水蜿蜒的深处。赤壁赋页松开手，任由那细小的核舟，去往江海的自由中。\n阳光落在那核舟之上，映得其上雕刻栩栩如生。有主、有客，有花、有酒，有孤鹤，有仙人……\n有赤壁赋页，有苏东坡。\n他依旧只是笑笑：拿到酒杯的人，应和诗以对，那下次便去……\n“江南好，千钟美酒，一曲满庭芳。”\n千言万语，付与舟中花、杯中酒。其实，于他而言，如今去哪都好，他早已是归舟。",
+      "icon_info_vi": "Xích Bích Phú Hiệt đã đi đâu?\nDẫu đã trở lại với công việc thường ngày ở Quỹ, tung tích của vị hiệp khách bí ẩn nọ vẫn là một câu đố lớn. Cố Cung? Tuyết Đường? Tây Hồ? Chuyết Chính Viên? Tam Tô Từ? Trời nam đất bắc, hễ có người cần đến, chàng vẫn chẳng nề hà, xuất quỷ nhập thần mà hiện ra bên cạnh họ. Đương nhiên là——\nCuối cùng chàng cũng nhớ mang theo máy chấm công từ xa của Quỹ, cuối cùng cũng nhớ bắt máy liên lạc.\nKim Thạch Lục từng đùa với chàng: Anh cũng tính là tiểu tinh linh ngoại cần, gọi là có mặt của Ban Tư liệu rồi đấy.\nChàng lúc nào cũng chỉ cười: Thế công tác phí, phí khảo sát, tiền ăn, tiền rượu, Ban Tư liệu có thanh toán không?\n“Lần tới đi đâu? Để tôi xem trước có việc nào của phân bộ giao cho anh được không…”\n“Đi đâu à… Ai mà biết được. Hãy nhân lúc thân nhàn chưa lão, cứ mặc ta, phóng túng đôi phần. Trong trăm năm, dẫu ngày nào cũng say, ba vạn sáu nghìn trận.”\nGiang Nam lúc này đã nhuốm hơi lạnh, chẳng phải mùa mà văn nhân nhã khách xưa nay vẫn hết lời ca tụng.\nHồn thơ phiêu bạt trên sông chín trăm năm, thơ hết bài này lại đến bài khác; Xích Bích Phú Hiệt rong ruổi nhân gian bốn trăm năm, rượu hết chén này lại đến chén khác.\nTừng bài thơ hữu danh, vô danh kết thành tập thơ dày dặn, cùng sóng dữ vỗ bờ, cùng chữ khắc vách đá, ngâm nga nhịp tới lui của núi sông nhật nguyệt.\nTừng chén rượu ngọt lành, đắng chát, hòa với nỗi vấn vương chẳng cần nói thành lời, giữa cảnh nâng chén chuốc mời, mâm bát ngổn ngang, kể lại những lần gặp gỡ của chàng cùng cố nhân.\nNhưng không sao cả, dẫu ngày đông đã cận kề, vạn vật tàn úa, thì đồ vật, chạm khắc, thư họa vẫn sẽ nhớ về những gì đã qua.\n“Tõm——” Có vật gì rơi xuống nước.\nXích Bích Phú Hiệt mắt say lờ đờ, thò tay xuống dòng nước róc rách trong sân, chặn lại một chiếc thuyền khắc từ hạt đào đang xuôi dòng trôi tới. Ngẩng đầu nhìn lên, trong ngôi đình cách đó không xa có bóng người vừa mờ ảo vừa thân quen, chàng mơ mơ màng màng vẫy tay về phía ấy:\n“Chào buổi sáng, có muốn tới chơi khúc thủy lưu thương không?”\n“Về trốn việc đấy à? Lần tới lại định đi đâu?”\n“Lần tới à… lần tới…”\nNơi tận cùng chân trời, vầng dương chầm chậm nhô lên, xa xa rọi vào chốn sâu quanh co của dòng nước uốn khúc. Xích Bích Phú Hiệt buông tay, mặc cho chiếc thuyền hạt đào bé nhỏ ấy trôi về cõi tự do của sông biển.\nNắng rơi trên con thuyền, soi những nét chạm sống động như thật. Có chủ, có khách, có hoa, có rượu, có cô hạc, có tiên nhân…\nCó Xích Bích Phú Hiệt, có Tô Đông Pha.\nChàng vẫn chỉ cười: Ai cầm được chén rượu thì phải họa thơ đáp lại, vậy lần tới sẽ đi…\n“Giang Nam đẹp, nghìn chung rượu ngọt, một khúc Mãn Đình Phương.”\nMuôn lời nghìn ý, gửi cả vào hoa trong thuyền, rượu trong chén. Thật ra với chàng, giờ đây đi đâu cũng tốt, bởi từ lâu chàng đã là con thuyền trở về.",
+      "buff_show_cn": "",
+      "buff_show_vi": "",
+      "status": "TRANSLATED"
+    },
+    "W01734": {
+      "character_id": "W0173",
+      "icon_name_cn": "未签字的晋升通知",
+      "icon_name_vi": "Thông Báo Thăng Chức Chưa Ký",
+      "icon_info_cn": "年度总考评近在眼前，金石录的办公室又一次热闹起来，只因面前这位款款端坐在办公桌后的女士可称基金会最擅长写报告做总结之人（器）。\n这一处加强，那一处略去，工作成果末尾不着痕迹加入对上级的……咳，管理方向的肯定和学习。一篇篇言辞优美而不失重点的总结在此被量产出炉，同事们不住称赞，夹杂着金石录轻声细语的回应，“过奖”“只能算稍作修饰”“还是要归功于各位的辛劳工作”。路过送文件的雪景寒林图瞧见这一幕，笑着摇了摇头，转身打算出去。\n“真是帮大忙了！感觉好有信心啊原来我这么能干哈哈哈，明年一定能拿下项目经费！诶对了，金石录小姐这么厉害，基金会居然没给您升个职级什么的吗？”\n一石激起千层浪，是啊是啊的附和声此起彼伏，金石录脸上温婉的笑容却肉眼可见一僵，门口的雪景寒林图也停下脚步。\n“这……自然是有的，只是我才疏学浅，不敢授命。”\n经过高语境报告用语捶打的群众一眼就识别出这是句客套话，只怕她有什么难言之隐，十分善解人意地陆续离去，这体贴反倒让金石录哭笑不得。\n“我给你送来晋升通知的时候你也如此回答我，原来只是谦辞，我对人世间种种微妙的规则总是太不擅长。”\n“雪景寒林图小姐……”认出来者，她松了口气，笑道：“上一次有劳了，这可不是谦辞，我这叶公好龙的做派很可笑吧？您就别打趣我了，如雪山一般出世的生活，谁又不向往呢？”\n“我以为，如今出世或入世，只看自己的选择。”\n“是啊……说得是啊。”\n她喃喃着，从书卷中翻出那张无数次抽出又放下的通知文件。故人并非飘然世外的幻影，笔落锋芒，或直言或讽喻，从未掩藏她的气度与才华。但庭院深深，她和故人一样，毕竟从未走出去。还会如此纯粹吗？还会如此曲折吗？她并不畏惧凄苦风雨，只担心辜负了最本真的心。\n但是——金石录抚过签名栏的空白：“……总有一天我会知道.那时候,或许还要麻烦您将这一页薄纸送上京去。”\n“一言为定。”",
+      "icon_info_vi": "Kỳ tổng khảo bình cuối năm đã cận kề, văn phòng của Kim Thạch Lục lại một phen náo nhiệt, chỉ vì vị nữ sĩ đang đoan trang ngồi sau bàn làm việc kia có thể nói là người (khí) giỏi viết báo cáo, làm tổng kết nhất Quỹ.\nChỗ này nhấn thêm, chỗ kia lược bớt, cuối phần thành quả công việc lại khéo léo chen vào sự khẳng định và học hỏi đối với cấp trên… khụ, đối với phương hướng quản lý. Từng bản tổng kết lời lẽ đẹp đẽ mà không mất trọng tâm cứ thế được sản xuất hàng loạt, đồng nghiệp tấm tắc khen không ngớt, xen lẫn tiếng đáp nhỏ nhẹ của Kim Thạch Lục: “quá khen rồi”, “chỉ tính là chỉnh sửa đôi chút”, “vẫn là nhờ công sức vất vả của mọi người”. Tuyết Cảnh Hàn Lâm Đồ ghé đưa văn kiện, trông thấy cảnh ấy thì cười lắc đầu, xoay người định đi ra.\n“Đúng là giúp tôi một việc lớn! Tự nhiên thấy tự tin hẳn, hóa ra tôi giỏi thế này cơ à ha ha ha, sang năm nhất định sẽ giành được kinh phí dự án! À đúng rồi, cô Kim Thạch Lục giỏi như vậy, Quỹ thế mà không thăng chức cho cô sao?”\nMột hòn đá khuấy động nghìn lớp sóng, những tiếng “phải đó, phải đó” hùa theo vang lên khắp nơi, nụ cười dịu dàng trên mặt Kim Thạch Lục lại cứng đờ thấy rõ, Tuyết Cảnh Hàn Lâm Đồ ở cửa cũng dừng bước.\n“Chuyện này… tất nhiên là có, chỉ là tôi tài hèn học mọn, không dám nhận lời.”\nQuần chúng vốn được tôi luyện bởi thứ ngôn ngữ báo cáo đầy ẩn ý, liếc qua là nhận ra đây chỉ là câu khách sáo, e rằng nàng có nỗi khó nói nào đó, bèn hết sức thấu hiểu mà lần lượt cáo lui. Sự chu đáo ấy trái lại khiến Kim Thạch Lục dở khóc dở cười.\n“Lúc tôi đưa thông báo thăng chức tới, cô cũng trả lời tôi như vậy, hóa ra chỉ là lời khiêm tốn. Với đủ thứ quy tắc tế nhị của nhân gian, tôi lúc nào cũng quá vụng về.”\n“Cô Tuyết Cảnh Hàn Lâm Đồ…” Nhận ra người tới, nàng thở phào, cười nói: “Lần trước làm phiền cô rồi, đây đâu phải lời khiêm tốn, cái kiểu Diệp Công thích rồng này của tôi buồn cười lắm phải không? Cô đừng trêu tôi nữa, cuộc sống xuất thế như núi tuyết, có ai lại không mơ ước chứ?”\n“Tôi lại nghĩ, ngày nay xuất thế hay nhập thế, chỉ tùy vào lựa chọn của chính mình.”\n“Phải ha… cô nói phải lắm.”\nNàng lẩm bẩm, rồi từ trong đống thư quyển lật ra tờ thông báo đã bao lần rút ra lại đặt xuống. Cố nhân chẳng phải ảo ảnh phiêu diêu ngoài thế tục, ngọn bút hạ xuống là lộ sắc bén, khi nói thẳng, khi châm biếm, chưa từng che giấu khí độ cùng tài hoa. Nhưng sân viện thăm thẳm, nàng và cố nhân cũng như nhau, rốt cuộc chưa từng bước ra ngoài. Liệu có còn thuần khiết đến thế không? Liệu có còn trắc trở đến thế không? Nàng chẳng sợ mưa gió thê lương, chỉ lo phụ mất tấm lòng nguyên sơ nhất.\nNhưng mà——Kim Thạch Lục khẽ vuốt khoảng trống ở ô ký tên: “…Rồi sẽ có một ngày tôi biết được. Khi ấy, có lẽ còn phải phiền cô mang trang giấy mỏng này lên kinh.”\n“Một lời đã định.”",
       "buff_show_cn": "",
       "buff_show_vi": "",
       "status": "TRANSLATED"
@@ -54841,6 +55448,54 @@
     "9187002": {
       "category": "talent_material_specialty",
       "name_cn": "银摩竭突破皮肤",
+      "name_vi": "",
+      "desc_cn": "",
+      "desc_vi": "",
+      "status": "PENDING"
+    },
+    "10147": {
+      "category": "rank_up_fragment",
+      "name_cn": "文徵明手植藤徽章",
+      "name_vi": "",
+      "desc_cn": "用于实现器者致知提升。\n这是从基金会及博物馆拿到的资料徽章，相关的徽章还会有多少呢？\n当致知等级大于等于陆时，再次获得该道具将转化为机密分析报告*10",
+      "desc_vi": "",
+      "status": "PENDING"
+    },
+    "20147": {
+      "category": "specialty",
+      "name_cn": "文徵明手植藤合同",
+      "name_vi": "",
+      "desc_cn": "可以直接招集器者。\n这是从基金会档案里找到的紧急征调文徵明手植藤的合同。",
+      "desc_vi": "",
+      "status": "PENDING"
+    },
+    "9188002": {
+      "category": "talent_material_specialty",
+      "name_cn": "文徵明手植藤突破皮肤",
+      "name_vi": "",
+      "desc_cn": "",
+      "desc_vi": "",
+      "status": "PENDING"
+    },
+    "10148": {
+      "category": "rank_up_fragment",
+      "name_cn": "宋氏出行图徽章",
+      "name_vi": "",
+      "desc_cn": "用于实现器者致知提升。\n这是从基金会及博物馆拿到的资料徽章，相关的徽章还会有多少呢？\n当致知等级大于等于陆时，再次获得该道具将转化为机密分析报告*10",
+      "desc_vi": "",
+      "status": "PENDING"
+    },
+    "20148": {
+      "category": "specialty",
+      "name_cn": "宋氏出行图合同",
+      "name_vi": "",
+      "desc_cn": "可以直接招集器者。\n这是从基金会档案里找到的紧急征调宋氏出行图的合同。",
+      "desc_vi": "",
+      "status": "PENDING"
+    },
+    "9145002": {
+      "category": "talent_material_specialty",
+      "name_cn": "宋氏出行图突破皮肤",
       "name_vi": "",
       "desc_cn": "",
       "desc_vi": "",
@@ -69435,6 +70090,216 @@
       "text_cn": "银摩竭既诞生于工匠之手，也诞生于山河之间。她本该像诸多同类一样，结合自己本身的含义与人类倾注的感情，生出自我意识，但这过程中似乎出现了点意外。在宋时，摩竭有两种形态，一是海兽模样，即印度佛教传入时的风格，含义也主在彰显力量或是赞叹佛法。二是鱼龙模样，这则是受本土龙文化的影响，越来越往吉祥、瑞兽方面靠拢。\n　　根据史料记载，我们可知我国鱼龙模样的摩竭居多，银摩竭也是其中之一，但我们在她身上意外发现不少海兽摩竭才有的特性，就连她的经历，似乎也在冥冥之中对应着摩竭本土化的过程——那善恶兼具的海兽传到国内后，慢慢变成被人喜爱的瑞兽鱼龙。银摩竭从在山河中作乱的“精怪”，再到如今村子里的帮忙小能手，一切都显得格外奇妙。\n　　银摩竭本人也有自己的见解，在她尚未完全接受社会化教育时，她会用不太准确的词来描述自己的经历，比如电视上学到的“返祖现象”，又或者是“请神”。后来学的东西多了，以前的记忆也更清晰一些，她倒是更相信“器者生来就接近于一张白纸”这种说法，是后天的环境在她这张有底色的白纸上添上不一样的色彩。\n　　由于器者最开始没法稳定形体，银摩竭便被人误认为妖怪，可她分明是经由工匠之手造出的器物。\n　　接着，她听到有人说她是恶兽，又有人说她瑞兽。同样是看到她的人，却有不同的看法，银摩竭不解——“我究竟是什么？”\n　　那夜，银摩竭喝了许多酒，她不懂那些复杂的东西和定义，反正想也想不明白，干脆就按照最初的那句话来活。于是，她活成妖怪的样子，在山河之间游荡，既可行善，又可作恶。\n　　银摩竭的事例让我们意识到人对器者的影响，并不限于先天。对于初生的器者来讲，人的一句话甚至有改变其认知的可能。银摩竭很长一段时间里，都对自己是妖怪这件事坚信不疑，我们问过她原因。她说大概是因为最开始遇到的人类说她是妖怪吧。\n　　“身为人类制造的器物，生来便是会无条件相信人类的。当时的我，便是如此。于是，不久后就活成那个人类所想的模样。至于改变，那得等很久以后遇到基金会了。”",
       "text_vi": "",
       "status": "PENDING"
+    },
+    "S0188_card_intro": {
+      "character_id": "S0188",
+      "category": "card_intro",
+      "text_cn": "器者外现为慵懒冷淡的少女形象。器者身为“目前仍在生长的植物”，具有特殊性，冬谷基金会因此对其采取了相当宽容的不干预政策：不强求她必须加入，默许她自主探索世界。也正因此，她所获取的有关社会运转的知识，与其他器者有所不同。譬如，器者之所以具有异常能力，是因为他们经过修炼而破茧重生，犹如紫藤“二次开花”般惊艳。该器者保留了本体的较多特性，根茎左旋向上生长，因而是左撇子，对方向有极端的选择强迫症。但她毕竟已不同于植物，更希望得见出生时亲眼见证的“天道”，因而不断修行，终生所求便是“过天门”、“成仙道”。器者身为花，有根，因而活动范围受限，不能离开苏州城。经过一系列事件后，器者主动申请加入基金会，基金会经考虑后批准其进入商业部。",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "S0188_staff_status": {
+      "character_id": "S0188",
+      "category": "staff_status",
+      "text_cn": "未登记",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "S0188_entity_status": {
+      "character_id": "S0188",
+      "category": "entity_status",
+      "text_cn": "安全",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "S0188_relic_name": {
+      "character_id": "S0188",
+      "category": "relic_name",
+      "text_cn": "K1034",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "S0188_relic_dynasty": {
+      "character_id": "S0188",
+      "category": "relic_dynasty",
+      "text_cn": "T2012",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "S0188_relic_museum": {
+      "character_id": "S0188",
+      "category": "relic_museum",
+      "text_cn": "S3058",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "S0188_relic_intro": {
+      "character_id": "S0188",
+      "category": "relic_intro",
+      "text_cn": "苏州博物馆馆内紫藤，为吴中才子文徵明（号衡山居士，世称文衡山）亲手所植，雅称“文藤”，被视为活的文物。嘉靖十一年（1532年），文徵明过好友王献臣拙政园，尝手植紫藤一枝于园中。苏州博物馆的设计者贝聿铭大师也很看重这株紫藤，他挑选了与其造型相近的紫藤植在馆内，并将文徵明手植紫藤与新藤嫁接，自此新旧相承，吴中文脉不绝，文人情怀不灭。馆内藤叶枝蔓在空中缠绕盘错，遒劲别致。每至仲春时节，东风送暖，园区内藤花垂垂，人们相聚于花蔓之下驻足凝望，百年前的江南风雅由此延续。",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "S0188_report_title_1": {
+      "character_id": "S0188",
+      "category": "report_title",
+      "text_cn": "",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "S0188_report_content_1": {
+      "character_id": "S0188",
+      "category": "report_content",
+      "text_cn": "《某年某月某日-紫藤花观察日志》\n1、走进卧虬堂，你没法第一时间找到她。外面游客熙熙攘攘，这里却一片清静。我喊她的名字，没人回应。后来才在高高的花架上，举着放大镜寻到一条细细的、小紫蛇似的藤——她静悄悄蜷在花架上，看见我之后足足五分钟没动，然后才打了个哈欠，恹恹地把自己用藤花藏了起来。\n2、每天有固定的打坐时间，通常在太阳底下进行。喜光，需水，浇水浇多了会骂人。我发现平时总把自己藏起来的紫藤，只要我喊一声“晒太阳了哦”，就会闭着眼从花丛里直起身来。她舒舒服服沐浴阳光的时候，是最好说话的。\n3、很注意修剪自己的头发，在苏州城有固定的理发师。落叶期闭门不出、心情低落——但据我观察，这并未对她的头发造成任何影响，还是非常茂密。情绪高涨的时候头发也会疯长，可这样会对身体造成负担，让她精神亢奋、身体虚弱，所以她会有意识地避免。\n4、紫藤的活动范围如下：①最常见的情况，她在苏州博物馆、忠王府和拙政园可以自由活动。精神状态不错（睡饱晒好水分充足）时能离开这条街，但不能超过五十米；②要特别注意梅雨季。紫藤对水的渴求不如阳光那么强烈，只需适度水分，每年雨季来临，她都会随波逐流，那时根须可以蔓延很远（为了排水通畅、避免积水烂根），活动范围能扩大到钱塘江附近。\n5、那紫藤平时怎么跟朋友出远门呢？首先，你需要一个花盆；其次，你需要邀请她跳进去。这一小撮藤苗能做的事极其有限，力量也很微弱，所以非常需要保护哦！但也别因此就轻视她——我们的紫藤还有一个特别的能力：她最强大的本体能跟因她而生的藤苗实现位置转换（在她眼中，这是修炼百年终于炼成的移魂大法），不过时效只有短短十分钟，而且“移魂”之后，本体会需要休养。\n6、接上条。紫藤能跟其他藤苗实现转换，也就是说，只要她想，她可以看见每一条藤苗周围的环境——哪怕这些种子已经离开苏州，在其他地方生根发芽。只不过，紫藤极其尊重其他小花的隐私，觉得离家了便是独立个体，“日后遇到祸事，才能报出我的名号。闯荡天涯需潇洒。”因此她从不随意“移魂”，就算不得已真要这么做，也会提前跟小花商量。",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "S0188_report_title_2": {
+      "character_id": "S0188",
+      "category": "report_title",
+      "text_cn": "",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "S0188_report_content_2": {
+      "character_id": "S0188",
+      "category": "report_content",
+      "text_cn": "藤花蔓蔓，藤叶摇摇，FAFA一门，喵喵喵喵！\n　　传说在藤花深处，藏着一卷闪闪发光的宝典，名曰《藤花记事》。此乃FAFA一门的门派宝典，记大王教诲，载门派要事。凡FAFA弟子，皆须熟读于心、日日温习，方能永爱大王！\n1、全体FAFA需警惕赤壁赋页、拙政园这两位人物。拙政园曾大力邀请大王拿出珍藏的小钱钱，去投资赤壁赋页的菜馆。二人信誓旦旦说会帮大王赚回双倍……但是——没有！可怜我们大王的私房钱！\n2、大王不喜欢摇滚乐。我们也是。技术部曾研究过音乐对植物生长起不起作用，但人类不明白，影响我们生长的原因是震动产生的音波。摇滚乐太吵闹了，让我们觉得好像在风暴中心！\n3、所有FAFA牢记于心：要善待鸟之一族。鸟类是我们的好朋友，而且它们能飞，多么了不起！没有根茎却能在天空展翅翱翔！尤其是那位太阳神鸟（又是太阳又是鸟，我的FA啊！）和彩凤鸣岐（凤凰！！！），大王吩咐了，今后给这两位鸟儿所在分部免费提供解毒丸，友谊万岁！\n4、大王对解毒事业有兴趣，是因为有一次她半夜看片太饿了，拔了点自己嚼巴嚼巴，没想到毒得自己头晕眼花。\n5、全体FAFA注意：要对云南来的器者报以优待和最高热情！他们是大王的最大金主，每年都会订购很多很多解毒丸！\n……未完待续。",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "S0188_report_title_3": {
+      "character_id": "S0188",
+      "category": "report_title",
+      "text_cn": "",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "S0188_report_content_3": {
+      "character_id": "S0188",
+      "category": "report_content",
+      "text_cn": "“你们还没有看过我们大王的FAFA世界吧！”你看着叉起腰来的、只有手指头那么点大的小花妖……是妖吧？你知道，它们是在紫藤手里诞生的各种花的精灵。技术部认为这是紫藤的异常能力，但紫藤本人却觉得：“‘旌容容，骑沓沓……一点花心，千乘自应。’这是我突破第七重境界时所得的心法——点花成兵。”\n　　于是你温和地改正了小花妖的错误：“是花花世界啦。”\n　　“大胆！”小花妖骂完你，立刻又沉浸在紫藤的魅力中，满脸红晕，“我们大王的FAFA世界里，有很多亮晶晶的宝石。金币、水晶、玉石、翡翠，非常非常漂亮哦。但是！只有我们FAFA才能进入那个世界，你们人去了会——”话音未落，小花妖们齐刷刷翻起白眼、捂住心口、小腿一蹬，此起彼伏地“嘎——”完最后一声，昏死过去不动了。\n　　但你曾有幸去过那个花花世界。当然，在技术部的档案中，那是紫藤异常能力所化的根系世界，一个通常不对外人开放的空间。\n　　或者也不能说是“有幸”，因为那纯粹是一个巧合。你受赤壁赋页所托，前去为她报销一笔经费，去的路上，你还在回想赤壁赋页的嘱托：“为什么不是钱？哈哈，她不喜欢纸币，换成一罐子金币宝石什么的她会更开心一点。”\n　　赤壁赋页与紫藤同出一门，他的话想必不会有错。因此就算是头一次拜访紫藤，你也没有很担忧。但是你刚踏进紫藤园，“您好，我是来报销——”头顶传来蛇行般的嗖嗖声，紫色的瀑布兜头淋下来，你便什么都看不见了。\n　　……\n　　你从根系世界被放出来，顶着满头紫藤花。你看到闻声赶来的真珠宝幢连连对你鞠躬，那条蟠龙叹气道：“这是第多少次了？太抱歉了收藏家，紫藤每次看到亮闪闪的东西都会很激动，刚才不小心把你一块拖进地下了……你没看见什么吧？”\n　　“我……”\n　　“看见了就要死。”坐在树上的紫藤凉飕飕看着我。\n　　“我什么都没看见……”\n　　其实你看见了。根系世界并不是完全黑暗，除却一枚枚宝石的闪光，还有许多种子，各种木头家具，甚至你还看见了一些酒和像是饮水机、发电机、太阳能之类的现代设备……后来你才知道，那些都是紫藤的好朋友们送来的礼物。最让你惊叹难忘的，是数量。\n　　那些金币不是一罐两罐，而是码成了好几面金灿灿的矮墙，一路铺展到视线尽头；紫色宝石成串成串地从头顶垂下，水晶柱一簇一簇地从泥土里长出，高的矮的粗的细的挤挤挨挨，排得满满当当不留一丝缝隙。圈椅、条案、花几，同款同色一套套地叠放着，摞成一座座小木山，连酒坛子都按年份和大小整整齐齐列成了方阵……你根本数不过来。\n　　闪亮的蓝玻璃缀成一整片地下的天空，于是你知道了。\n　　紫藤，原来是极繁主义啊。",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "S0188_report_title_4": {
+      "character_id": "S0188",
+      "category": "report_title",
+      "text_cn": "",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "S0188_report_content_4": {
+      "character_id": "S0188",
+      "category": "report_content",
+      "text_cn": "名字对她而言有一种特殊性。\n　　因为一个人类，她脱离了原有的花的世界。被那个人类种下之后，她就睁开了另一双眼睛。人类拥有名字——“文徵明”，她记住了。\n　　这跟花的规则不太一样。但也可以说，花没有规则。如今的她只是接受了人类的规则，在用这种规则去理解花罢了。\n　　新的眼睛，停留在被“文徵明”这一名字塑造而出的新世界。\n　　新的世界里，不光有人类，还有“器者”。\n　　真麻烦啊，她好不容易消化了“人类”和“名字”，现在又有人跑来告诉她新的概念。她被烦得不行，闭眼睡去，但这个人就住在她隔壁：翻墙喊她，被管家打了喊她，出去玩喊她，饿肚子了喊她，紫藤紫藤紫藤，她的名字如同雨水落在泥土里。\n　　她的注意力第一次停留在他身上，是因为他提到了“文徵明”，那个她最早消化的名字，跟她的种子早早落进土地里，和她的根一起缠绕着长大的三个字。\n　　拙政园——恐怕又是从老管家手底下偷溜出来，从墙上滑下来，躺在地上有一搭没一搭跟她套近乎。\n　　“哇，你终于看我了。我知道你是怎么出生的，但这世上先有的我，知道吗紫藤？‘流尘六月正荒荒，拙政园中日自长。’我的名字也跟一个人类有关。”\n　　“给我取了名字的人，叫做王献臣，他和文徵明的关系很好，文徵明还给我画了三十一景呢。我家那些老先生，就是因此而来的。哎大家都好有缘分啊，能在苏州相遇……”\n　　“你知道吗？按照人类的血缘法则，你还有一个弟弟……”\n　　赤壁赋页去游历人间了，跟人类待在一起。他第一次来看望她的那天，苏州停了雨，她垂眸望去，他已经在那里，不知道坐了多久，衣摆湿漉漉，不知是酒还是雨，他很拘谨地朝她笑笑，没有做自我介绍，反而问道：“藤姐，你还记得先生的手吗？”\n　　人在问候他人的时候，会说，你还记得他吗？但他们却说，你还记得那个人的手吗？\n　　不知道从哪一天起，他们仨总见面。植物们相聚一起，只是因为光照比较好，但人类相聚，却是因为拙政园所说的“缘分”。他们曾合资做生意，失败多次，后来拙政园说：“我怀疑我们三个里有一个运气很差，所以才会正正负得负。”于是便分开创业，赚第一桶金，凑一起，在曹家巷买了一座小房子，拙政园请来微缩家具，将其改装成“公益彩票站”，小小一个门头，没什么生意，所以不需要经常过去照看，没人上门的日子，赤壁赋页会买点菜回来做饭，拙政园每次出现都气喘吁吁，说刚被老管家追杀完毕，他们会在吃饭之前先碰杯，将第一杯酒撒在地上。\n　　“敬天！”“敬地！”“敬衡山先生！”\n　　“给我把地擦干净，泡到我的根了。”\n　　“对不起……”\n　　但是，这些都是其他人的命运。赤壁赋页有了他要追寻的目标，拙政园满腹心事还在自我成长，都是他人的命运。在她的藤下驻留、经过的人类，也有他们自己的命运。人类遇到了危机会去克服，碰到灾难会逃走。人可以走掉，但花不能。人能对命运投以即时反应，但花不能。她的命运是扎根之后便原地不动，向着天空和大地分别前进。植物不能逃避自己的命运。她不能逃避自己的命运。\n　　“你只需做自己就好了。”那个人给她开了一个好头。\n　　五百多年过去，那个人早就不在了，和那个人一起闲谈的其他人也不在了，随着掌纹而生的世界却越来越茂盛。不麻烦对吗？理解人类、记住人类，一点也不麻烦，甚至她觉得简单，甚至觉得不公平——拥有生命力的人落进了泥土里，反而是她拥有了漫长的花期。",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "W0145_card_intro": {
+      "character_id": "W0145",
+      "category": "card_intro",
+      "text_cn": "器者外现形象为一名雍容华贵、气度不凡的青年女性。本体描绘的是一位身份贵重的妇人出行时的场面，因此器者也十分讲究身份排场、仪容仪表，外出期间，总有助理随同左右。器者善于处理各种复杂事件，在基于利益形成的合作关系中，她表现得游刃有余。\n器者本体作为功德窟的壁画，是家族成员祭拜先辈的重要部分，因此器者深爱着这片孕养了家族的土地，以及生活在这片土地上的百姓，热衷于寻求推广敦煌的机会。因壁画中绘制了大量杂技、舞乐，随侍者众多，器者喜爱热闹和各种文艺表演，她对使用现代手段展现传统风俗与文化有十足的兴趣，在敦煌时，常携助理团为飞天的彩排和演出捧场。作为一幅出行图，她与其余敦煌分部的同僚不大一样，十分享受外出与旅居。\n器者目前在商业部就职，主要负责各项商业演出的组织规划，复原与改良妆造的科普宣传，业余时间也会为基金会成员提供穿搭建议。",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "W0145_staff_status": {
+      "character_id": "W0145",
+      "category": "staff_status",
+      "text_cn": "已登记",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "W0145_entity_status": {
+      "character_id": "W0145",
+      "category": "entity_status",
+      "text_cn": "安全",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "W0145_relic_name": {
+      "character_id": "W0145",
+      "category": "relic_name",
+      "text_cn": "K1013",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "W0145_relic_dynasty": {
+      "character_id": "W0145",
+      "category": "relic_dynasty",
+      "text_cn": "T2008",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "W0145_relic_museum": {
+      "character_id": "W0145",
+      "category": "relic_museum",
+      "text_cn": "S3049",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "W0145_relic_intro": {
+      "character_id": "W0145",
+      "category": "relic_intro",
+      "text_cn": "《宋国河内郡夫人宋氏出行图》，绘于敦煌莫高窟156窟北壁下层，并延伸至东壁。画面自西向东展开，卷首以热闹的百戏开篇，中段为宋国夫人主体及行李车马侍从若干，末段绘卫士、狩猎队伍及驮运酒食的仆从。此图真实反映了晚唐归义军时期的仪仗礼制、乐舞百戏、服饰车舆，是研究归义军时期敦煌贵族生活的形象史料。",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "W0145_report_title_1": {
+      "character_id": "W0145",
+      "category": "report_title",
+      "text_cn": "",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "W0145_report_content_1": {
+      "character_id": "W0145",
+      "category": "report_content",
+      "text_cn": "该观察目标日常行为如下：\n1.目标身边常有大量随行人员，她称之为“助理团”。这些助理各司其职，负责协助她完成商业部的各项工作，据说这些助理都各有长处，是她特意招聘的。\n2.目标会遵循提前制定好的日程表出行，如果想邀请她参加活动，需要提前和她的助理沟通时间。不过目标并不会一板一眼地生活，据某位助理透露，她制定日程表更多是为了让自己保持从容，以维持得体的形象。\n3.目标十分注重自己的仪容，对于随行之人的要求也很高。针对不同的出席场合，目标会有不同的仪容仪表要求。\n4.目标对现代生活的认知充分，非常了解复原妆造，同时也对改良服饰与发饰颇有心得，常常对自己的服装头饰进行混搭，力求在不忘传统特色的同时符合现代社会的审美。\n5.目标有较强的身份认知，面对不同的人有不同的应对手段，因此会让人觉得她强势自信。想要真正获得目标提供的帮助，需要一些技巧，不过在被她的认可后，便能得到毫无保留的善意，值得注意的是，她的帮助与善意并非局限于单一对象，也会延伸至其助理团队内部，使团队成员亦能获得相应的支持与帮助。\n　　总体来说，目标积极主动地融入现代社会，甚至能发挥引导作用，帮助其他有困难的器者适应人类生活。",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "W0145_report_title_2": {
+      "character_id": "W0145",
+      "category": "report_title",
+      "text_cn": "",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "W0145_report_content_2": {
+      "character_id": "W0145",
+      "category": "report_content",
+      "text_cn": "感谢采访，不过我只有10分钟的时间，我们之前约定好的，对吧？宋氏出行图是我们的老板，我们都是在基金会登记过的收藏家，受雇于她并担任她的助理。作为“助理团”的一员，我们要做的事非常多，每天都有繁忙的行程。\n　　老板手下的每一位助理负责的方向都是不同的。比如说我吧，主要是负责演出事务，包括选定参演人员、确定演出时间等。一般来说，在她确定一场演出的主题和表演形式之后，我就要忙起来了。\n　　参演人员的筛选吗？初选当然是我们助理先来，我们会筛掉一些业务能力不够理想的团队，最后由老板做决定。然后她将全程跟进排练和正式演出，说起这个，她是一位非常喜欢看演出的器者呢，旅游节的演出她一场都不会落下。\n　　除了自家准备的表演之外，她也会在别的演出中担任造型指导，不过我不是负责这个分项的，不太清楚具体的流程。\n　　会不会和飞天的剧院有业务上的重合？这个不用担心，因为邀约的原因，老板一般在外地从事商业活动，她组织排演的也都是她自己喜欢的节目，和飞天的出发点不一样。不过他们也经常合作，毕竟他们不仅是同行，还是家人。\n　　老板的人际关系怎么样？据我所知还挺不错的，她不光在器者群体中拥有稳定的亲人朋友，甚至在人类社会中也可以说是一呼百应。这大概和她的性格有关吧，她是那种一旦和某人交心之后，就愿意为对方肝胆相照、两肋插刀的器者。我们这些助理如果遇上什么困难，她也很乐意相助呢。\n　　她的生活情况吗？抱歉，这个我就不大了解了。老板大部分时间都在工作，她雇佣的也都是负责处理工作事务的助理，没有招过生活助理。器者与人类还是有些不同的，我们也不好探问器者的隐私。\n　　欸，时间差不多了，我还有工作要忙。对了，最后麻烦你打个广告吧？宋氏出行图女士非常愿意参与到各种各样的活动中去，如果有商演的合作意向，欢迎随时联系我们！",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "W0145_report_title_3": {
+      "character_id": "W0145",
+      "category": "report_title",
+      "text_cn": "",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "W0145_report_content_3": {
+      "character_id": "W0145",
+      "category": "report_content",
+      "text_cn": "“唐朝时的妆面非常多样，从初唐到晚唐，每个时期各有不同。更别提这千百年来的妆容穿搭演变，真要讲起来，三天三夜都说不完呢。”宋氏出行图女士曾对工作人员这样说。\n　　作为基金会的金牌造型指导，宋氏出行图的名字总会出现在各种演出活动和影视作品的致谢名单中。针对不同的作品，她的要求是不同的，她对纪录片妆造的要求很高，力求还原；对衍生幻想类则相对包容，主要还是追求美感。除此以外，还有很多人来找她帮忙参看自己适配的穿搭风格，愿意花钱的也不在少数。\n　　她对古往今来造型的研究十分深入，复原和改良妆造都是手到擒来，在她眼中，这二者并非各自独立于时间长河的两端，相反，一切都是流动的，因为审美一直在变化，所有的变动都有迹可循。\n　　宋氏出行图平等地喜欢着壁画丹青中泛黄褪色的面容，和如今化妆刷下鲜活灵动的眉眼。\n　　复原妆造承载着她对旧时的怀念，改良妆造则是她的创作与尝试。\n　　“就像人类，立足历史，展望未来。”这也是她的原话，“二者割席是完全不必要的，我想通过讲述过去，让人们了解到那时的审美；也想通过改良，让它们符合如今的潮流，被更多人看见、喜爱。”",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "W0145_report_title_4": {
+      "character_id": "W0145",
+      "category": "report_title",
+      "text_cn": "",
+      "text_vi": "",
+      "status": "PENDING"
+    },
+    "W0145_report_content_4": {
+      "character_id": "W0145",
+      "category": "report_content",
+      "text_cn": "大概因为宋氏出行图和莫高窟记的本体同在156窟，她们成为了非常要好的朋友兼合作伙伴。在敦煌，两位女士拥有不必言说的默契。\n　　不过这位敦煌分部领导口中的宋氏出行图，却和大家平时见到的不太相同。据她所说，宋氏出行图大半时间旅居在外，总是过着热闹非凡、花团锦簇的生活，不论走到哪里好像都不缺同伴和助理，这是因为她其实是个讨厌孤独的器者。\n　　记录员有些犹豫：“这……不太像宋氏出行图呢。”\n　　“确实有点难以想象。”莫高窟记难得笑了笑，“这可能和那位宋国河内郡夫人有关。”\n　　尽管那时器者宋氏出行图还未苏醒，而如今对宋氏本人的史料记载大部分都已佚散，但人们还是能够根据归义军和敦煌地区的记录推测出部分情况。\n　　广平宋氏是当时的名门望族，归义军的初代首领张议潮与宋氏结亲，不能说没有联姻的意思。在唐朝时，女子的地位较高；而敦煌作为“华戎所交一都会”，其环境比之中原地区更加宽松，妇女的行动也会更加自由独立。要在那样一个复杂的地方政权中站稳脚跟，宋氏必然拥有一定的战略眼光，其家族势力也会对归义军政权产生一定的影响。\n　　可能正是因此，器者宋氏出行图行事果决，张扬自信，高瞻远瞩的能力使她比常人更早预见到未来的热点和方向，也拥有无数新奇的想法等待落实。虽然器者的生命很长，但她不认为时间是可以随意虚度荒废的，无所事事不是休息，反而会让人错失良机，她习惯用工作来填充自己的时间和空间。\n　　莫高窟记说：“换用现代人类的说法，她可能有一些焦虑，这让她无法忍受独处时的无所作为。除此以外，还有一个原因，尽管在莫高窟，像我们这样一个窟中诞生两位器者的情况也很少见。在过去数以千年计的时间中，我们已经习惯了彼此的存在。大概是因为这个，她更加不喜欢自己独处。”\n　　不过，这不是什么太大的问题，毕竟敦煌是她永远的家。数千年的风霜雨雪与金戈铁马都发生在这祁连山北麓，莫高窟也一如从前，伫立在这里——作为故乡，作为灯塔。",
+      "text_vi": "",
+      "status": "PENDING"
     }
   },
   "skins": {
@@ -74040,8 +74905,8 @@
       "status": "TRANSLATED",
       "skin_type": 3,
       "unlock_date": 1796263200,
-      "price": null,
-      "currency": "",
+      "price": 160,
+      "currency": "Vé Trang Phục",
       "is_high_skin": false,
       "skin_rare": 3,
       "cv_name": "",
@@ -74054,9 +74919,69 @@
       "item_id": "9130003",
       "goods_id": "530530005",
       "discount_goods_id": "520530005",
-      "discount_price": null,
-      "discount_start": null,
-      "discount_end": null
+      "discount_price": 144,
+      "discount_start": 1796263200,
+      "discount_end": 1798077600
+    },
+    "V0172004": {
+      "character_id": "V0172",
+      "skin_name_cn": "对弈山河",
+      "skin_name_vi": "",
+      "desc_cn": "曲解的事？急不得。如此绝景，不若以江川作线，峰陵为子，此间天地做棋枰。与我手谈一局，再论这天下大事，如何？",
+      "desc_vi": "",
+      "obtain_cn": "通过游历获得",
+      "obtain_vi": "",
+      "is_base_skin": false,
+      "status": "PENDING",
+      "skin_type": 3,
+      "unlock_date": 1798077600,
+      "price": null,
+      "currency": "Vé Trang Phục",
+      "is_high_skin": false,
+      "skin_rare": 3,
+      "cv_name": "",
+      "drawing_path": "characters/v0172/drawings/v0172004.webp",
+      "card_path": "characters/v0172/cards/v0172004.webp",
+      "series_id": 222,
+      "series_name_cn": "昔蕴",
+      "series_name_vi": "Tích Uẩn",
+      "avatar_path": "characters/v0172/avatars/v0172004.png",
+      "item_id": "9172004",
+      "goods_id": "530400005",
+      "discount_goods_id": "520400005",
+      "discount_price": 36,
+      "discount_start": 1776304800,
+      "discount_end": 1778119200
+    },
+    "W0173003": {
+      "character_id": "W0173",
+      "skin_name_cn": "园林漫步",
+      "skin_name_vi": "",
+      "desc_cn": "轻烟笼石径，碧水绕亭台。你且随我同行，不同角度看这园林中的草木山石，飞檐翘角，自能发现新的趣味。",
+      "desc_vi": "",
+      "obtain_cn": "通过衣装店限时销售",
+      "obtain_vi": "",
+      "is_base_skin": false,
+      "status": "PENDING",
+      "skin_type": 3,
+      "unlock_date": null,
+      "price": 144,
+      "currency": "Vé Trang Phục",
+      "is_high_skin": false,
+      "skin_rare": 3,
+      "cv_name": "",
+      "drawing_path": "characters/w0173/drawings/w0173003.webp",
+      "card_path": "characters/w0173/cards/w0173003.webp",
+      "series_id": 222,
+      "series_name_cn": "昔蕴",
+      "series_name_vi": "Tích Uẩn",
+      "avatar_path": "characters/w0173/avatars/w0173003.png",
+      "item_id": "9173003",
+      "goods_id": "520540005",
+      "discount_goods_id": "520540005",
+      "discount_price": 144,
+      "discount_start": 1798077600,
+      "discount_end": 1799892000
     }
   },
   "ui_system": {

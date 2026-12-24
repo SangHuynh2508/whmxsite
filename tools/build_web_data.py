@@ -329,6 +329,7 @@ def build():
 
     STAFF_STATUS_MAP = {
         "已登记": "Đã đăng ký",
+        "未登记": "Chưa đăng ký",
         "待登记": "Chờ đăng ký"
     }
 
@@ -1627,7 +1628,8 @@ def build():
         217: "织彩",
         218: "异世",
         219: "消暑",
-        220: "云想新裳"
+        220: "云想新裳",
+        222: "昔蕴"
     }
 
     print("Processing character drawings & skins...")

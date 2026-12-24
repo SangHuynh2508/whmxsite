@@ -13,5 +13,5 @@ export const DEPARTMENT_VI = Object.freeze({
   方塔联合会: 'Liên Minh Tháp Phương',
   繁星花协会: 'Hiệp Hội Hoa Phồn Tinh',
 });
-export const STAFF_STATUS_MAP = Object.freeze({ 已登记: 'Đã đăng ký', 待登记: 'Chờ đăng ký' });
+export const STAFF_STATUS_MAP = Object.freeze({ 已登记: 'Đã đăng ký', 待登记: 'Chờ đăng ký', 未登记: 'Chưa đăng ký' });
 export const STORE_STATUS_MAP = Object.freeze({ 安全: 'An toàn', 观察: 'Theo dõi', 特勤: 'Đặc cần' });

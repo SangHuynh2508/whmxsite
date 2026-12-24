@@ -38,7 +38,8 @@ SERIES_MAP_CN = {
     217: "织彩",
     218: "异世",
     219: "消暑",
-    220: "云想新裳"
+    220: "云想新裳",
+    222: "昔蕴"
 }
 
 NEW_COLUMNS = ["series_id", "series_name_cn", "series_name_vi", "avatar_path"]

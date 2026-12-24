@@ -150,12 +150,12 @@ export function normalizeProfileSources(raw, characterIds, { voiceCodes = new Ma
         addTerm(terms, code, kind, text(entry.Text), text(entry.TextIntroduce));
       }
       for (const field of TAG_FIELDS) {
-        const code = text(relic[field]);
-        if (!code) continue;
-        const entry = raw.historicalTextMap[code];
-        if (!entry) throw new Error(`HistoricalTextMap has no entry for ${code} (${characterId}.${field})`);
-        relicTags.push({ field, code });
-        addTerm(terms, code, 'relic_tag', text(entry.Text), text(entry.TextIntroduce));
+        for (const code of text(relic[field]).split(';').filter(Boolean)) {
+          const entry = raw.historicalTextMap[code];
+          if (!entry) throw new Error(`HistoricalTextMap has no entry for ${code} (${characterId}.${field})`);
+          relicTags.push({ field, code });
+          addTerm(terms, code, 'relic_tag', text(entry.Text), text(entry.TextIntroduce));
+        }
       }
     }
 

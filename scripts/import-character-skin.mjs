@@ -52,6 +52,7 @@ const SERIES_NAMES = Object.freeze({
   218: ['异世', 'Dị Thế'],
   219: ['消暑', 'Tiêu Thử'],
   220: ['云想新裳', 'Vân Tưởng Tân Thường'],
+  222: ['昔蕴', 'Tích Uẩn'],
 });
 
 const CATEGORY_ROWS = Object.freeze([

@@ -28,7 +28,7 @@ BUNDLE_PATH = NEO_ROOT / "Assets" / "bundles" / "33bad397ca560864dbb01d535f55f26
 NEO_OUTPUT_DIR = NEO_ROOT / "Assets" / "SkinLogo"
 WEB_OUTPUT_DIR = PROJECT_ROOT / "public" / "assets" / "series"
 
-ACTUAL_SERIES_IDS = set(range(202, 221))  # 202..220
+ACTUAL_SERIES_IDS = {*range(202, 221), 222}  # 221 is not shipped as of r3234
 
 
 def extract_skin_logos():

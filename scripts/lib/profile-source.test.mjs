@@ -94,6 +94,15 @@ test('relic tags tag1..tag4 become structure.relicTags + relic_tag terms, only w
   assert.throws(() => normalizeProfileSources(withTags, ['V0053']), /H6002/);
 });
 
+test('a tag field may hold several codes joined by ";" (V0172 tag4 since r3234)', () => {
+  const two = structuredClone(raw);
+  two.historicalRelicsMap.V0053.tag4 = 'O7012;O7018';
+  Object.assign(two.historicalTextMap, { O7012: { Text: '苏轼', TextIntroduce: '苏' }, O7018: { Text: '文徵明', TextIntroduce: '文' } });
+  const out = normalizeProfileSources(two, ['V0053']);
+  assert.deepEqual(out.profiles[0].structure.relicTags, [{ field: 'tag4', code: 'O7012' }, { field: 'tag4', code: 'O7018' }]);
+  assert.deepEqual(out.terms.filter((x) => x.kind === 'relic_tag').map((x) => x.nameCn), ['苏轼', '文徵明']);
+});
+
 test('quote = recruit line (dropLineLanText) of the base skin, as a translatable unit (owner 2026-09-26)', () => {
   const withLines = structuredClone(raw);
   // real shape: { characterId: [skins…] }

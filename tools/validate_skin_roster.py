@@ -111,13 +111,15 @@ def run_validation():
         202: "新春", 203: "花朝", 204: "节气", 205: "非遗", 206: "闲趣",
         207: "长安", 208: "绮梦", 209: "幸食", 210: "纪念", 211: "异象",
         212: "幻景", 213: "行者", 214: "裁样", 215: "聆律", 216: "秦音",
-        217: "织彩", 218: "异世", 219: "消暑", 220: "云想新裳"
+        217: "织彩", 218: "异世", 219: "消暑", 220: "云想新裳",
+        222: "昔蕴"
     }
     SERIES_MAP_VI = {
         202: "Tân Xuân", 203: "Hoa Triêu", 204: "Tiết Khí", 205: "Phi Di", 206: "Nhàn Thú",
         207: "Trường An", 208: "Ỷ Mộng", 209: "Hạnh Thực", 210: "Kỷ Niệm", 211: "Dị Tượng",
         212: "Huyễn Cảnh", 213: "Hành Giả", 214: "Tài Dạng", 215: "Linh Luật", 216: "Tần Âm",
-        217: "Chức Thải", 218: "Dị Thế", 219: "Tiêu Thử", 220: "Vân Tưởng Tân Thường"
+        217: "Chức Thải", 218: "Dị Thế", 219: "Tiêu Thử", 220: "Vân Tưởng Tân Thường",
+        222: "Tích Uẩn"
     }
     assert "series_id" in header, "Missing series_id in SKIN header"
     assert "series_name_cn" in header, "Missing series_name_cn in SKIN header"
