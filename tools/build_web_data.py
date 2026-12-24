@@ -1,4 +1,5 @@
 import json
+import re
 import openpyxl
 from pathlib import Path
 
@@ -80,6 +81,29 @@ def card_urls(assets_root, cid, manifest):
 
 def load_json(name):
     return json.loads((MASTER / name).read_text(encoding="utf-8"))
+
+HEAL_AMOUNTS = re.compile(r"\d+\|\d+(?:/\d+\|\d+)*")
+
+
+def show_heal_amounts(node):
+    """Raw "20|300" in a description = 20% of the stat + 300 flat (S0016 on the bili wiki: 攻击力20%+300).
+    CN keeps the game's form; VI puts the flat part first, because the stat's name follows the number."""
+    if isinstance(node, list):
+        for value in node:
+            show_heal_amounts(value)
+    elif isinstance(node, dict):
+        for key, value in node.items():
+            if not isinstance(value, str):
+                show_heal_amounts(value)
+            elif key.endswith("desc_cn"):
+                node[key] = HEAL_AMOUNTS.sub(lambda m: m[0].replace("|", "%+"), value)
+            elif key.endswith("desc_vi"):
+                def flat_first(m):
+                    pairs = [pair.split("|") for pair in m[0].split("/")]
+                    levels = [[flat for _, flat in pairs], [f"{pct}%" for pct, _ in pairs]]
+                    return " + ".join(v[0] if len(set(v)) == 1 else "/".join(v) for v in levels)
+                node[key] = HEAL_AMOUNTS.sub(flat_first, value)
+
 
 def build():
     remote_asset_manifest = load_manifest(manifest_path(Path(__file__).resolve().parent.parent))
@@ -2147,7 +2171,7 @@ def build():
                             "icon": resolved_icon,
                             "type_id": cat_type_id,
                             "type": cat_label,
-                            "select_range": get_attr_str("SelectRange", safe_str(sk_val.get("SelectRange"))),
+                            "select_range": ",".join(attr_d.get("SelectRange") or []) or safe_str(sk_val.get("SelectRange")),  # "min,max"
                             "select_type": get_attr_str("SelectType", ""),
                             "select_range_type": get_attr_str("SelectRangeType", ""),
                             "effect_range": get_attr_int("EffectRange", sk_val.get("EffectRange", 0)),
@@ -2498,6 +2522,7 @@ def build():
         "rankUpRules": rank_up_rules,
         "buff_registry": canonical_buff_registry,
     }
+    show_heal_amounts(web_data["characters"])
     
     OUT_FILE.write_text(json.dumps(web_data, ensure_ascii=False, separators=(',', ':')), encoding="utf-8")
     print(f"Generated {OUT_FILE} ({len(chars_db)} chars, {len(items_db)} items)")

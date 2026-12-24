@@ -131,9 +131,11 @@ python tools/sync_masterdata_incremental.py --character OLD_ID --sheets SKIN --a
 ```
 
 Dịch các dòng mới theo batch (skill `whmx-localization` §6 + `game-translator`). Series mới: tên VI chỉ khi owner duyệt.
-**Trừ sheet SKIN (owner 2026-12-17):** dòng trang phục mới để trống `name_vi` / `desc_vi`, không nháp. Sau `import-character-skin`,
-owner dịch tên + mô tả trong Admin → Khí Giả → Trang phục; bản lưu tự lên web cùng tài liệu lore
-(spec `superpowers/specs/2026-12-17-skin-text-admin-design.md`).
+**Sheet SKIN — dịch trước luôn (owner 2026-12-25, thay quy tắc 2026-12-17 "để trống"):** dòng trang phục mới được Claude dịch ngay cùng đợt:
+`skin_name_vi` (Hán-Việt), `desc_vi` (văn phong tự nhiên, đúng cách xưng hô của Khí Giả), `obtain_vi` (dùng lại câu đã có), `status` = TRANSLATED.
+Chỉ điền ô đang trống. `import-character-skin` đưa bản này vào DB làm "bản thô"; owner muốn sửa thì sửa trong Admin → Khí Giả → Trang phục,
+bản sửa trong Admin luôn thắng bản trong workbook (spec `superpowers/specs/2026-12-17-skin-text-admin-design.md`).
+Hồ sơ, phòng trà, lồng tiếng, Từ điển vẫn để owner dịch trong Admin.
 
 **C. Ảnh + dữ liệu web**
 

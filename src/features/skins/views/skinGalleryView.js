@@ -1,7 +1,7 @@
 /**
  * WHMX Skin Gallery & Library Component (/skins)
  * Uses Variant 2 Museum / Curatorial Collage as the authoritative hero.
- * Browses ACTUAL SKINS ONLY (145 custom skins), removing base/breakthrough appearances.
+ * Browses ACTUAL SKINS ONLY (custom skins), removing base/breakthrough appearances.
  */
 import { gsap } from 'gsap';
 import { getGameData } from '../../../data/loader.js';
@@ -311,7 +311,7 @@ export function renderSkinGalleryView(container) {
         </div>
         <h1 class="skin-gallery-title">${tr('skTitle')}</h1>
         <p class="skin-gallery-subtitle">
-          ${tr('skIntro')}
+          ${tr('skIntro').replace('{n}', skins.length)}
         </p>
       </header>
 

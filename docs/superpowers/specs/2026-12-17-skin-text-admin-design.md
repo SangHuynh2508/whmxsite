@@ -21,7 +21,7 @@ Hiện tại, 154 câu mô tả và tên trang phục đều lấy từ `desc_vi
 | S1 | Chỉ dịch **tên + mô tả**. |
 | S2 | Dùng module **Trang phục** đang có, không làm module mới. |
 | S3 | 154 bản thô **giữ làm điểm xuất phát**: web vẫn hiện bản thô cho tới khi chủ dự án sửa hoặc duyệt. |
-| S4 | Skin mới **không nháp VI vào workbook** nữa (cả tên lẫn mô tả). Chủ dự án dịch trong Admin. |
+| S4 | Skin mới **không nháp VI vào workbook** nữa (cả tên lẫn mô tả). Chủ dự án dịch trong Admin. **Thay 2026-12-25:** Claude dịch trước vào workbook, chủ dự án sửa sau trong Admin (xem `WHMX_COMMANDS.md` mục B). |
 
 ## 3. Dữ liệu
 
@@ -67,7 +67,7 @@ Client chỉ gửi giá trị bằng nguồn khi người dùng bấm "Duyệt b
 
 ## 7. Ngày ra bản mới
 
-`docs/WHMX_COMMANDS.md` mục B và skill `whmx-localization` thêm quy tắc: dòng SKIN mới **để trống** `name_vi` / `desc_vi`, không nháp. Chủ dự án dịch trong Admin Trang phục sau khi chạy `import-character-skin`.
+*(Thay 2026-12-25, xem S4.)* `docs/WHMX_COMMANDS.md` mục B và skill `whmx-localization` thêm quy tắc: dòng SKIN mới **để trống** `name_vi` / `desc_vi`, không nháp. Chủ dự án dịch trong Admin Trang phục sau khi chạy `import-character-skin`.
 
 ## 8. Kiểm thử
 

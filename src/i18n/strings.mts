@@ -96,7 +96,7 @@ const vi = {
   skAllChars: 'Tất cả Khí Giả',
   skMuseum: 'BẢO TÀNG VẬT HOA DI TÂN • THƯ VIỆN TRANG PHỤC',
   skTitle: 'Bộ Sưu Tập Y Phục Khí Giả',
-  skIntro: 'Khám phá 145 trang phục đặc biệt ghi dấu điển cố lịch sử, phong vị bốn mùa và nghệ thuật cổ vật ngàn năm.',
+  skIntro: 'Khám phá {n} trang phục đặc biệt ghi dấu điển cố lịch sử, phong vị bốn mùa và nghệ thuật cổ vật ngàn năm.',
   skHeroAria: 'Triển lãm tiêu điểm trang phục cao cấp',
   skAppraisal: 'HỒ SƠ GIÁM ĐỊNH',
   skSpotBadge: 'TIÊU ĐIỂM CAO CẤP',
@@ -349,7 +349,7 @@ const cn: Record<StringKey, string> = {
   skAllChars: '全部器者', // draft
   skMuseum: '物华弥新博物馆 • 衣装图库', // draft
   skTitle: '器者衣装收藏', // draft
-  skIntro: '探索145款特别衣装，记录历史典故、四时风物与千年古物之美。', // draft
+  skIntro: '探索{n}款特别衣装，记录历史典故、四时风物与千年古物之美。', // draft
   skHeroAria: '高级衣装焦点展览', // draft
   skAppraisal: '鉴定档案', // draft
   skSpotBadge: '高级焦点', // draft

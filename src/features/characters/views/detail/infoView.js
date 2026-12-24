@@ -2,6 +2,7 @@ import { resolveCharacterStats } from '../../../../data/statResolver.js';
 import { getGameData } from '../../../../data/loader.js';
 import { getLang, pickText, txt } from '../../../../i18n/lang.mts';
 import { s } from '../../../../i18n/strings.mts';
+import { castRangeText } from '../../castRange.mts';
 
 const KNOWN_RANGE_ASSETS = new Set([
   "Cross_2_7.png", "Overlap_1.png", "Overlap_2.png", "Overlap_3.png",
@@ -24,23 +25,6 @@ function resolveSkillRangeAsset(effType, effRange, selRange) {
 }
 
 const rg = (key, n) => s(key).replaceAll('{n}', () => n);
-
-function resolveCastRangeText(selRange, selType, selRangeType, isPassive) {
-  if (isPassive && (!selRange || selRange === "0" || selRange === "0,0")) return s('rgPassive');
-  if (selRange === "0" || selRange === "0,0") return s('rgSelf');
-  if (selRange === "0,99" || selRangeType === "FullMap") return s('rgFull');
-  if (selRange) {
-    if (selRange.includes(",")) {
-      const parts = selRange.split(",").map(p => p.trim());
-      if (parts.length === 2) {
-        if (parts[0] === parts[1]) return rg('rgCells', parts[0]);
-        return rg('rgCells', `${parts[0]}–${parts[1]}`);
-      }
-    }
-    return rg('rgCells', selRange);
-  }
-  return isPassive ? s('rgPassive') : s('rgAuto');
-}
 
 function resolveEffectAreaText(effType, effRange) {
   if (!effType && (!effRange || effRange === 0)) return "";
@@ -542,7 +526,6 @@ export function renderInfoTab(container, char) {
     const showTypeBadge = true;
     const typeLabel = getLang() === 'cn' ? ([, '常击', '职业技能', '绝技', '被动1', '被动2', '被动3'][typeId] ?? curLevelData.type ?? "") : (curLevelData.type || ""); // CN: build_web_data SUFFIX_CATEGORY_MAP
     const selRange = curLevelData.select_range || "";
-    const selType = curLevelData.select_type || "";
     const selRangeType = curLevelData.select_range_type || "";
     const effRange = curLevelData.effect_range || 0;
     const effType = curLevelData.effect_range_type || "";
@@ -557,9 +540,9 @@ export function renderInfoTab(container, char) {
     if (recoverEnergy > 0) metaItemsHtml += `<span class="skill-meta-pill recover"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg> ${s('skRecover')}: <strong>${recoverEnergy}</strong></span>`;
 
     const rangeImgUrl = resolveSkillRangeAsset(effType, effRange, selRange);
-    const castRangeText = resolveCastRangeText(selRange, selType, selRangeType, isPassive);
+    const castRange = castRangeText(selRange, selRangeType, isPassive, s);
     const effectText = resolveEffectAreaText(effType, effRange);
-    const showRangeSection = rangeImgUrl || effectText || (castRangeText && castRangeText !== s('rgPassive'));
+    const showRangeSection = rangeImgUrl || effectText || (castRange && castRange !== s('rgPassive'));
 
     let subFormsHtml = "";
     if (!isSubEntry) {
@@ -592,7 +575,7 @@ export function renderInfoTab(container, char) {
             <div class="range-header-lbl">${s('skRange')}</div>
             <div class="range-body">
               <div class="range-info-col">
-                ${castRangeText ? `<div class="range-metric"><span class="range-metric-lbl">${s('skCastRange')}</span><span class="range-metric-val">${castRangeText}</span></div>` : ''}
+                ${castRange ? `<div class="range-metric"><span class="range-metric-lbl">${s('skCastRange')}</span><span class="range-metric-val">${castRange}</span></div>` : ''}
                 ${effectText ? `<div class="range-metric"><span class="range-metric-lbl">${s('skEffect')}</span><span class="range-metric-val">${effectText}</span></div>` : ''}
               </div>
               ${rangeImgUrl ? `<div class="range-preview-col"><img src="${rangeImgUrl}" alt="${s('skRangeAlt')}" class="range-preview-img" loading="lazy" /></div>` : ''}
